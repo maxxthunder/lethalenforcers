@@ -1,0 +1,68 @@
+# Changelog
+
+Changes to the [codes page](tools/codes.html), the [research notes](docs/) and this repo's front page. The version is
+shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
+**Tools** are the scripts in `tools/`; **README** is the front page.
+
+## 1.7.0 (2026-10-28)
+- **Notes:** the wiki drafts are gone; the reports in `docs/` and this changelog replace them.
+- **README:** version badge and a link to this changelog.
+- **Codes page:** the version is shown at the bottom.
+
+## 1.6.0 (2026-10-28)
+- **Notes:** PlayStation: the 19 January 1997 build from the hidden source archive boots on a rebuilt disc. Its R2
+  debug overlay and L2 video-memory view work, and the 31 January prototype reaches gameplay (R1 fires on a pad).
+- **Notes:** PlayStation source vs retail:
+  - a rock-paper-scissors screen whose sprite sheet has a middle finger it never shows
+  - the default high-score names spell "Bien le bonjour à toute la famille"
+  - Arcade-only LE2 bonus stages, the demo playlist, option defaults, the pause menu, three more uncalled dump routines
+- **Notes:** PlayStation unused content:
+  - the LETHAL.STR movie is never played
+  - the Konami logo movie is stopped 20 frames early
+  - LE2 music cue `SD2_Open` and two sound samples are never used
+  - the extra 16 KB in each Japanese stage file is a copy of the debug font
+- **Tools:** `tools/cpe2exe.py` (CPE to PS-X EXE), `tools/mkpsx.py` (bootable raw disc builder),
+  `tools/tests/ps1_jan19_build.lua`.
+
+## 1.5.1 (2026-10-28)
+- **Notes:** web check of the PlayStation and Japanese-disc finds; the already-known ones lost their ★.
+
+## 1.5.0 (2026-10-28)
+- **Codes page:** PlayStation tab with the debug overlay (GameShark `8006C1C4 0001`); the Japanese Mega-CD stage
+  select patch; the LE2 Street mode entry explains the shared flag.
+- **Notes:** new [PlayStation report](docs/playstation.md):
+  - the source archive in `DUMMY.DA`
+  - the dormant debug overlay
+  - uncalled script dump, screenshot and warning-screen routines
+  - USA vs Japan, and the 1997-01-31 prototype
+- **Notes:** Japanese Mega-CD discs:
+  - LE1 restores four stage 5-3 enemy turns, gives one frame new hit boxes and moves reset to the console button
+  - *The Western*'s Street mode sets the US level-select code's flag, and the Japanese disc keeps the code but never checks it
+- **README:** the new versions listed.
+
+## 1.4.1 (2026-10-28)
+- **Notes:** Super Nintendo sound program unpacked: effect `$3C` is an unused jingle and `$01` is empty.
+
+## 1.4.0 (2026-10-28)
+- **Notes:** [unused graphics](docs/graphics.md): 19 unused LE1 Genesis sprite frames (already cut in the beta) and 3
+  in LE2. Arcade sound: two LE1 songs nothing plays, an unreachable sample, an emptied voice slot, and an unsent LE2
+  voice. LE2 arcade Japanese subtitles seen in MAME.
+- **Tools:** `tools/klz.py` (Konami LZ decoders).
+
+## 1.3.0 (2026-10-28)
+- **Codes page:** Super Nintendo debug keys.
+- **Notes:** the uncalled Super Nintendo debug-key handler made live in Mesen. New
+  [regional differences](docs/regions.md) and [unused sounds](docs/sound.md) reports.
+
+## 1.2.0 (2026-10-28)
+- **Notes:** Super Nintendo text decoded (`tools/snestext.py`). NIGHT VISION is normal Chemical Plant gameplay, and
+  it led to an uncalled debug-key handler. The Sega CD Alt disc is the same audio shifted by 1,411 samples. LE1
+  arcade `lethalenua` stats page shown; the LE2 arcade title switch found.
+
+## 1.1.0 (2026-10-28)
+- **Codes page:** every code and debug screen for both games, by version, with screenshots.
+
+## 1.0.0 (2026-10-28)
+- **Notes:** reports for every version: LE1 arcade, Super Nintendo, Genesis (with the 1993 beta) and Sega CD; LE2
+  arcade, Genesis and Sega CD.
+- **Tools:** text decoder, arcade disassemblers and one emulator script per find.
