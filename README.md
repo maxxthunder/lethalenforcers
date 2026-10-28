@@ -18,7 +18,7 @@ checked in an emulator. **[All codes on one page →](tools/codes.html)** (open 
   viewer) and build switches for a debug mode.
 - **Lethal Enforcers II Genesis:** an orphaned "skip event" debug command.
 - **Lethal Enforcers II Sega CD:** unused Street mode text on the US disc, how the blood code works, and proof the
-  level-select code is Street mode under another name.
+  level-select code sets the same flag as Street mode.
 - **Japanese Sega CD discs:** LE1's restores enemy behaviour the US disc lost; LE2's drops the level-select code.
 - **PlayStation:** a debug overlay with its switch removed (GameShark 8006C1C4 0001), and what's in the source
   archive hidden on the disc.

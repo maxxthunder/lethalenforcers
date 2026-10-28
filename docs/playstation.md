@@ -61,7 +61,7 @@ stage wasn't reached)
 - **Script dump** (`$8001ECB0`): prints "Current Inst", "Loop Inst" and the current script instruction's
   parameters (`SCRIPT.H` `ScriptDump`). No call or pointer reaches it.
 - **Screenshot to the PC** (`$80017288`): writes `c:\temp\screen.tga` over the dev kit link (`PCcreat`). No call
-  or pointer reaches it.
+  or pointer reaches it. (The filename string itself was already known.)
 - **Anti-piracy warning** (`$800268C4` US, `$80026268` Japan): loads `\SPRITES\WARNING.TIM` and shows it. Neither
   build calls it. The US disc has the image, a British-English piracy notice of the kind used on European releases;
   on the Japanese disc the file entry points at sector 0 (an empty stub). ✓ (image) / ○ (uncalled)
@@ -84,7 +84,7 @@ stage wasn't reached)
 - A different disc layout: one `PSX.EXE`, stage data as `.LRF` files in `SCRIPT/LEVELLE1` and `SCRIPT/LEVELLE2`, and
   the sound effect sources (`.C`, `.H`) in `SOUNDFX`. There's no `MOVIES` folder.
 - The title differs: the LE1 cabinet's screen reads "PRESS START TO BEGIN" and the LE2 cabinet's screen is green
-  with no Konami logo. ✓
+  with no Konami logo. ✓ Hidden Palace's release notes already list the title, menu and startup differences.
 - The options still say "Bloody Mode" (retail: "Blood Mode"). ✓ (string)
 
 ## Not done

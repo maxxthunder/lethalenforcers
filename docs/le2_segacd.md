@@ -57,7 +57,8 @@ Compared with the Japanese Mega-CD release by byte diff and relocation-aware ali
 so graphics, stages and voices are the same. The Japanese build is five days newer (header date 09111994 vs
 09061994). ✓ verified byte by byte · ○ read from the code; the Japanese BIOS wasn't available to boot it.
 
-- **★ The level-select code is Street mode in disguise.** Japan's GAME MODE menu offers PRACTICE, ARCADE and STREET
+- **The level-select code is Street mode in disguise.** That Street mode's stage select became the US cheat code is
+  already known; what's new (★) is the shared flag. Japan's GAME MODE menu offers PRACTICE, ARCADE and STREET
   (tables at `$22AF0`/`$22AFC`). Choosing STREET sets **`$B916` = 1**, the same flag the US code 1 sets, and the game
   reads it with the same code in both versions (`SUBCODE` `$101E`, `$3FF8`/`$3FFC`; `ENDING` `$666C`) to replace the
   stage order with a stage select. ✓ (tables) / ○ (flow)

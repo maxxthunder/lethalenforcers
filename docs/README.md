@@ -5,7 +5,7 @@ an emulator. Each version has its own report with addresses and proof; this page
 
 ✓ entered in an emulator · ○ read from the game's data, not entered · ★ not found documented anywhere checked
 (2026-10-28): GameFAQs, Sega Retro, GameHacking.org, and web searches that turned up
-Cheat Happens, Neoseeker, GameSpot, Almar's Guides, Hidden Palace and the MAME forums. Absence from those isn't
+Cheat Happens, Cheat Code Central, Neoseeker, GameSpot, Almar's Guides, Hidden Palace and the MAME forums. Absence from those isn't
 proof nobody has found it.
 
 ## Highlights
@@ -20,7 +20,7 @@ proof nobody has found it.
 | LE I | Genesis beta | **NO DAMAGE:** press C on the title menu | ✓ ★ |
 | LE I | Arcade (earliest sets) | **Developer stats page** nothing calls | ✓ ★ |
 | LE I & II | PlayStation | **Debug overlay** whose R2 switch was removed: GameShark 8006C1C4 0001 | ✓ ★ |
-| LE II | Sega CD | **Level-select code = Street mode:** same flag; Japan's disc keeps the code but never checks it | ✓/○ ★ |
+| LE II | Sega CD | **Japan's disc keeps the level-select code but never checks it;** the US code sets Street mode's flag | ✓/○ ★ |
 
 ## Lethal Enforcers
 
@@ -80,8 +80,8 @@ proof nobody has found it.
 - ★ The **Street mode** text is on the US disc, but no menu can reach it. ○ A full string check found no other
   unused text on the Genesis or CD. The CD credits drop two Genesis staff names (GAINSBOURG OUCHI, DEVI
   KOBAYASHI) for K. DIG IMAI and add eight Special Thanks names.
-- **Japanese disc (*The Western*):** ★ choosing STREET sets `$B916`, the flag the US level-select code sets, so the
-  US code is Street mode under another name. Japan keeps the code's button table but never checks it. ✓/○ Each disc
+- **Japanese disc (*The Western*):** choosing STREET sets `$B916`, the flag the US level-select code sets (★ the
+  shared flag; that the code replaced Street mode was already known). Japan keeps the code's button table but never checks it. ✓/○ Each disc
   also carries the other region's title graphics unused, and Japan fixes two negative-HP meter bugs. ○
 
 ## Lethal Enforcers I & II (PlayStation) ([report](playstation.md))
@@ -91,7 +91,8 @@ proof nobody has found it.
   prints frame rate and polygon/sprite counts in play. GameShark `8006C1C4 0001` (USA), `8006B8BC 0001` (Japan). ✓
 - ★ Uncalled in retail: a script dump, a screenshot-to-PC routine, and an anti-piracy warning screen whose
   European-style image is on the US disc. ○
-- The 1997-01-31 prototype keeps fuller debug output and a different title screen; its padding file is empty. ✓
+- The 1997-01-31 prototype keeps fuller debug output; its padding file is empty. ✓ Its title and menu differences
+  are already listed by Hidden Palace.
 - USA vs Japan: each disc carries both title screens and loads its own. ✓
 
 ## Regional differences ([report](regions.md))
