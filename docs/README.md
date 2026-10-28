@@ -94,7 +94,8 @@ proof nobody has found it.
   (`$5E`–`$61`, 21–29 KB, likely voices) are only reachable from the sound test. ○
 - ★ LE2 Genesis: about 40 samples (`$02`–`$20` and others) and two effects are never played in the game. Leftover
   enemy-script lookups suggest some were once used. ○
-- LE1 Super Nintendo: every voice and music track is used; effect `$34` "SIREN" is sound-check only. ○
+- LE1 Super Nintendo: every voice, music track and sample is used; effect `$34` "SIREN" is sound-check only. ★ Effect
+  `$3C`, a short synth jingle, is in the sound program but nothing plays it (recorded in BizHawk). ✓/○
 - ★ LE1 arcade: two songs (`$CA`, `$CB`) nothing plays, a 6 KB sample no command can reach, and a voice command
   (`$87`) the game still sends to an emptied slot. LE2 arcade: voice `$0371` is never sent. ○
 

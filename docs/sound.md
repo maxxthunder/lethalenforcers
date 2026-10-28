@@ -32,8 +32,26 @@ Effects go through `JSL $808422`. Music goes through `$80ABED` (table `$83943E`,
 
 - All 23 music tracks and all 69 voices are used.
 - **Effect `$34` "SIREN":** only reachable from the Sound Check Mode.
-- **Effect `$01`:** never requested and not in the sound check. Whether it holds a real sound isn't known: the
-  sound CPU's program is stored compressed at file `$1C0000` and wasn't unpacked.
+- **Effect `$01`:** an empty placeholder. Its data (`EA E1 FF`) sets the tempo and ends, and playing it gives
+  digital silence. ✓
+- **★ Effect `$3C` is unused:** a short (about 0.5 s) three-channel synth jingle, at top priority, on an instrument
+  (`$09`) nothing else uses. It isn't in the sound check's 47-effect list, and no `JSL $808422` call loads it.
+  Recorded by queuing it in BizHawk. ✓ (plays) / ○ (unused: table-driven calls weren't traced)
+- Effect `$17` isn't in the sound check either and has no direct call; it may come from a table. Not traced.
+
+**The sound program, unpacked.** The 65816 uploads it with Konami's handshake (`$80AEAE`–`$80AF6A`) from a list at file
+`$195AB`:
+- **Driver:** LZ-packed at file `$1C0000`, unpacking to ARAM `$0200`–`$3000`. It's the same 1 KB-window LZ family
+  as the Genesis graphics; the unpacker is at `$80AFE5`.
+- **Shared samples:** stored raw at file `$1C8000`, loaded to ARAM `$5000`.
+- **Music:** packed per track (table `$83943E`), loaded to ARAM `$3000`.
+- **Per-song sample sets:** four of them (table `$839432`).
+
+In the driver, the effect table is at ARAM `$074E` (effects `$01`–`$3C`, music `$3D`–`$53`) and the sample directory
+at `$0400` (40 entries). Every sample is used, and all 23 songs are used.
+
+Side note: the sound check loads sample set 0 for nearly every track, but tracks 7, 9, 18 and 22 expect other sets,
+so they may play with the wrong instruments there. Not checked by ear.
 
 ## Lethal Enforcers II (Genesis)
 
@@ -86,4 +104,4 @@ voices (`$83F2`, 161) and one other (`$867A`).
 
 - Listening to the candidates. Raw dumps of LE1 Genesis `$5E`–`$61` treated as 8-bit PCM don't centre on 128, so
   the samples may be compressed; playing them in the sound test with an emulator's audio dump would settle it.
-- The Super Nintendo sound CPU program (compressed) and the Sega CD PCM files weren't examined.
+- The Sega CD PCM files weren't examined.
