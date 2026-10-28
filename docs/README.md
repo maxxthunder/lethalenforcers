@@ -20,6 +20,7 @@ proof nobody has found it.
 | LE I | Genesis beta | **NO DAMAGE:** press C on the title menu | ✓ ★ |
 | LE I | Arcade (earliest sets) | **Developer stats page** nothing calls | ✓ ★ |
 | LE I & II | PlayStation | **Debug overlay** whose R2 switch was removed: GameShark 8006C1C4 0001 | ✓ ★ |
+| LE I & II | PlayStation | **The 19 January 1997 build** from the hidden source archive, booted: R2 debug, L2 VRAM view | ✓ ★ |
 | LE II | Sega CD | **Japan's disc keeps the level-select code but never checks it;** the US code sets Street mode's flag | ✓/○ ★ |
 
 ## Lethal Enforcers
@@ -89,8 +90,18 @@ proof nobody has found it.
   port's source: C++ code, stage scripts, assets, in-house tools and their docs. ✓
 - ★ **Debug overlay:** the source toggles it with R2, but the released builds never write the flag. Forced on, it
   prints frame rate and polygon/sprite counts in play. GameShark `8006C1C4 0001` (USA), `8006B8BC 0001` (Japan). ✓
-- ★ Uncalled in retail: a script dump, a screenshot-to-PC routine, and an anti-piracy warning screen whose
-  European-style image is on the US disc. ○
+- ★ **The 19 January build boots.** The archive's compiled build runs on a disc rebuilt from the archive's assets
+  ([`tools/cpe2exe.py`](../tools/cpe2exe.py), [`tools/mkpsx.py`](../tools/mkpsx.py)). In it, R2 really toggles the
+  overlay (with memory, frame counter and per-character lines in play) and L2 shows video memory. ✓
+- ★ **Rock-paper-scissors** minigame in the source, never called; its sprite sheet includes a middle finger the
+  code never shows. ✓
+- ★ The retail **default high-score names** spell "Bien le bonjour à toute la famille" (French: "a big hello to the
+  whole family"). ✓
+- ★ Uncalled in retail: a script dump, screenshot and memory dumps to the developer's PC, and an anti-piracy warning
+  screen whose European-style image is on the US disc. The LETHAL.STR intro movie is on both discs but never
+  played. ✓/○
+- ★ Unused audio: an LE2 music cue (`SD2_Open`, 614) nothing plays, and two sound samples no cue reaches. The Konami
+  logo movie is stopped 20 frames early. ✓/○
 - The 1997-01-31 prototype keeps fuller debug output; its padding file is empty. ✓ Its title and menu differences
   are already listed by Hidden Palace.
 - USA vs Japan: each disc carries both title screens and loads its own. ✓

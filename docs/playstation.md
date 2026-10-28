@@ -51,10 +51,61 @@ Forcing it on in BizHawk shows the overlay over the attract-mode demo (`Frame/Se
 
 ![Left: US retail with the flag forced, in the attract demo. Right: the prototype's title with the flag forced, adding its J/K/L fade counters.](images/ps1_debug_overlay.png)
 
-**The prototype** keeps the fuller version. Its executable still has the gameplay lines ("Topmemory", "FrameCounter")
-that retail dropped, and its title loop prints J/K/L palette-fade counters. It has no write to the flag either, so the
-R2 toggle had already gone by 31 January. ✓ (title) / ○ (gameplay lines: the prototype ignored the standard pad, so a
-stage wasn't reached)
+**The prototype** keeps a fuller version: with the flag forced, gameplay adds TOPMEMORY and FRAMECOUNTER lines, and
+its title loop prints J/K/L palette-fade counters. It has no write to the flag either, so the R2 toggle had already
+gone by 31 January. ✓
+
+## ★ The 19 January build, booted ✓
+
+The archive includes the build made from the 19 January source (`LE.CPE`, SN Systems format). It loads loose files
+named like the source tree (`\BACKGRND\…`, `\SPRITES\…`, `\SCRIPT\*.SCP`), so it can be booted on a rebuilt disc:
+1. [`tools/cpe2exe.py`](../tools/cpe2exe.py) converts the CPE to a PS-X EXE (entry `$80010008`).
+2. [`tools/mkpsx.py`](../tools/mkpsx.py) builds a raw mode-2 disc from it. It takes the source tree's `BACKGRND`,
+   `SPRITES`, `SCRIPT` and `SOUNDFX` folders, the prototype's `CDXA` music and the US disc's `MOVIES`, all copied as
+   raw sectors.
+
+Of the 86 files the build names, only two LE2 stage scripts (`STAGE1.SCP`, `MINE6.SCP`) and a debug dump file are
+missing.
+
+It boots in BizHawk to a sheriff's-badge intro, the two-cabinet title, and playable stages (tested: LE1 bank). On a
+standard pad the d-pad moves the cursor, **R1 fires** and Cross reloads. Here the source's developer keys work:
+- **R2 toggles the debug overlay.** In play it shows TOPMEMORY, FRAMECOUNTER, VCNT, each character's
+  CHARACTERISTICS and LIFEPOINTS, then frames per second and polygon, sprite and draw-mode counts.
+- **Holding L2 shows video memory** in place of the screen; the right-hand buttons scroll it.
+
+![Left: the 19 January build with R2's overlay in play. Middle: L2's VRAM view. Right: the 31 January prototype with its flag forced.](images/ps1_jan19_build_debug.png)
+
+Test: [`tools/tests/ps1_jan19_build.lua`](../tools/tests/ps1_jan19_build.lua).
+
+## Cut and changed between the source and retail ○/✓
+
+From the source compared against the US executable (addresses = file offset + `$8000F800`):
+- **★ A rock-paper-scissors minigame** (`INCLUDE/RPS.H`): two hands cycling on a green screen until Start. It's
+  never included or called, and retail has neither the code nor `RPS.TIM`. Its sprite sheet has a **fourth hand, a
+  raised middle finger**, which the cycling code (`(n % 15) / 5`, so 0–2) never shows. ✓ (graphics)
+
+![RPS.TIM from the source tree](images/ps1_src_rps_hands.png)
+
+- **★ The default high-score names hide a message.** In the source, the LE1 table holds the developers' initials
+  (GEF, ERC, MKY, …). Retail replaced them (table `$8006E37C`): BIE NLE BON JOU RAT OUT TEL AFA MIL LE. reads "Bien le
+  bonjour à toute la famille", French for "a big hello to the whole family". The LE2 table (`$8006E3F4`) is MIK
+  KER KIT GEF BEN ZAB M.M DOG. ✓
+- **LE2 bonus stages:** the source has no bonus stage scripts. In retail they're in the level tables but outside
+  every level's range; Arcade mode patches the counts (`$80027640`) to pull BONUS1 and BONUS2 into the Stage and
+  Train levels, and Street mode doesn't. ○
+- **Demos:** the source records demos (`RECORDDEMO`, writing `FLUSH.DMO` over the dev link) and plays three LE1 demos.
+  Retail plays twelve, six per game, on Hardest difficulty (`$80027260`), with 30 credits instead of 99. ✓
+- **The LETHAL.STR intro movie** plays after the Konami logo in the source, but retail never names it, so the movie
+  is unused on both retail discs. ✓
+- **Hall of Fame name entry** is commented out in the source and still on the to-do list. ○
+- **Options:** "Bloody Mode" became "Blood Mode", and "Controll configuration" was fixed. All eight difficulty levels
+  survive, and the defaults changed: difficulty Medium hard → Medium, effects 127 → 90, music 64 → 90, starting
+  game LE2 → LE1. The source's gun calibration screen was replaced by AIM AT CENTER / AIM TEST. ✓
+- **The pause menu** lost "Controller setup" and gained a "Quit Game?" confirmation. ✓
+- **More uncalled dumpers in retail**, added after January: `\IMAGE.RAM` (`$800100C4`) and `\VRAM.DMP`
+  (`$800380E0`), plus `\SPRFLUSH.CD` (`$80046E28`). All write over the dev kit link and nothing calls them. ✓
+- **The light-gun note** (`UTILS/GUNCRYPT/GUNPS.TXT`, the tree's one Japanese file) explains how to read Konami's
+  Hyper Blaster in the vsync callback. It credits the method to the *Crypt Killer* team. ○
 
 ## ★ Uncalled code in the retail build ○
 
@@ -68,13 +119,37 @@ stage wasn't reached)
 
 ![The unused warning screen on the US disc](images/ps1_warning_unused.png)
 
+## Unused files and sounds on the retail discs
+
+Checked against every name either executable can build: literal paths, the stage name tables (`$8006A050`), the
+`.RAM`/`.DMO` names made by swapping the extension, and the sound bank names.
+- **★ MOVIES\LETHAL.STR** (125 frames) is never played: neither executable nor the movie module `MOVIES.BIN` names
+  it. ✓
+- **★ The Konami logo movie is cut short:** it's played with an end frame of 122 (`$80026D0C`), but `KONAMI.STR` has
+  142 frames, so the last 20 never show. Each 123-frame stage movie likewise loses its last frame
+  (table `$8006C520`). ✓/○
+- **★ LE2 music cue `SD2_Open` (614)** is in `LETHAL2.H` and `LETHAL2.BIN`, but no code loads it (no `$266`
+  anywhere, and the stage music table doesn't produce it). Every other cue from 500–522 and 600–621 is used. It's
+  probably an unused LE2 opening theme. ○ Not listened to.
+- **★ Two sound samples nothing can play:** `SFXLE1_2\CHEMICAL` sample 17 (about 1.8 s; its only tone has no cue,
+  and cue 116 is blanked) and `SFXLE1_1\CHINA` sample 15 (about 0.7 s; no tone uses it). Neither is in any other
+  bank. ✓ Not listened to.
+- **Loose sprite files** `SPRITES\ARROW.KRT`, `GUNS.KRT` and `TOMAHK.KRT` (and their empty `.SLK` link tables) are
+  never loaded; their data is already inside the stage snapshots. ✓
+- **Placeholders:** the 18 `SFX*\*.XA` files are looked up but are all 2,048 zero bytes. `CDXA\LETHAL1.H` and
+  `LETHAL2.H` are the build's C headers. Many cues are blanked, mostly in the LE2 boss banks `STAGEBS` and
+  `HIDEOUTB`, with 48-byte stub samples left behind. ✓
+- **A broken cue:** `SFXLE1_1\SHOOTING` cue 102 points at tone 2, but the bank has only tones 0 and 1. ✓
+
 ## USA vs Japan
 
 - **Title:** the US executable loads `\VRAM1\MAINTITL`, Japan loads `\VRAM1\MTITLJPN`. Both discs carry both
   title files, byte-identical, so each has the other's title unused. ✓
 - **Licence string:** "for North America area" vs "for Japan area". ✓
-- **Every stage `.VRM` is 16 KB larger in Japan;** the `.RAM` files are identical. The extra block's purpose wasn't
-  identified.
+- **Every stage `.VRM` is 16 KB larger in Japan.** These files are video-memory snapshots, and the extra block is
+  the same in all 62: a copy of the standard PsyQ debug font, at VRAM (832,256). Both executables load that font
+  there anyway, so the Japanese snapshots were simply taken while it was resident. The `.RAM` files are the same size
+  but differ, starting with VRAM handle numbers shifted by one, consistent with the font taking a handle first. ✓
 - The executables differ in many places, but the parts checked are compiler inlining differences, not features.
   The strings are otherwise the same: English menus, the same options (Game Mode Arcade/Street, Blood Mode,
   difficulty, gun calibration).
@@ -90,5 +165,4 @@ stage wasn't reached)
 ## Not done
 
 - No Europe disc to check whether it calls the warning screen.
-- Reading the whole source for features cut before release; this pass covered the debug paths.
-- The prototype's gameplay: it didn't respond to the standard pad in BizHawk.
+- LE2 in the 19 January build (two of its stage scripts are missing from the archive).
