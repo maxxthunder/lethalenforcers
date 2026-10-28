@@ -141,7 +141,20 @@ real changes:
 - **Japan** has Japanese menus (tilemaps in bank `$81` from `$DEB8`) and a Japanese font (bank `$82`).
 - Bank `$85`'s pointer tables shift by 8 bytes in both, only because the code they point to moved.
 
+## Code coverage ○
+
+Eight 6,000-frame Mesen 2 runs of random pad input ([`tools/tests/snes_coverage.lua`](../tools/tests/snes_coverage.lua))
+logged every instruction the CPU ran, with its register widths: 13,197 distinct instructions in ROM. Fed back into
+the disassembler as entry points, they raise its traced code to 24,948 instructions (2.7% of the ROM, from about
+1.6%), of which the runs executed **53%**. (Longer single runs crashed Mesen, so the runs restart from power-on and
+mostly cover the menus, the first missions and attract mode.)
+
+The largest traced pieces that never ran include two already known to be unreachable: the uncalled debug-key
+handler (`$829E52`) and the button-code checker (`$82A09F`), which random presses never satisfy. The rest
+(`$84B142`, `$82A8A3`, `$84C193`, `$809A67`, …) weren't identified; most are probably later missions and
+endings the runs didn't reach.
+
 ## Not done
 
-- **Disassembly coverage** is low (about 1.6% of the ROM traced), so other code may be unread. The button-table
+- **Disassembly coverage** is still low (2.7% of the ROM traced), so other code may be unread. The button-table
   search covers the whole ROM, though.

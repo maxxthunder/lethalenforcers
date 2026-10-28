@@ -4,6 +4,21 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.9.0 (2026-10-28)
+- **Codes page:** PlayStation: the 19 January build, the rock-paper-scissors sheet and the high-score message.
+  Sega CD: A+B+C+Start restart (US only), the Japanese stage select tested, and the Japanese LE2 disc's dead level
+  select.
+- **Notes:** the Japanese Mega-CD discs run with the Japanese BIOS: LE1's stage-select patch works and its
+  A+B+C+Start restart is gone; *The Western* ignores the level-select code and keeps the blood code.
+- **Notes:** PlayStation stage scripts compared across the source, the prototype and retail: cut highway-chase
+  bikers, LE2's balcony railing, mine cart and elevator, new crane-crate gunmen and Gatling guns, and a carried-gun
+  list nothing reads. LE2 in the 19 January build reaches its stage select.
+- **Notes:** unused graphics in colour (Genesis), the SNES armoured car placed in the airport mission, and the
+  arcade sprite census: LE1's crouching gunman, a ski-masked robber's firing frames and an orphaned 77-tile
+  character; LE2's turning cowboy and debug font labels.
+- **Notes:** Super Nintendo code coverage: random-input runs reach 53% of the traced code.
+- **Tools:** `tools/tests/snes_coverage.lua`, `segacd_jp_reset.lua`, `le2_segacd_jp_codes.lua`.
+
 ## 1.8.0 (2026-10-28)
 - **Notes:** [unused graphics](docs/graphics.md) for Super Nintendo: the graphics unpacker and load lists decoded;
   an unused 8-frame armoured-car animation (an earlier drawing of the streamed one), and Japanese gun-check text

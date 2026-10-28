@@ -103,5 +103,7 @@ voices (`$83F2`, 161) and one other (`$867A`).
 ## Not done
 
 - Listening to the candidates. Raw dumps of LE1 Genesis `$5E`–`$61` treated as 8-bit PCM don't centre on 128, so
-  the samples may be compressed; playing them in the sound test with an emulator's audio dump would settle it.
+  the samples may be compressed. Swapping the title music request (`$A6F7`, `$7F`) for each of them in BizHawk
+  silenced the title but played nothing, so they probably need the in-game sample channels set up; the sound test
+  is the next thing to try. The LE1 arcade songs `$CA`/`$CB` weren't recorded either.
 - The Sega CD PCM files weren't examined.

@@ -71,7 +71,7 @@ footer a { color: var(--accent); }
   <div class="seg" id="versions" role="radiogroup" aria-label="Version"></div>
   <div class="list" id="list" aria-live="polite"></div>
   <footer>Screenshots from BizHawk, Mesen 2 and MAME (MAME draws the arcade games upside down; shots are flipped to read).
-    Emulator scripts for every entry are in <a href="tests/">tools/tests/</a>. Version 1.8.0 (<a href="../CHANGELOG.md">changelog</a>).</footer>
+    Emulator scripts for every entry are in <a href="tests/">tools/tests/</a>. Version 1.9.0 (<a href="../CHANGELOG.md">changelog</a>).</footer>
 </main>
 <dialog id="zoom"><img alt=""></dialog>
 <script>
@@ -104,13 +104,23 @@ const GAMES = {
       { t: "Stage select, labels included", n: 1, s: "Tested", how: "Patch 05 → 07 at disc image offsets $5029AD and $502A03 (or PRG-RAM $3C9AD, $3CA03)",
         p: "The Genesis stage select works here too, and unlike the cartridge the disc still has its STAGE and SECTION labels. Stage 3, section 1 started partway into the airport stage.",
         img: ["segacd_options.png", "segacd_stage_select.png"], doc: "segacd.md" },
-      { t: "Stage select (Japanese disc)", n: 1, s: "From the code", how: "Patch 05 → 07 at disc image offsets $5029AB and $502A01 (PRG-RAM $3C9AB, $3CA01)",
-        p: "The same patch on the Mega-CD disc, two bytes earlier because PUSH START is shorter than PRESS START.", doc: "segacd.md#japanese-mega-cd-disc" }
+      { t: "Stage select (Japanese disc)", n: 1, s: "Tested", how: "Patch 05 → 07 at disc image offsets $5029AB and $502A01 (PRG-RAM $3C9AB, $3CA01)",
+        p: "The same patch on the Mega-CD disc, two bytes earlier because PUSH START is shorter than PRESS START.", doc: "segacd.md#japanese-mega-cd-disc" },
+      { t: "Restart with A+B+C+Start (US disc only)", n: 1, s: "Tested", how: "In play, hold A+B+C+Start",
+        p: "The US disc restarts the game. The later Japanese disc removed the check, so nothing happens there.", doc: "segacd.md#japanese-mega-cd-disc" }
     ],
     "PlayStation (I & II)": [
       { t: "Debug overlay", n: 1, s: "Tested", how: "GameShark 8006C1C4 0001 (USA) · 8006B8BC 0001 (Japan); shows in gameplay",
         p: "A developer readout of frames per second and polygon, sprite and draw-mode counts in the top left. The source code toggles it with R2, but no released build can turn it on. Covers both games on the disc.",
-        img: ["ps1_debug_overlay.png"], doc: "playstation.md#debug-overlay-" }
+        img: ["ps1_debug_overlay.png"], doc: "playstation.md#debug-overlay-" },
+      { t: "The 19 January 1997 build", n: 1, s: "Tested", how: "Build the disc from DUMMY.DA with tools/cpe2exe.py and tools/mkpsx.py; R2 toggles debug, hold L2 for video memory",
+        p: "The compiled build inside the hidden source archive boots. Its developer keys work: R2 shows memory, frame counter, every character's state and polygon counts; L2 shows video memory. On a pad, R1 fires.",
+        img: ["ps1_jan19_build_debug.png", "ps1_jan19_le2.png"], doc: "playstation.md#-the-19-january-build-booted-" },
+      { t: "Rock-paper-scissors (source only)", n: 1, s: "From the code", how: "Never called; INCLUDE/RPS.H in the source archive",
+        p: "An unfinished minigame that cycles two hands until Start. Its sprite sheet has a fourth hand, a raised middle finger, which the code never shows.",
+        img: ["ps1_src_rps_hands.png"], doc: "playstation.md#cut-and-changed-between-the-source-and-retail-" },
+      { t: "High-score message", n: 1, s: "From the code", how: "Default LE1 Hall of Fame names",
+        p: "Read in order, the ten default names spell BIE NLE BON JOU RAT OUT TEL AFA MIL LE.: \"Bien le bonjour à toute la famille\", French for \"a big hello to the whole family\".", doc: "playstation.md#cut-and-changed-between-the-source-and-retail-" }
     ],
     "Arcade": [
       { t: "Developer stats page (lethalenux, lethalenua)", n: 1, s: "Tested", how: "Uncalled: point the GAME AUDITS entry at it in MAME (see the test script)",
@@ -141,7 +151,10 @@ const GAMES = {
         p: "Already known. Every hit on a person leaves a blood splat, like the arcade's VIOLENT MODE setting.",
         img: ["le2cd_code2_blood.png"], doc: "le2_segacd.md#code-2-is-a-blood-mode-" },
       { t: "Street mode text", n: 1, s: "From the code", how: "Unused on the US disc",
-        p: "The Japan-only Street mode's text is still on the US disc, but the menus only offer Arcade and Practice. The level-select code sets the same flag Street mode does ($B916), so the code is Street mode in disguise. The Japanese disc keeps the level-select button table but never checks it.", doc: "le2_segacd.md#japanese-disc-the-western" }
+        p: "The Japan-only Street mode's text is still on the US disc, but the menus only offer Arcade and Practice. The level-select code sets the same flag Street mode does ($B916), so the code is Street mode in disguise. The Japanese disc keeps the level-select button table but never checks it.", doc: "le2_segacd.md#japanese-disc-the-western" },
+      { t: "Level select (Japanese disc)", n: 1, s: "Tested", how: "Up Up Down Down Left Right Left Right A B C on the title does nothing",
+        p: "The Japanese disc keeps the code's buttons but never checks them; it has Street mode on the GAME MODE menu instead. The blood code still works.",
+        img: ["le2cd_jp_title.png"], doc: "le2_segacd.md#japanese-disc-the-western" }
     ]
   }
 };

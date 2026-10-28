@@ -100,6 +100,10 @@ proof nobody has found it.
 - ★ Uncalled in retail: a script dump, screenshot and memory dumps to the developer's PC, and an anti-piracy warning
   screen whose European-style image is on the US disc. The LETHAL.STR intro movie is on both discs but never
   played. ✓/○
+- ★ **Stage scripts compared** across the source, the prototype and retail. Retail drops the source's highway-chase
+  bikers (Drug 4) and LE2's balcony-railing gimmick, mine-cart ride and working elevator, and adds crane-crate
+  gunmen to Drug 1 and Gatling guns to the train. The guns LE2 enemies carried are written to a list nothing reads.
+  ✓/○
 - ★ Unused audio: an LE2 music cue (`SD2_Open`, 614) nothing plays, and two sound samples no cue reaches. The Konami
   logo movie is stopped 20 frames early. ✓/○
 - The 1997-01-31 prototype keeps fuller debug output; its padding file is empty. ✓ Its title and menu differences
@@ -115,10 +119,14 @@ proof nobody has found it.
 - LE1 Genesis: PUSH START vs PRESS START, the legal line, a US-only ™, and PAL tuning. Nothing hidden.
 
 ## Graphics ([report](graphics.md))
-- ★ LE1 Genesis: 19 unused sprite frames, including a whole 4-frame animation of a man in a suit, motorcycle
-  in-betweens and a full-body gunman. Already cut in the 1993 beta. ○
+- ★ LE1 Genesis: 19 unused sprite frames, now in their real colours, including a whole 4-frame animation of a man
+  in a suit, motorcycle in-betweens, a full-body gunman and an orange fireball. Already cut in the 1993 beta. ○
 - ★ LE2 Genesis: 3 unused frames, a cowboy drawing and a falling pose at two sizes. ○
-- ★ LE1 Super Nintendo: an unused 8-frame armoured-car animation, an earlier drawing of the one the game streams;
+- ★ Arcade: in LE1, a crouching gunman frame, eight frames of a ski-masked robber leaning out to fire, and a
+  77-tile character in sunglasses and a long coat with no frame data at all; in LE2, a cowboy turning with his rifle
+  raised. LE2's debug sprite font has FIX VRAM / VRAM A / VRAM B / OBJ labels. ○
+- ★ LE1 Super Nintendo: an unused 8-frame armoured-car animation, an earlier drawing of the one the game streams in
+  the airport mission;
   and Japanese gun-check text that the USA and Europe ROMs load but never show. ○
 
 ## Sounds ([report](sound.md))

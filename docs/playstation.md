@@ -77,6 +77,14 @@ standard pad the d-pad moves the cursor, **R1 fires** and Cross reloads. Here th
 
 Test: [`tools/tests/ps1_jan19_build.lua`](../tools/tests/ps1_jan19_build.lua).
 
+**LE2 in this build** has a stage select of five stages (The Bank Robbery, The Stage Hold-Up, The Saloon Showdown,
+The Train Robbery, The Hide-Out) and borrows LE1's red title screen; its own title was still on the to-do list. The
+Stage Hold-Up has no script in the archive, and the bank and saloon stop at their LOADING screens. Every file their
+scripts name is on the rebuilt disc, so the hang may come from the music files, which are the prototype's, or
+from the build itself. ✓ (screens) / ○ (cause)
+
+![LE2 in the 19 January build: the borrowed title, the stage select, and the bank's loading screen](images/ps1_jan19_le2.png)
+
 ## Cut and changed between the source and retail ○/✓
 
 From the source compared against the US executable (addresses = file offset + `$8000F800`):
@@ -118,6 +126,48 @@ From the source compared against the US executable (addresses = file offset + `$
   on the Japanese disc the file entry points at sector 0 (an empty stub). ✓ (image) / ○ (uncalled)
 
 ![The unused warning screen on the US disc](images/ps1_warning_unused.png)
+
+## ★ Stage scripts: source, prototype and retail
+
+Every stage script was decoded from all three builds and compared. Formats: a `.SCP` is "SCP", a 16-bit instruction
+count and the instructions (opcode, then a path or `instparam[op]` 16-bit values); the prototype's `.LRF` is the same
+script followed by its packed resources; in retail the script sits inside each stage `.RAM` at offset `$71F4`. ✓
+
+The 19 and 31 January scripts are nearly identical (the prototype only drops the sound bank loads, and its Airport 1
+and Chemical 1 are cut-down stubs). The big changes came after the prototype. Retail adds opcodes 36–40 (revive with
+new hit points, an enemy muzzle flash, timed depth changes, and a move that follows the animation), and opcode 37
+fills a carried-weapon list that nothing in the executable reads, so the guns LE2 enemies once dropped are gone. ✓/○
+
+**Lethal Enforcers**
+- **Drug 4 (highway chase):** the source chains the helicopter's damage zones, and destroying each one sends in an
+  enemy biker from the left (`Link BIKE1 HELIZONE1 … -50 120`). Retail drops all eight links, so those bikers no
+  longer appear. ✓
+- **Drug 1:** retail adds a new gunman sprite set (`GUY.KRT`): two gunmen riding crane-carried crates across the
+  screen, and one coming out of the warehouse door in place of the old door animations. ✓
+- **Chinatown 4 (subway):** the boss, Chin, is unkillable until frame 3710 in retail. ✓
+- **Airport 3:** the plane's takeoff moves after the end of the round and gets a sound; a worker gunman is removed. ✓
+- **Bank 2:** a robber who comes out of a door at frame 2440 is removed (his door links remain). ✓
+- **Chinatown 1** ends about 3 seconds sooner; **Chemical 1**'s gun pickups glide across on their own instead of
+  riding the conveyor crates; **Airport 2** loses three box spawns and loads a gun pickup it never places. ○
+- In the source, Chemical 3 loads the Chinatown sound bank by mistake. ✓
+
+**Lethal Enforcers II**
+- **Saloon 1** was rewritten: the balcony railing gimmick is cut (gunmen breaking the railing, a gun dropping from
+  it), the chandelier and railing sprites become swinging doors, the poker players get their own sprites, and a
+  knife thrower, an innocent and a gunman are removed. In the source, two knife throwers clone themselves instead of
+  their knives, a bug retail fixes. ✓
+- **The mines lose their moving machinery:** Mine 5's opening cart ride, Mine 4's rolling cart and Mine 3's working
+  elevator cage are removed, each parked off-screen. ✓
+- **Saloon 7 (the duel)** no longer shows the "draw" sprite or plays its sound, though the sprite is still loaded. ✓
+- **The train** drops a horse, mounted bandits and an innocent the prototype loaded but never placed, and adds
+  Gatling guns when the wagon wall is blown open. ✓
+- **The bank** opens its curtains on timers instead of when gunmen die, and its troughs become unkillable. ○
+- Retail removes every music command from the LE2 scripts. The source has no scripts for the stagecoach (`STAGE1`),
+  the two bonus rounds, the skeleton-and-fireball boss (`MINE6`) or the ending (`MINE7`). ○
+
+**Planned content.** The to-do list's "Subway chase" was already done (Chinatown 4, `DrawSubway`), and the three
+missile types are all in use. There's no trace of the "Plane chase": no background type, script, sprite or string
+in any build. ○
 
 ## Unused files and sounds on the retail discs
 
@@ -165,4 +215,4 @@ Checked against every name either executable can build: literal paths, the stage
 ## Not done
 
 - No Europe disc to check whether it calls the warning screen.
-- LE2 in the 19 January build (two of its stage scripts are missing from the archive).
+- LE2 stages in the 19 January build (they stop at LOADING).

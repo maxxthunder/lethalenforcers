@@ -8,7 +8,9 @@ Lethal Enforcers' decoder (`$1DD2`) copies from a 1 KB ring buffer; LE2's (`$538
 Every offset in each ROM was tried, and blocks whose output matches their size header were kept: 2,157 in LE1 and
 1,917 in LE2. A block counts as used if anything points at it: an absolute pointer, a PC-relative `LEA`, LE1's
 per-section background tables (from `$1B86`) or LE2's 10-byte record headers. Frames are laid out with the games' own
-8-byte sprite mappings, in grey (no palette).
+8-byte sprite mappings, in each object's own colours. An enemy's 9 colours come from a table (LE1 `$1361E`, LE2
+`$14F0A`) chosen by the colour id in its object-type record (LE1 `$FCEE`, LE2 `$C63E`); the frames were matched to
+types through their scripts and mappings. ○
 
 ○ read from the data: no script or code points at these. The layouts of LE1 groups C, E and G and of the LE2 frames
 were matched by tile count.
@@ -22,7 +24,7 @@ So these frames were already cut in the beta.
 |-------|---------------|----------------------------------------|
 | A | `$10A690`, `$10A878` (in-between frames of a figure) | script `$7B08E` jumps from `$10A48E` to `$10AA76` |
 | B | `$113CAE`, `$113E4C`, `$113FF2`, `$1142EC` (arms-raised poses) | script `$7B9CA` shows `$113B34` three times instead |
-| C | `$11A9CE` (a white cloud or smoke shape) | none |
+| C | `$11A9CE` (an orange fireball: the explosion object, drawn with palette line 3's colours 10–15) | none |
 | D | `$138E08` (crouching runner) | script `$7CA48` goes from `$138BF2` to `$1390BE` |
 | E | `$148232`, `$148518`, `$1487C0` (full-body gunman, arms spreading) | script `$7F196` goes from `$1480CE` to `$148A4A` |
 | F | `$1589D4`, `$159514` (motorcycle frames) | script `$7CEE8` alternates only `$15841C` and `$158F66` |
@@ -50,7 +52,7 @@ stage tables in banks `$86` and `$81` feed the streamed animation frames.
 
 Each ROM holds 1,485 compressed blocks. 1,475 have a pointer (any 3-byte pointer in banks `$80`–`$86`, or an
 immediate address-and-bank pair). Banks `$86`–`$BF` are byte-identical in the USA, Europe and Japan ROMs, so all
-three have the same unused blocks. ○ No palettes were located, so the images are grey.
+three have the same unused blocks. ○
 
 - **★ An unused 8-frame armoured-car animation** (`$A4AD32`, `$A4B1D8`, `$A4B680`, `$A4BB7B`, `$A4BEAC`,
   `$A4C1E9`, `$A4C41E`, `$A4C70D`). The game streams a redrawn set of the same eight poses stored right after it
@@ -62,9 +64,47 @@ three have the same unused blocks. ○ No palettes were located, so the images a
   in the Latin font there.
 - `$8BFAEA` unpacks to zeros, and `$BCF929` (the last block in bank `$BC`) looks more like sound data than tiles.
 
-![Unused armoured-car frames (yellow boxes) beside the set the game streams, and the Japanese gun-check text](images/snes_unused_gfx.png)
+The armoured car belongs to **mission 3 (the airport), section 2**: the spawn list for that section (`$85B616`) holds
+one object of animation set `$14`, the only use of sets `$14`/`$15`. That section loads one special object palette
+(OBJ palette 2, from `$88E0DE`), which is a grey ramp; the car is shown in it below, though its sprite palette bits
+weren't traced. ○
+
+![Unused armoured-car frames (yellow boxes) beside the set the game streams, in the section's object palette](images/snes_unused_car.png)
+
+![The Japanese gun-check text (2bpp), with the armoured-car frames in grey](images/snes_unused_gfx.png)
+
+## Arcade
+
+Sprite codes only; the tilemap ROMs weren't checked. LE1's sprites are 6bpp 16×16 tiles in `191a04`–`a06` (the
+K053245 swaps code bits 1–4 before lookup); objects come from a kind table at `$F824`, with action tables, 4-byte
+animation steps and two frame formats per bank, and 64-colour palettes in bank 18. LE2's are 8bpp tiles in
+`312a08`–`a11`, with a 67-entry kind table (`$2254A4` in EAA), 8-byte animation steps and 8-byte frame parts; its
+palettes weren't found, so LE2 is grey. A code counts as used if any animation table or special table reaches it.
+LE1 has 15,218 non-blank codes, 626 unreached; LE2 has 31,691, 518 unreached. Most of LE1's leftovers are font,
+test-pattern and HUD pieces drawn by code, which aren't claimed here. ○
+
+- **★ LE1: a crouching, running gunman in a suit** (bank 7, frame `$06CE`, codes `$2D1D`–`$2D2A`), between two used
+  frames of the same animation. Nothing points at it and its tiles are used nowhere else.
+- **★ LE1: eight frames of a ski-masked robber leaning out to fire** (bank 2, `$1608`–`$176B`, codes
+  `$1F60`–`$1F9B`): an arm reaching out with a pistol and a muzzle flash, then head-and-gun pieces, between used
+  robber frames.
+- **★ LE1: a whole character with no frame data**: 77 tiles (`$2956`–`$29A2`) of a man in sunglasses and a long coat
+  in about six poses, probably a walk. No frame anywhere uses them. Smaller orphan tile sets show a rifleman, a
+  purple-clad figure, legs in red, and a soldier (colours borrowed from neighbouring codes).
+- **LE1 effects bank:** a 4-frame debris or glass-shard animation, a large embossed disc and a hat, none referenced
+  (grey: palette unknown). Bank 24 also has an unreferenced soldier and a near-duplicate of a cook with his hands up.
+- **★ LE2: a cowboy turning with his rifle raised** (`$25F306`), the in-between frame just before a used one; 22 of
+  its tiles are used nowhere else. Also partial leftovers: an old bearded prospector with his arms up, a lying body,
+  half a desert rock, and smoke effects.
+- **LE2's debug sprite font** (`$0000`–`$007F`) has labels reading FIX VRAM, VRAM A, VRAM B, OBJ, G, E and P,
+  apparently for a memory or graphics viewer among the debug tools. Some of it is drawn, so it's a lead, not proof.
+- **Revisions:** all LE1 sets share their graphics ROMs. The earliest (`lethalenux`) uses a different rating-word
+  sprite, and the Japanese set's tables drop the INNOCENT VICTIM banner frame (whether it shows another way wasn't
+  checked). LE2's three sets reference the same sprites.
+
+![Unused arcade sprites (yellow boxes) beside the used frames around them](images/arcade_unused_gfx.png)
 
 ## Not done
 
-- Real palettes (no CRAM capture); the LE2 Europe ROM; any uncompressed graphics outside these blocks.
-- The arcade tile ROMs. Which Super Nintendo mission uses the armoured car.
+- The LE2 Europe ROM; any uncompressed graphics outside these blocks.
+- The arcade tilemap ROMs, and LE2's sprite palettes.

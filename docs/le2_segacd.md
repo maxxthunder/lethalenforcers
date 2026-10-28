@@ -55,7 +55,8 @@ Code 1's level select is what replaced Street mode's stage select.
 Compared with the Japanese Mega-CD release by byte diff and relocation-aware alignment. Only `DEMO1.BIN`,
 `SUBCODE.BIN`, `ENDING.BIN` and the system area differ; every `DATA`, `BONUS`, `PCM` and `DEMO2` file is identical,
 so graphics, stages and voices are the same. The Japanese build is five days newer (header date 09111994 vs
-09061994). ✓ verified byte by byte · ○ read from the code; the Japanese BIOS wasn't available to boot it.
+09061994). Run in BizHawk with the Japanese Mega-CD BIOS (v1.00s); its Start button opens the CD player, and A
+then Start boots the disc. ✓ seen in an emulator or verified byte by byte · ○ read from the code
 
 - **The level-select code is Street mode in disguise.** That Street mode's stage select became the US cheat code is
   already known; what's new (★) is the shared flag. Japan's GAME MODE menu offers PRACTICE, ARCADE and STREET
@@ -63,7 +64,11 @@ so graphics, stages and voices are the same. The Japanese build is five days new
   reads it with the same code in both versions (`SUBCODE` `$101E`, `$3FF8`/`$3FFC`; `ENDING` `$666C`) to replace the
   stage order with a stage select. ✓ (tables) / ○ (flow)
 - **★ Code 1 is dead in Japan.** The Up Up Down Down Left Right Left Right A B C table is still there (`$21732`), but
-  nothing points to it; the checker (`$216FC`) only tests the blood code. ✓
+  nothing points to it; the checker (`$216FC`) only tests the blood code. In BizHawk, 40 tries of the code
+  through the intro and title never set `$B916`, while the blood code took on the 22nd try; on the US disc the same
+  script sets both. ✓ Test: [`tools/tests/le2_segacd_jp_codes.lua`](../tools/tests/le2_segacd_jp_codes.lua)
+
+![The Japanese title](images/le2cd_jp_title.png)
 - **Blood code: the same** buttons, flag `$B918` and input buffer `$9462` (table at `$21742`). ✓
 - **★ Each disc keeps the other region's title graphics.** US loads tiles from `$23BE8`/`$2501C` and Japan from
   `$26352`/`$27A6A`; the data is the same, so the US disc carries the Japanese set unused (`$263BE`/`$27AD6`) and
