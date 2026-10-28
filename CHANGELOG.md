@@ -4,6 +4,11 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.8.0 (2026-10-28)
+- **Notes:** [unused graphics](docs/graphics.md) for Super Nintendo: the graphics unpacker and load lists decoded;
+  an unused 8-frame armoured-car animation (an earlier drawing of the streamed one), and Japanese gun-check text
+  loaded but never shown in the USA and Europe ROMs.
+
 ## 1.7.0 (2026-10-28)
 - **Notes:** the wiki drafts are gone; the reports in `docs/` and this changelog replace them.
 - **README:** version badge and a link to this changelog.

@@ -118,6 +118,8 @@ proof nobody has found it.
 - ★ LE1 Genesis: 19 unused sprite frames, including a whole 4-frame animation of a man in a suit, motorcycle
   in-betweens and a full-body gunman. Already cut in the 1993 beta. ○
 - ★ LE2 Genesis: 3 unused frames, a cowboy drawing and a falling pose at two sizes. ○
+- ★ LE1 Super Nintendo: an unused 8-frame armoured-car animation, an earlier drawing of the one the game streams;
+  and Japanese gun-check text that the USA and Europe ROMs load but never show. ○
 
 ## Sounds ([report](sound.md))
 - ★ LE1 Genesis: samples `$02`–`$1B` are never played and can't be picked in the sound test; four long samples

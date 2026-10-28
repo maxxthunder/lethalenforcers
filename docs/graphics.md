@@ -1,4 +1,4 @@
-# Unused graphics (Genesis): research notes
+# Unused graphics: research notes
 
 Both Genesis cartridges pack their sprite graphics with the same Konami LZ format, decoded in
 [`tools/klz.py`](../tools/klz.py). Each block starts with a size word, then flag bytes read low bit first. The commands
@@ -40,7 +40,31 @@ So these frames were already cut in the beta.
 
 ![Unused frames (yellow boxes) beside the used frames around them](images/le2md_unused_frames.png)
 
+## Lethal Enforcers (Super Nintendo)
+
+All Super Nintendo graphics go through one unpacker (`$80AFE5`, the same one the sound driver uses). It streams into a
+1 KB ring in WRAM, which is copied to VRAM by DMA; nothing is DMA'd straight from ROM. The format has no flag byte:
+`$00`–`$7F` copy from the ring, `$80`–`$9F` literals, `$A0`–`$BF` literals interleaved with zeros, `$C0`–`$DF` a
+repeated byte, `$E0`–`$FF` zero runs. A header bit marks bitplanes stored split. Load lists live in bank `$83`, and
+stage tables in banks `$86` and `$81` feed the streamed animation frames.
+
+Each ROM holds 1,485 compressed blocks. 1,475 have a pointer (any 3-byte pointer in banks `$80`–`$86`, or an
+immediate address-and-bank pair). Banks `$86`–`$BF` are byte-identical in the USA, Europe and Japan ROMs, so all
+three have the same unused blocks. ○ No palettes were located, so the images are grey.
+
+- **★ An unused 8-frame armoured-car animation** (`$A4AD32`, `$A4B1D8`, `$A4B680`, `$A4BB7B`, `$A4BEAC`,
+  `$A4C1E9`, `$A4C41E`, `$A4C70D`). The game streams a redrawn set of the same eight poses stored right after it
+  (`$A4C9F3`–`$A4E841`, from records `$86A218`–`$86A30F`). The poses match but most tiles differ, so the unused set
+  looks like an earlier drawing of the vehicle. Nothing points at it: no 3-byte pointer to any of the eight. ✓ (bytes)
+- **★ Japanese gun-check text in every region** (`$89A834`, 2bpp): 照準セット チェック, 2Pトリガーを引く,
+  ターゲットの中心を狙って ("aim set check", "pull the 2P trigger", "aim at the centre of the target"). All three ROMs
+  load it to VRAM (list `$8383BC`), but only the Japanese tilemap uses it; the USA and Europe ROMs show "ADJUST AIM"
+  in the Latin font there.
+- `$8BFAEA` unpacks to zeros, and `$BCF929` (the last block in bank `$BC`) looks more like sound data than tiles.
+
+![Unused armoured-car frames (yellow boxes) beside the set the game streams, and the Japanese gun-check text](images/snes_unused_gfx.png)
+
 ## Not done
 
 - Real palettes (no CRAM capture); the LE2 Europe ROM; any uncompressed graphics outside these blocks.
-- Super Nintendo graphics, and the arcade tile ROMs.
+- The arcade tile ROMs. Which Super Nintendo mission uses the armoured car.
