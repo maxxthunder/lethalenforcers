@@ -33,8 +33,8 @@ proof nobody has found it.
 - ★ **Civilian-penalty toggle:** pause, A Y A Y L R L R X B B B B. ✓
 - ★ **Section select** on the Stage Select screen. ✓
 - ★ **Uncalled debug routine in the Europe and Japan releases:** Select toggles civilian penalties. ○
-- ★ **Uncalled debug-key handler:** Select + buttons on pads 1 and 2 fire stage events directly (one is the
-  Chemical Plant's NIGHT VISION). ○
+- ★ **Uncalled debug-key handler**, made live by patching in a call: Select+R skips the section, Select+X turns on
+  NIGHT VISION, Select+B opens a large-sprite viewer. ✓
 - **Text decoded** ([`tools/snestext.py`](../tools/snestext.py)). The NIGHT VISION banner turned out to be normal
   gameplay in the Chemical Plant. ✓
 - ★ **Third debug screen**, mode 17 ("OBJ"/"BG1" test): FF62-1F04. ✓ The other two (Sound Check FD62-1F04, Gun
@@ -72,7 +72,24 @@ proof nobody has found it.
 - Level select (known, Sega Retro): Up Up Down Down Left Right Left Right A B C on the title. ✓
 - Blood mode (known, Sega Retro): A C B B Up Up Up Left Left A B C C on the title. Hits leave blood splats, as
   with the arcade's VIOLENT MODE. ✓ New here: how it works (flag `$B918`, splat object `$15B`).
-- ★ The **Street mode** text is on the US disc, but no menu can reach it. ○
+- ★ The **Street mode** text is on the US disc, but no menu can reach it. ○ A full string check found no other
+  unused text on the Genesis or CD. The CD credits drop two Genesis staff names (GAINSBOURG OUCHI, DEVI
+  KOBAYASHI) for K. DIG IMAI and add eight Special Thanks names.
+
+## Regional differences ([report](regions.md))
+- ★ LE2 arcade: the Japanese set has on-screen kana captions for the voice lines; the Asia set still calls them
+  through an empty stub, and the US set removed them. Each region also has its own difficulty curve, and Japan
+  inverts the stage-select and mirror DIP switches. ○
+- LE2 Genesis: the US cartridge boots on Japanese consoles and hides its ™ there, as if a Japanese release was
+  planned. ○
+- LE1 Genesis: PUSH START vs PRESS START, the legal line, a US-only ™, and PAL tuning. Nothing hidden.
+
+## Sounds ([report](sound.md))
+- ★ LE1 Genesis: samples `$02`–`$1B` are never played and can't be picked in the sound test; four long samples
+  (`$5E`–`$61`, 21–29 KB, likely voices) are only reachable from the sound test. ○
+- ★ LE2 Genesis: about 40 samples (`$02`–`$20` and others) and two effects are never played in the game. Leftover
+  enemy-script lookups suggest some were once used. ○
+- LE1 Super Nintendo: every voice and music track is used; effect `$34` "SIREN" is sound-check only. ○
 
 ## Tools
 

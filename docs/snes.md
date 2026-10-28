@@ -86,7 +86,7 @@ arcade staff list), one string stands out:
 
 ![NIGHT VISION in the Chemical Plant](images/snes_night_vision.png)
 
-## ★ New: uncalled debug-key handler ○
+## ★ New: uncalled debug-key handler ✓
 
 Chasing NIGHT VISION led to a routine at `$829E52` (USA and Europe; `$829E5C` in Japan) that nothing calls, by
 `JSL`, `JSR`, `JML` or pointer. It's a set of developer button combos that fire stage events directly:
@@ -102,9 +102,32 @@ Chasing NIGHT VISION led to a routine at `$829E52` (USA and Europe; `$829E5C` in
 | 2 | Select | B | Event `$10` |
 | 2 | Select | Left | `$C4` = 8 |
 
-Events `$0A` and `$10` are the same ones the game fires itself elsewhere (`$848A7C`, `$80B955`). The routine
-dispatches on `$1EF6` through a four-entry table (`$9E8C`, `$9F0F`, `$9F7A`, `$A023`), so it has more pages than
-this first one. Those pages weren't traced.
+Events `$0A` and `$10` are the same ones the game fires itself elsewhere (`$848A7C`, `$80B955`).
+
+**Made live in Mesen.** Redirecting gameplay's per-frame `JSL $8295A2` (at `$808606`) to a stub in free ROM
+(`$80C8E0`) that also calls `$829E52` brings the keys to life:
+
+| Combo | Seen |
+|-------|------|
+| Select + X | NIGHT VISION switches on immediately, even in the bank (with garbled graphics: that stage lacks its assets) |
+| Select + R | **Section skip:** `$1B10` = 1, and the end-of-section ACCURACY tally appears |
+| Select + Y | Starts the `$1D5A` event sequence; a gun pickup appears at the screen edge |
+| Select + B | Opens page 1, a **large-sprite viewer**: shows "CAUTION!", B toggles to the LETHAL ENFORCERS logo, Select returns |
+
+The first group reacts to either controller; the pad-2-only group (`$22`/`$26`: Select+Up and others) did nothing
+in these runs.
+
+![Select+X, Select+R, Select+Y, and page 1's two sprites](images/snes_debug_keys.png)
+
+The routine has four pages, chosen by `$1EF6` (table `$9E8C`, `$9F0F`, `$9F7A`, `$A023`):
+- **Page 0:** the combos above.
+- **Page 1:** the sprite viewer (object `$0830`, images `$F76B`/`$F7AC`).
+- **Page 2:** press X three times to create two markers, moved by pad 1's and pad 2's d-pads. Their positions go to
+  `$1CCE`–`$1CD4`, the variables the NIGHT VISION sequence uses, so it's a positioning tool for that effect. Only
+  reachable by setting `$1EF6` = 2; no visible result in the test.
+- **Page 3:** calls `$82B4AC`.
+
+Test: [`tools/tests/snes_debug_keys.lua`](../tools/tests/snes_debug_keys.lua).
 
 ## ★ New: Europe and Japan differences ○
 

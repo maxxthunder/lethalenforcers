@@ -1,0 +1,58 @@
+# Unused sounds (consoles): research notes
+
+Every sound ID the game code asks for (immediates, lookup tables, enemy action scripts, stage scripts, voice queues
+and variables played later), compared with each game's sound table. All ○: read from the code. Nothing here was
+played back to confirm.
+
+## Lethal Enforcers (Genesis)
+
+The request routine is `JSR $84000` (→ `$84042`), with the ID in d0; `$F1`–`$FF` are commands. The table at
+`$879B4` has 8-byte entries:
+
+| IDs | What they are |
+|-----|---------------|
+| `$01`–`$63` | Samples (PCM), routed to player-1 or player-2 channels by byte 7 |
+| `$64`–`$7E` | Sound effects |
+| `$7F`–`$93` | Music |
+
+The Options sound test (`$3B58`) plays BGM 0–`$14` (as +`$7F`, all music) and SE 0–`$62` (as +`$1C`). So
+**`$01`–`$1B` can't be picked in the sound test.**
+
+- **★ Never requested and not in the sound test: `$02`–`$1B`.** They're low-priority samples. `$02`–`$15` are 20
+  short clips of 2–4 KB each (`$08` is the same data as `$05`); `$16`–`$1B` are player-channel copies of `$04`–`$06`.
+- **★ Only playable through the sound test:** `$5E`, `$5F`, `$60`, `$61`. These are long, top-priority samples
+  (21–29 KB) at `$168000`, `$138000`, `$148000` and `$158000`, the best candidates for unused voice clips. Also
+  `$38` and `$62` (shorter samples) and effects `$6D` and `$79`.
+- All 21 music tracks are used. The 1993-08-13 beta has the same table, shifted by `$10`.
+
+## Lethal Enforcers (Super Nintendo)
+
+Effects go through `JSL $808422`. Music goes through `$80ABED` (table `$83943E`, 23 tracks), and voices through
+`$80AC4C` (table `$83949A`, 69 clips). The hidden Sound Check Mode lists 23 BGM, 69 voices and 47 effects by name.
+
+- All 23 music tracks and all 69 voices are used.
+- **Effect `$34` "SIREN":** only reachable from the Sound Check Mode.
+- **Effect `$01`:** never requested and not in the sound check. Whether it holds a real sound isn't known: the
+  sound CPU's program is stored compressed at file `$1C0000` and wasn't unpacked.
+
+## Lethal Enforcers II (Genesis)
+
+The same sound driver as LE1. The request routine is `JSR $30700` (→ `$30852`) and the table is at `$343F8`
+(samples `$01`–`$6E`, effects `$6F`–`$99`, music `$9A`–`$AF`). Its sound check covers every ID from `$02` to `$AF`,
+so everything below is "sound check only".
+
+- **Never requested in play:**
+  - `$02`–`$20`: the same family as LE1's `$02`–`$1B`. `$02`–`$16` are 21 short clips; `$17`–`$20` are
+    player-channel copies. A lookup in the enemy action code (`$34FA`) still has entries for `$18`, `$1B`, `$1D` and
+    `$1E`, but no enemy script uses them, so they look like clips enemy scripts once played.
+  - `$25` (the same sample as `$23`, at higher priority).
+  - `$2F` and `$31` (variants of `$30`).
+  - `$4B` and `$4C` (copies of `$4A`).
+  - Effects `$7E` and `$81`.
+- All 22 music tracks are used.
+
+## Not done
+
+- Listening to the candidates. Raw dumps of LE1 Genesis `$5E`–`$61` treated as 8-bit PCM don't centre on 128, so
+  the samples may be compressed; playing them in the sound test with an emulator's audio dump would settle it.
+- The Super Nintendo sound CPU program (compressed) and the Sega CD PCM files weren't examined.

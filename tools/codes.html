@@ -88,7 +88,10 @@ const GAMES = {
         p: "Already known, but published lists give the buttons wrong. This is the sequence stored in the game.", doc: "snes.md" },
       { t: "OBJ / BG1 test screen", n: 1, s: "Tested", how: "Game Genie FF62-1F04, then GAME START on Option Mode",
         p: "A third hidden debug screen: a crosshair the d-pad moves over a cyan and magenta block; Select switches OBJ to BG1. The other two codes in the same spot are known: FD62-1F04 (Sound Check) and D562-1F04 (Gun Check).",
-        img: ["snes_mode17_obj.png", "snes_mode17_bg1.png"], doc: "snes.md#debug-modes-three-two-known" }
+        img: ["snes_mode17_obj.png", "snes_mode17_bg1.png"], doc: "snes.md#debug-modes-three-two-known" },
+      { t: "Debug keys", n: 1, s: "Tested", how: "Needs a patch: call $829E52 each frame (see the test script), then hold Select and press R, X, Y or B",
+        p: "An uncalled developer routine. Select+R skips the section, Select+X switches on NIGHT VISION anywhere, Select+Y starts an extra event, Select+B opens a large-sprite viewer.",
+        img: ["snes_debug_keys.png"], doc: "snes.md#-new-uncalled-debug-key-handler-" }
     ],
     "Genesis": [
       { t: "NO DAMAGE (1993-08-13 beta)", n: 1, s: "Tested", how: "Beta only: press C on the title menu (ARCADE MODE)",
