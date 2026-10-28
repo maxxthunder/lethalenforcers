@@ -65,7 +65,7 @@ footer a { color: var(--accent); }
   <div class="key"><span><span class="badge">NEW</span> on no published list we found</span>
     <span><span class="tag">Tested</span> entered in an emulator</span><span><span class="tag">From the code</span> read, not entered</span></div>
   <div class="gcards" role="group" aria-label="Game">
-    <button class="gcard" data-game="le1" aria-pressed="true">Lethal Enforcers<small>Arcade, Super Nintendo, Genesis, Sega CD</small></button>
+    <button class="gcard" data-game="le1" aria-pressed="true">Lethal Enforcers<small>Arcade, Super Nintendo, Genesis, Sega CD, PlayStation</small></button>
     <button class="gcard le2" data-game="le2" aria-pressed="false">Lethal Enforcers II<small>Gun Fighters: arcade, Genesis, Sega CD</small></button>
   </div>
   <div class="seg" id="versions" role="radiogroup" aria-label="Version"></div>
@@ -103,7 +103,14 @@ const GAMES = {
     "Sega CD": [
       { t: "Stage select, labels included", n: 1, s: "Tested", how: "Patch 05 → 07 at disc image offsets $5029AD and $502A03 (or PRG-RAM $3C9AD, $3CA03)",
         p: "The Genesis stage select works here too, and unlike the cartridge the disc still has its STAGE and SECTION labels. Stage 3, section 1 started partway into the airport stage.",
-        img: ["segacd_options.png", "segacd_stage_select.png"], doc: "segacd.md" }
+        img: ["segacd_options.png", "segacd_stage_select.png"], doc: "segacd.md" },
+      { t: "Stage select (Japanese disc)", n: 1, s: "From the code", how: "Patch 05 → 07 at disc image offsets $5029AB and $502A01 (PRG-RAM $3C9AB, $3CA01)",
+        p: "The same patch on the Mega-CD disc, two bytes earlier because PUSH START is shorter than PRESS START.", doc: "segacd.md#japanese-mega-cd-disc" }
+    ],
+    "PlayStation (I & II)": [
+      { t: "Debug overlay", n: 1, s: "Tested", how: "GameShark 8006C1C4 0001 (USA) · 8006B8BC 0001 (Japan); shows in gameplay",
+        p: "A developer readout of frames per second and polygon, sprite and draw-mode counts in the top left. The source code toggles it with R2, but no released build can turn it on. Covers both games on the disc.",
+        img: ["ps1_debug_overlay.png"], doc: "playstation.md#debug-overlay-" }
     ],
     "Arcade": [
       { t: "Developer stats page (lethalenux, lethalenua)", n: 1, s: "Tested", how: "Uncalled: point the GAME AUDITS entry at it in MAME (see the test script)",
@@ -134,7 +141,7 @@ const GAMES = {
         p: "Already known. Every hit on a person leaves a blood splat, like the arcade's VIOLENT MODE setting.",
         img: ["le2cd_code2_blood.png"], doc: "le2_segacd.md#code-2-is-a-blood-mode-" },
       { t: "Street mode text", n: 1, s: "From the code", how: "Unused on the US disc",
-        p: "The Japan-only Street mode's text is still on the US disc, but the menus only offer Arcade and Practice.", doc: "le2_segacd.md" }
+        p: "The Japan-only Street mode's text is still on the US disc, but the menus only offer Arcade and Practice. The level-select code sets the same flag Street mode does ($B916), so the code is Street mode in disguise. The Japanese disc keeps the level-select button table but never checks it.", doc: "le2_segacd.md#japanese-disc-the-western" }
     ]
   }
 };

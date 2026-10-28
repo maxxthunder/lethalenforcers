@@ -3,8 +3,9 @@
 Secrets found by disassembling every version of *Lethal Enforcers* and *Lethal Enforcers II: Gun Fighters*, each one
 checked in an emulator. **[All codes on one page →](tools/codes.html)** (open the file in a browser)
 
-- **Lethal Enforcers:** arcade (all nine revisions), Super Nintendo, Genesis (with the 1993-08-13 beta), Sega CD.
-- **Lethal Enforcers II:** arcade (EAA, UAA, JAA), Genesis, Sega CD.
+- **Lethal Enforcers:** arcade (all nine revisions), Super Nintendo, Genesis (with the 1993-08-13 beta), Sega CD (USA and Japan).
+- **Lethal Enforcers II:** arcade (EAA, UAA, JAA), Genesis, Sega CD (USA and Japan).
+- **Lethal Enforcers I & II (PlayStation):** USA, Japan (*Deluxe Pack*) and the 1997-01-31 prototype.
 
 ## What's new here
 
@@ -16,7 +17,11 @@ checked in an emulator. **[All codes on one page →](tools/codes.html)** (open 
 - **Lethal Enforcers II arcade:** three developer tools nothing can reach (character viewer, object editor, object
   viewer) and build switches for a debug mode.
 - **Lethal Enforcers II Genesis:** an orphaned "skip event" debug command.
-- **Lethal Enforcers II Sega CD:** unused Street mode text on the US disc, and how the blood code works.
+- **Lethal Enforcers II Sega CD:** unused Street mode text on the US disc, how the blood code works, and proof the
+  level-select code is Street mode under another name.
+- **Japanese Sega CD discs:** LE1's restores enemy behaviour the US disc lost; LE2's drops the level-select code.
+- **PlayStation:** a debug overlay with its switch removed (GameShark 8006C1C4 0001), and what's in the source
+  archive hidden on the disc.
 
 The short version is in [docs/README.md](docs/README.md), with one report per version beside it (addresses, code
 listings, screenshots).

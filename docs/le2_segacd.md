@@ -1,6 +1,6 @@
 # Lethal Enforcers II: Gun Fighters (Sega CD): secrets report
 
-Disc checked: USA (data track 6,312 sectors). The title program is `DEMO1.BIN` and the game is `SUBCODE.BIN`; both
+Discs checked: USA (data track 6,312 sectors) and Japan ([below](#japanese-disc-the-western)). The title program is `DEMO1.BIN` and the game is `SUBCODE.BIN`; both
 run on the sub CPU from PRG-RAM (`DEMO1` at `$20000`, `SUBCODE` at `$0`), as in LE1's CD version. Method: data track
 extracted with the CHD reader, string dump, 68000 disassembly, and BizHawk runs.
 
@@ -50,6 +50,32 @@ Street mode is known as a Japan-only feature. The US `DEMO1.BIN` still has its s
 (`$22B64` = PRACTICE, ARCADE; `$22B6C` = PRACTICE MODE, ARCADE MODE), so nothing in the US version can show them.
 Code 1's level select is what replaced Street mode's stage select.
 
+## Japanese disc: The Western
+
+Compared with the Japanese Mega-CD release by byte diff and relocation-aware alignment. Only `DEMO1.BIN`,
+`SUBCODE.BIN`, `ENDING.BIN` and the system area differ; every `DATA`, `BONUS`, `PCM` and `DEMO2` file is identical,
+so graphics, stages and voices are the same. The Japanese build is five days newer (header date 09111994 vs
+09061994). ✓ verified byte by byte · ○ read from the code; the Japanese BIOS wasn't available to boot it.
+
+- **★ The level-select code is Street mode in disguise.** Japan's GAME MODE menu offers PRACTICE, ARCADE and STREET
+  (tables at `$22AF0`/`$22AFC`). Choosing STREET sets **`$B916` = 1**, the same flag the US code 1 sets, and the game
+  reads it with the same code in both versions (`SUBCODE` `$101E`, `$3FF8`/`$3FFC`; `ENDING` `$666C`) to replace the
+  stage order with a stage select. ✓ (tables) / ○ (flow)
+- **★ Code 1 is dead in Japan.** The Up Up Down Down Left Right Left Right A B C table is still there (`$21732`), but
+  nothing points to it; the checker (`$216FC`) only tests the blood code. ✓
+- **Blood code: the same** buttons, flag `$B918` and input buffer `$9462` (table at `$21742`). ✓
+- **★ Each disc keeps the other region's title graphics.** US loads tiles from `$23BE8`/`$2501C` and Japan from
+  `$26352`/`$27A6A`; the data is the same, so the US disc carries the Japanese set unused (`$263BE`/`$27AD6`) and
+  Japan carries the US set (`$23B7C`/`$24FB0`). ✓ Which set shows which logo wasn't seen on screen.
+- **Title differences:** the US title adds a sprite object (data `$217E0`, likely the "Gun Fighters" part of the
+  logo); Japan never spawns it, though its data is still there (`$21752`). The title plays sound `$1E` in the US and
+  `$1F` in Japan, probably the announcer reading the title. ○
+- **Two bug fixes in Japan:** a negative HP is clamped to 0 before drawing a meter, for the boss (`SUBCODE` `$1B24`)
+  and at `$7820` (US `$781C`). In the US, overkill damage may draw a garbage meter. ○ Not reproduced.
+- **Labels:** the ending reads "GUN FIGHTERS" in the US and "THE WESTERN" in Japan (`ENDING` `$692E`); staff credits
+  are identical. Serials T-95025 (US) and T-95034 (Japan). ✓
+- No censorship difference: neither shows blood by default, and both have the same blood code and data. ✓
+
 ## Checked and found nothing
 
 - **Other codes:** there are only the two sequences. `$B916` is also read by the game (`SUBCODE` `$101E`,
@@ -58,4 +84,4 @@ Code 1's level select is what replaced Street mode's stage select.
 
 ## Not done
 
-- No Japan or Europe disc to compare.
+- No Europe disc to compare.

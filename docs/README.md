@@ -19,6 +19,8 @@ proof nobody has found it.
 | LE I | Super Nintendo | **Third debug screen** ("OBJ"/"BG1"): Game Genie FF62-1F04 | ✓ ★ |
 | LE I | Genesis beta | **NO DAMAGE:** press C on the title menu | ✓ ★ |
 | LE I | Arcade (earliest sets) | **Developer stats page** nothing calls | ✓ ★ |
+| LE I & II | PlayStation | **Debug overlay** whose R2 switch was removed: GameShark 8006C1C4 0001 | ✓ ★ |
+| LE II | Sega CD | **Level-select code = Street mode:** same flag; Japan's disc keeps the code but never checks it | ✓/○ ★ |
 
 ## Lethal Enforcers
 
@@ -46,6 +48,9 @@ proof nobody has found it.
   stage 3 section 1 started midway through the airport stage. ✓
 - The game runs on the sub CPU, with the Genesis variables moved to PRG-RAM `$018000`+.
 - No codes, and no NO DAMAGE.
+- **Japanese disc:** a later build. ★ It restores four enemy turn commands in stage 5-3 that the US disc lost (the
+  Genesis carts have them) and gives one stage 1-1 frame new hit boxes. Reset moves from A+B+C+Start to the
+  console's Reset button. The stage-select patch works two bytes earlier. ✓/○
 
 ### Arcade ([report](arcade.md))
 - Build dates for all nine revisions are already listed in MAME's set names, and the date shows on the power-on
@@ -75,6 +80,19 @@ proof nobody has found it.
 - ★ The **Street mode** text is on the US disc, but no menu can reach it. ○ A full string check found no other
   unused text on the Genesis or CD. The CD credits drop two Genesis staff names (GAINSBOURG OUCHI, DEVI
   KOBAYASHI) for K. DIG IMAI and add eight Special Thanks names.
+- **Japanese disc (*The Western*):** ★ choosing STREET sets `$B916`, the flag the US level-select code sets, so the
+  US code is Street mode under another name. Japan keeps the code's button table but never checks it. ✓/○ Each disc
+  also carries the other region's title graphics unused, and Japan fixes two negative-HP meter bugs. ○
+
+## Lethal Enforcers I & II (PlayStation) ([report](playstation.md))
+- The `DUMMY.DA` file on both retail discs is an ARJ archive (known) holding two January 1997 snapshots of the
+  port's source: C++ code, stage scripts, assets, in-house tools and their docs. ✓
+- ★ **Debug overlay:** the source toggles it with R2, but the released builds never write the flag. Forced on, it
+  prints frame rate and polygon/sprite counts in play. GameShark `8006C1C4 0001` (USA), `8006B8BC 0001` (Japan). ✓
+- ★ Uncalled in retail: a script dump, a screenshot-to-PC routine, and an anti-piracy warning screen whose
+  European-style image is on the US disc. ○
+- The 1997-01-31 prototype keeps fuller debug output and a different title screen; its padding file is empty. ✓
+- USA vs Japan: each disc carries both title screens and loads its own. ✓
 
 ## Regional differences ([report](regions.md))
 - ★ LE2 arcade: the Japanese set adds Japanese subtitles (seen in MAME: 「1873年」, 「西部には」, ...); the Asia set

@@ -1,6 +1,6 @@
 # Lethal Enforcers (Sega CD): secrets report
 
-Discs checked: USA and USA (Alt). Their data tracks are identical (4,293 sectors, byte for byte), so the two dumps
+Discs checked: USA, USA (Alt) and Japan ([below](#japanese-mega-cd-disc)). Their data tracks are identical (4,293 sectors, byte for byte), so the two dumps
 differ only in the audio tracks, which I didn't compare. Method: data track extracted with the CHD reader from the
 nbajam sessions, the Genesis text decoder ([`tools/letext.py`](../tools/letext.py)), 68000 disassembly of a
 PRG-RAM dump, and BizHawk runs.
@@ -52,6 +52,33 @@ The two US dumps have the same track layout (23 tracks, identical lengths) and a
 audio track differs, but only in position: decoding the CHD audio hunks (FLAC) and comparing shows the Alt disc's
 audio is the same samples **shifted by 1,411 stereo samples (about 32 ms)**. Track 2 and the middle of track 13 both
 match exactly at that offset. So it's a different pressing or rip offset, not different content.
+
+## Japanese Mega-CD disc
+
+A later build: volume date 1993-09-03 (US 1993-08-18), build T001 (US R001). The sector layout is the same, and only
+six parts differ: the boot code, `SUBCODE`, `DEMO01`, `DATA11`, `DATA53` and `END01`. The PCM sound files and
+`SYAGEKI` are byte-identical. There's no kana; the text is English, as on the US disc. Compared byte by byte and by
+relocation-aware alignment; the Japanese BIOS wasn't available to boot it. ✓ verified byte by byte · ○ read from the code
+
+- **★ Stage 5-3 enemy turns restored** (`DATA53`). Japan adds four "turn around" script commands (`$0D`), each right
+  after a "spawn child object" command, at `$469B2`, `$46AEA`, `$46C50` and `$46D86`. All four Genesis ROMs
+  (including the beta) have them, so the US disc lost them and Japan puts them back. ✓ The handler (`SUBCODE`
+  `$1DAE0`) flips the object's X direction. ○
+- **★ New hit boxes on one stage 1-1 frame** (`DATA11` `$1F492`–`$1F4F1`). A tall body box and two side boxes become
+  a lower-body box, a head box and an arm box, and the frame's sprite pieces move 2 px left. No Genesis ROM has this,
+  so it's unique to the Japanese CD. ✓ Which character it belongs to wasn't identified.
+- **Soft reset reworked.** The US checks A+B+C+Start in the main CPU's VBlank (`$FF0714`) and restarts. Japan drops
+  that check and points the BIOS reset vector (`$FFFD02`) at the restart, so the console's Reset button does it; it
+  also stops CD audio and clears more state on reset. ○
+- **Ending palette** (`END01` `$282BC`): one 16-colour line differs, and Japan's matches the Genesis carts. ✓ Whether
+  the US colours look wrong on screen is unconfirmed.
+- **Gun port setup:** port 2 is configured as `$30` in Japan and `$50` in the US (`$A1000B`). ○
+- **Text:** "MEGA-CD STAFF" vs "SEGA-CD STAFF" (`END01` `$2F652`), "PUSH START" vs "PRESS START" (`DEMO01` `$3BAA2`),
+  and "KONAMI CO.,LTD." vs "KONAMI,INC." on the legal screen. These are the same changes as between the Japanese
+  and US cartridges. ✓
+- **Stage select:** identical, two bytes earlier because of the shorter PUSH START. Patch `05` → `07` at disc
+  `$5029AB` and `$502A01` (PRG-RAM `$3C9AB`, `$3CA01`). ✓ (bytes)
+- No region-only debug, cheat or code features, and no blood or censorship changes.
 
 ## Checked and found nothing
 
