@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lethal Enforcers Secret Codes</title>
+<meta name="description" content="Every hidden code, debug screen and leftover in Lethal Enforcers and Lethal Enforcers II, read from the games' own code and tested in emulators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<style>
+:root {
+  --bg: #101317; --panel: #1a1f26; --ink: #ecebe6; --muted: #a2a8b1; --line: #2c333d;
+  --accent: #d9443a; --accent-soft: #3a1c1b; --gold: #f2c14e; --gold-soft: #3a2f16; --plate: #0a0c0f;
+  --display: "Anton", Impact, sans-serif; --body: "Barlow", system-ui, sans-serif;
+  --mono: "Space Mono", ui-monospace, Consolas, monospace; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 var(--body); }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 18px; }
+h1 { font: 400 clamp(30px, 7vw, 46px)/1.05 var(--display); letter-spacing: .02em; margin: 0; text-transform: uppercase; }
+h1 span { color: var(--accent); }
+.sub { color: var(--muted); margin: 6px 0 0; max-width: 66ch; }
+.sub a { color: var(--accent); }
+.key { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 15px; }
+.gcards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.gcard { background: var(--panel); border: 2px solid var(--line); border-radius: 10px; padding: 14px 12px; cursor: pointer;
+  color: var(--ink); font: 400 clamp(18px, 4vw, 26px)/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; text-align: left; }
+.gcard small { display: block; margin-top: 6px; color: var(--muted); font: 400 14px/1.3 var(--body); text-transform: none; letter-spacing: 0; }
+.gcard:hover { border-color: var(--muted); }
+.gcard[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); }
+.gcard.le2[aria-pressed=true] { border-color: var(--gold); background: var(--gold-soft); }
+.gcard:focus-visible, .seg label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg label { padding: 6px 14px; cursor: pointer; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; font-weight: 600; }
+.seg label:hover { border-color: var(--muted); }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label:has(input:checked) { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.list { display: grid; gap: 12px; }
+.code { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
+.code h2 { margin: 0; font: 700 19px/1.3 var(--body); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge { font: 700 12px/1 var(--mono); padding: 4px 7px; border-radius: 4px; background: var(--gold); color: #1a1407; letter-spacing: .03em; }
+.tag { font: 600 13px/1 var(--body); padding: 4px 8px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+.how { background: var(--plate); border-radius: 6px; padding: 10px 12px; font: 700 15px/1.6 var(--mono); color: var(--gold); overflow-wrap: anywhere; }
+.code p { margin: 0; }
+.where { color: var(--muted); font-size: 15px; }
+.where a { color: var(--accent); }
+.shots { display: flex; flex-wrap: wrap; gap: 8px; }
+.shots img { max-width: 100%; width: 300px; height: auto; border-radius: 6px; border: 1px solid var(--line); cursor: zoom-in; image-rendering: pixelated; }
+dialog { padding: 0; border: 0; background: transparent; max-width: 96vw; }
+dialog img { max-width: 96vw; max-height: 90vh; image-rendering: pixelated; display: block; }
+dialog::backdrop { background: rgba(0,0,0,.85); }
+footer { color: var(--muted); font-size: 14px; }
+footer a { color: var(--accent); }
+@media (max-width: 520px) { .seg label { padding: 5px 11px; font-size: 15px; } .shots img { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Lethal Enforcers <span>Secret Codes</span></h1>
+    <p class="sub">Every hidden code, debug screen and leftover in both games, read from the games' own code and
+      tested in emulators. <a href="../docs/README.md">Research notes</a> have the addresses and proof.</p>
+  </header>
+  <div class="key"><span><span class="badge">NEW</span> on no published list we found</span>
+    <span><span class="tag">Tested</span> entered in an emulator</span><span><span class="tag">From the code</span> read, not entered</span></div>
+  <div class="gcards" role="group" aria-label="Game">
+    <button class="gcard" data-game="le1" aria-pressed="true">Lethal Enforcers<small>Arcade, Super Nintendo, Genesis, Sega CD</small></button>
+    <button class="gcard le2" data-game="le2" aria-pressed="false">Lethal Enforcers II<small>Gun Fighters: arcade, Genesis, Sega CD</small></button>
+  </div>
+  <div class="seg" id="versions" role="radiogroup" aria-label="Version"></div>
+  <div class="list" id="list" aria-live="polite"></div>
+  <footer>Screenshots from BizHawk, Mesen 2 and MAME (MAME draws the arcade games upside down; shots are flipped to read).
+    Emulator scripts for every entry are in <a href="tests/">tools/tests/</a>.</footer>
+</main>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+const IMG = "../docs/images/";
+const GAMES = {
+  le1: {
+    "Super Nintendo": [
+      { t: "Section select", n: 1, s: "Tested", how: "Stage Select screen: hold Up, then B B B A B B B A Right Left",
+        p: "Holding Up moves the crosshair above the mission panels, so the B presses don't pick a stage. Then a shot in the strip above the panels picks the section: the left quarter of the screen, split in four. Shoot a mission and it starts there.",
+        img: ["snes_section_select.png"], doc: "snes.md#code-3-section-select-" },
+      { t: "No penalty for shooting civilians", n: 1, s: "Tested", how: "Pause, then A Y A Y L R L R X B B B B, then unpause",
+        p: "Shooting a civilian no longer costs a life or counts against you. Enter it again to turn it off.", doc: "snes.md#code-2-no-penalty-for-shooting-civilians-" },
+      { t: "Credits back to 8", s: "Tested", how: "Pause, then Up Up Up Down Down Down Left Right Left Right Left Right B A B A B A B A",
+        p: "Already known, but published lists give the buttons wrong. This is the sequence stored in the game.", doc: "snes.md" },
+      { t: "OBJ / BG1 test screen", n: 1, s: "Tested", how: "Game Genie FF62-1F04, then GAME START on Option Mode",
+        p: "A third hidden debug screen: a crosshair the d-pad moves over a cyan and magenta block; Select switches OBJ to BG1. The other two codes in the same spot are known: FD62-1F04 (Sound Check) and D562-1F04 (Gun Check).",
+        img: ["snes_mode17_obj.png", "snes_mode17_bg1.png"], doc: "snes.md#debug-modes-three-two-known" }
+    ],
+    "Genesis": [
+      { t: "NO DAMAGE (1993-08-13 beta)", n: 1, s: "Tested", how: "Beta only: press C on the title menu (ARCADE MODE)",
+        p: "NO DAMAGE appears next to GUN ADJUST, and getting shot costs no life. Press C again to turn it off. It also works during pause. The retail cartridges removed it.",
+        img: ["genesis_beta_nodamage_menu.png", "genesis_beta_nodamage_play.png"], doc: "genesis.md" },
+      { t: "Stage select", s: "From the code", how: "Game Genie A61T-BE36 + A61T-BA6J (USA, Japan) · A61T-BE5T + A61T-BA76 (Europe)",
+        p: "Already known. Two unlabelled rows appear under EXIT in Options: stage and section. Only the beta has the STAGE and SECTION labels.", doc: "genesis.md#stage-select-known-" }
+    ],
+    "Sega CD": [
+      { t: "Stage select, labels included", n: 1, s: "Tested", how: "Patch 05 → 07 at disc image offsets $5029AD and $502A03 (or PRG-RAM $3C9AD, $3CA03)",
+        p: "The Genesis stage select works here too, and unlike the cartridge the disc still has its STAGE and SECTION labels. Stage 3, section 1 started partway into the airport stage.",
+        img: ["segacd_options.png", "segacd_stage_select.png"], doc: "segacd.md" }
+    ],
+    "Arcade": [
+      { t: "Developer stats page (lethalenux, lethalenua)", n: 1, s: "Tested", how: "Uncalled: point the GAME AUDITS entry at it in MAME (see the test script)",
+        p: "An early audits page with terse labels (T T, T P, T CNT, A P T, T/T, RST) and a 5×4 counter grid. Nothing in the game calls it. The same two sets also have an uncalled palette step test.",
+        img: ["arcade_ux_stats_panel.png"], doc: "arcade.md" },
+      { t: "GUN CALIBRATION (lethalenux)", s: "Tested", how: "Test mode, second item",
+        p: "The earliest set has GUN CALIBRATION where every later revision has GUN CHECK.", img: ["arcade_ux_menu.png", "arcade_ux_gun_calibration.png"], doc: "arcade.md" },
+      { t: "Build date", s: "Tested", how: "Hold Test while powering on",
+        p: "The EEPROM check screen shows the revision's build date on its bottom line.", img: ["arcade_eeprom_date.png"], doc: "arcade.md" }
+    ]
+  },
+  le2: {
+    "Arcade": [
+      { t: "Character viewer, object editor, object viewer", n: 1, s: "Tested", how: "Uncalled: write 3, 4 or 5 to $C00000 in MAME (set the debug flag first)",
+        p: "Three complete developer tools the game never enters: the font and tile sheet, an object editor over a live stage (KND ACT PTN FLP X Y ZM HUE) and an object viewer with 67 kinds.",
+        img: ["le2arc_mode3_charviewer.png", "le2arc_mode4_objeditor.png", "le2arc_mode6_objviewer.png"], doc: "le2_arcade.md" },
+      { t: "Debug mode switch", n: 1, s: "From the code", how: "ROM byte $2201FD = 1 ($2201F4 on le2u)",
+        p: "Turns on the joystick panel, a pause/freeze, a stage skip, a countdown freeze and a way past the power-on RAM test. A neighbouring byte hides the copyright text.", doc: "le2_arcade.md#-new-debug-flags-in-rom---" }
+    ],
+    "Genesis": [
+      { t: "Skip-event debug command", n: 1, s: "From the code", how: "Unreachable: hold A+B+C (script command one slot outside its table)",
+        p: "A developer command that skips the current stage event while A+B+C is held. No script can call it.", doc: "le2_genesis.md" }
+    ],
+    "Sega CD": [
+      { t: "Level select", s: "Tested", how: "Title screen: Up Up Down Down Left Right Left Right A B C",
+        p: "Already known. Type it first thing on the title; the game keeps your last 16 presses and clears them when full.", doc: "le2_segacd.md" },
+      { t: "Blood", s: "Tested", how: "Title screen: A C B B Up Up Up Left Left A B C C",
+        p: "Already known. Every hit on a person leaves a blood splat, like the arcade's VIOLENT MODE setting.",
+        img: ["le2cd_code2_blood.png"], doc: "le2_segacd.md#code-2-is-a-blood-mode-" },
+      { t: "Street mode text", n: 1, s: "From the code", how: "Unused on the US disc",
+        p: "The Japan-only Street mode's text is still on the US disc, but the menus only offer Arcade and Practice.", doc: "le2_segacd.md" }
+    ]
+  }
+};
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let game = "le1", version = null;
+try { const v = JSON.parse(localStorage.getItem("le-codes") || "{}"); if (GAMES[v.game]) { game = v.game; version = v.version; } } catch (e) {}
+function render() {
+  document.querySelectorAll(".gcard").forEach(b => b.setAttribute("aria-pressed", b.dataset.game === game));
+  const vs = Object.keys(GAMES[game]);
+  if (!vs.includes(version)) version = vs[0];
+  document.getElementById("versions").innerHTML = vs.map(v =>
+    `<label><input type="radio" name="ver" value="${esc(v)}"${v === version ? " checked" : ""}>${esc(v)}</label>`).join("");
+  document.getElementById("list").innerHTML = GAMES[game][version].map(c => `
+    <article class="code">
+      <h2>${esc(c.t)}${c.n ? ' <span class="badge">NEW</span>' : ""} <span class="tag">${esc(c.s)}</span></h2>
+      <div class="how">${esc(c.how)}</div>
+      <p>${esc(c.p)}</p>
+      ${c.img ? `<div class="shots">${c.img.map(i => `<img src="${IMG + i}" alt="${esc(c.t)} screenshot" loading="lazy">`).join("")}</div>` : ""}
+      <p class="where"><a href="../docs/${c.doc}">How it works →</a></p>
+    </article>`).join("");
+  try { localStorage.setItem("le-codes", JSON.stringify({ game, version })); } catch (e) {}
+}
+document.querySelector(".gcards").addEventListener("click", e => { const b = e.target.closest(".gcard"); if (b) { game = b.dataset.game; version = null; render(); } });
+document.getElementById("versions").addEventListener("change", e => { version = e.target.value; render(); });
+const zoom = document.getElementById("zoom");
+document.getElementById("list").addEventListener("click", e => { if (e.target.matches(".shots img")) { zoom.querySelector("img").src = e.target.src; zoom.showModal(); } });
+zoom.addEventListener("click", () => zoom.close());
+render();
+</script>
+</body>
+</html>
