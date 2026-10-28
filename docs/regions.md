@@ -23,16 +23,24 @@ animation timings, and 120 → 100-frame timers. ○
 - **The US cart is ready for Japan.** Its header says "UJ", its region lock (`$7030`) only rejects PAL, so it boots on
   Japanese consoles, and it draws the ™ (`$6EE2`) only on overseas consoles (`$6E9C`). Europe always draws it and
   needs an overseas PAL console. This fits a planned Japanese cartridge release. ○
-- A compressed tilemap for one screen differs in its last ~240 bytes (US `$1DD99`, Europe `$1DDA1`). The screen
-  wasn't identified. ○
+- The compressed tilemap that differs (US `$1DD99`, Europe `$1DDA1`) is the boot trademark screen. One line
+  changes: "KONAMI (AMERICA),INC." in the US and "KONAMI CO.,LTD." in Europe. ✓
+
+![US and Europe trademark screens](images/le2md_copyright_us_eu.png)
+
 - A screen timer at `$15E50`: 400 → 280 frames. The rest is PAL. ○
 
 ## ★ Lethal Enforcers II (arcade): Japanese captions and difficulty
 
 - **Japanese-only on-screen captions.** JAA has a routine at `$207C82` (helpers `$207B22`/`$207BB6`, data
   `$220C0A`–`$220E1E`). It takes a message ID (`$2FB`–`$317`, the voice codes) and draws kana text that zooms in,
-  i.e. subtitles for the voice lines. EAA keeps the 13 calls, but they go to an empty stub at `$207B54`
-  (`LINK`/`UNLK`/`RTS`); UAA has neither routine nor calls. Stub and call counts ✓, the rest ○.
+  i.e. subtitles. EAA keeps the 13 calls, but they go to an empty stub at `$207B54` (`LINK`/`UNLK`/`RTS`), with
+  no caption data left to restore; UAA has neither. **Seen in MAME:** under the attract story cards, the Japanese
+  set adds 「1873年」, 「西部には」 (in the West) and 「無法者があふれた」 (overflowing with outlaws). The set also draws
+  upside down by default in MAME, which fits its inverted flip switch. ✓
+
+![The Japanese set's captions under the story cards](images/le2arc_jp_captions.png)
+
 - **Different difficulty curves.** Dynamic rank starts at `$438` (EAA), `$5A0` (JAA) or `$384` (UAA). EAA and JAA
   step it from a stage-progress counter (`$C0002A`), with different offsets and thresholds (EAA 240…3600, JAA
   960…3600). UAA uses a fixed index. ○

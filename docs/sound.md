@@ -1,4 +1,4 @@
-# Unused sounds (consoles): research notes
+# Unused sounds: research notes
 
 Every sound ID the game code asks for (immediates, lookup tables, enemy action scripts, stage scripts, voice queues
 and variables played later), compared with each game's sound table. All ○: read from the code. Nothing here was
@@ -50,6 +50,37 @@ so everything below is "sound check only".
   - `$4B` and `$4C` (copies of `$4A`).
   - Effects `$7E` and `$81`.
 - All 22 music tracks are used.
+
+## Lethal Enforcers (arcade)
+
+The main CPU queues (command, parameter) pairs in a ring at `$2104`–`$213F` and sends them through `$48C6`. The Z80
+sound program (`191a02.f4`) dispatches at `$05F2`:
+
+| Commands | Table | Notes |
+|----------|-------|-------|
+| `$01`–`$BF` | `$39E4` | Effects and voices; 60 of 192 slots point at an empty record |
+| `$C0`–`$E2` | `$380B` | Music, 35 entries; many are aliases |
+| `$F0`–`$FF` | | Control commands |
+
+- **★ Two songs nothing plays:** commands `$CA` (`$3995`) and `$CB` (`$39A8`) are distinct tracks that no immediate
+  or table in the main program sends. ○ Medium-high confidence.
+- **★ A sample nothing can play:** instrument block `$2A16` points at about 6 KB of ADPCM in `191a03`
+  (`$163401`–`$164B98`), but no command record uses that block. ○ High confidence; not listened to.
+- **A removed voice line:** the main program still sends command `$87` (table `$E5A4`), but the Z80's slot for it is
+  the empty record. ○
+- Some effect and voice commands weren't seen in the code or in two MAME runs (for example `$08`, `$15`, `$32`,
+  `$3C`). Many voices are picked from tables not fully decoded, so that list is an upper bound, not a finding.
+
+## Lethal Enforcers II (arcade)
+
+Commands are `type << 8 | number`, queued by `$20B25E`/`$20B296`/`$20B2FE`/`$20B33C` and dispatched by the 68000 sound
+program at `$1A6A`. Its table at `$6192` has four per-type lists: music (`$6366`, 32 slots), effects (`$7220`, 173),
+voices (`$83F2`, 161) and one other (`$867A`).
+
+- **Voice `$0371`** is the only defined command whose ID appears nowhere in the main program. Its neighbours
+  `$0370`, `$0372`, `$0373` and `$0378` form a random-pick table (`$220668`, four entries chosen by `$C00008 & 3`),
+  so `$0371` looks like a dropped alternative line. ○ Medium confidence.
+- Many commands are sent through registers or tables, so a full used/unused split wasn't possible.
 
 ## Not done
 

@@ -125,7 +125,8 @@ The routine has four pages, chosen by `$1EF6` (table `$9E8C`, `$9F0F`, `$9F7A`, 
 - **Page 2:** press X three times to create two markers, moved by pad 1's and pad 2's d-pads. Their positions go to
   `$1CCE`–`$1CD4`, the variables the NIGHT VISION sequence uses, so it's a positioning tool for that effect. Only
   reachable by setting `$1EF6` = 2; no visible result in the test.
-- **Page 3:** calls `$82B4AC`.
+- **Page 3:** calls `$82B4AC`, the boss energy gauge (a six-tile label plus a bar the length of `$1DC2`), which
+  the game also draws from seven normal places. Nothing hidden.
 
 Test: [`tools/tests/snes_debug_keys.lua`](../tools/tests/snes_debug_keys.lua).
 

@@ -77,12 +77,17 @@ proof nobody has found it.
   KOBAYASHI) for K. DIG IMAI and add eight Special Thanks names.
 
 ## Regional differences ([report](regions.md))
-- ★ LE2 arcade: the Japanese set has on-screen kana captions for the voice lines; the Asia set still calls them
-  through an empty stub, and the US set removed them. Each region also has its own difficulty curve, and Japan
+- ★ LE2 arcade: the Japanese set adds Japanese subtitles (seen in MAME: 「1873年」, 「西部には」, ...); the Asia set
+  still calls them through an empty stub, and the US set removed them. Each region also has its own difficulty curve, and Japan
   inverts the stage-select and mirror DIP switches. ○
 - LE2 Genesis: the US cartridge boots on Japanese consoles and hides its ™ there, as if a Japanese release was
-  planned. ○
+  planned. ○ Its boot screen credits KONAMI (AMERICA),INC. where Europe says KONAMI CO.,LTD. ✓
 - LE1 Genesis: PUSH START vs PRESS START, the legal line, a US-only ™, and PAL tuning. Nothing hidden.
+
+## Graphics ([report](graphics.md))
+- ★ LE1 Genesis: 19 unused sprite frames, including a whole 4-frame animation of a man in a suit, motorcycle
+  in-betweens and a full-body gunman. Already cut in the 1993 beta. ○
+- ★ LE2 Genesis: 3 unused frames, a cowboy drawing and a falling pose at two sizes. ○
 
 ## Sounds ([report](sound.md))
 - ★ LE1 Genesis: samples `$02`–`$1B` are never played and can't be picked in the sound test; four long samples
@@ -90,6 +95,8 @@ proof nobody has found it.
 - ★ LE2 Genesis: about 40 samples (`$02`–`$20` and others) and two effects are never played in the game. Leftover
   enemy-script lookups suggest some were once used. ○
 - LE1 Super Nintendo: every voice and music track is used; effect `$34` "SIREN" is sound-check only. ○
+- ★ LE1 arcade: two songs (`$CA`, `$CB`) nothing plays, a 6 KB sample no command can reach, and a voice command
+  (`$87`) the game still sends to an emptied slot. LE2 arcade: voice `$0371` is never sent. ○
 
 ## Tools
 
