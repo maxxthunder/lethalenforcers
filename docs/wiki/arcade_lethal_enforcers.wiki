@@ -1,0 +1,10 @@
+<!-- Draft for a wiki page on Lethal Enforcers (arcade). Generic MediaWiki. -->
+==Revision differences==
+* Every revision stores its build date at $3FD03 of the main program ROM, and the EEPROM check shown when Test is held at power-on prints it on the bottom line.
+* The earliest set (MAME: lethalenux, 08/06/92) has '''GUN CALIBRATION''' as the second test menu item ("AIM THE WHITE BOX WITH P1 GUN", "NOW SAVING CALIBRATION DATA"). Every later revision has GUN CHECK instead.
+
+==Unused developer stats page==
+[[File:Lethal Enforcers Arcade Stats Page.png|thumb|right|The stats page, forced on in lethalenux]]
+lethalenux and lethalenua (08/17/92) have service screens in bank 27 that are never called. One is a stats page with abbreviated labels: T T, T P, T CNT, T C, A P T, A C, T/T, plus T 1, T 2, T 12 and RST, and a grid of counters below. It reads the same counters as the GAME AUDITS screen and a few the final audits don't show, so it looks like an early developer version of the audits. The other is a palette test that steps one colour through 32 levels.
+
+In lethalenux the stats page is bank 27 entry $06 ($1353). It can be shown in MAME by pointing the GAME AUDITS entry ($36002) at $1353 and replacing its first instruction (JSR [$801A], which clears the screen) with NOPs. Both screens were removed by version UAB.

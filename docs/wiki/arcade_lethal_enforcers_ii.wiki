@@ -1,0 +1,20 @@
+<!-- Draft for a wiki page on Lethal Enforcers II: Gun Fighters (arcade, Konami GX). Generic MediaWiki. -->
+==Unused debug tools==
+The main loop selects a mode from the byte at $C00000: 0 is attract, 1 is gameplay and 2 is test mode. Modes 3, 4 and 5 (which steps to 6) are developer tools. No code in the game writes those values, but they still work if the byte is set:
+
+{| class="wikitable"
+! Mode !! Tool
+|-
+| 3 || Character viewer: the full font and tile sheet, with FLH, FLL and COL fields
+|-
+| 4 || Object editor running over a live stage, with a table headed KND ACT PTN FLP X Y ZM HUE
+|-
+| 5 → 6 || Object viewer: KIND, ACT, H ZOOM and V ZOOM fields; KIND steps through 67 object types
+|}
+[[File:Lethal Enforcers II Arcade Object Editor.png|thumb|right|Mode 4]]
+
+==Debug switches==
+After the hex digit table at $2201EC (in the program ROMs, which load at $200000) are switch bytes, all zero in the released sets except the first:
+* '''$2201FC''': 1 in EAA, 0 in JAA, not present in UAA. Probably an export setting.
+* '''$2201FD''' ($2201F4 in UAA): debug mode. Reads the joystick panel at $D5C000, which the debug tools use. Lets a panel button pause or freeze the game and another reset the current stage, makes the power-on RAM test skippable, and stops a failed RAM/ROM check from hanging the game. With the DIP and service inputs at $D5A000–$D5A001 it can also freeze a countdown, skip a stage and override a value used in object selection.
+* '''$2201FE''' ($2201F5 in UAA): hides the copyright lines and the regional legal notice.

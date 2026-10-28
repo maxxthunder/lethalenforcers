@@ -1,0 +1,13 @@
+<!-- Draft additions for Sega Retro: "Lethal Enforcers II: Gun Fighters/Hidden content". Add under the existing headings. -->
+==Mega Drive version==
+===Unused event skip===
+The stage event script interpreter (at $1F2A in the US release) has a handler at $2012 that checks whether {{A}}+{{B}}+{{C}} are held on controller 1 and, if so, skips to the next event. It sits one entry before the start of the command jump table ($1F5A), so no script command can reach it, and nothing else references it.
+
+==Mega-CD version==
+===Level select and Enable blood: how they work===
+''(Add to the existing entries.)'' Both codes are stored in DEMO1.BIN at $217C0 and $217D0, padded to 16 bytes with zeros. On the title screen, every button press is added to a 16-byte buffer ($9462 in PRG-RAM); once it's full, the next press clears it instead. The whole buffer is compared, so a code only works if nothing else was pressed first. The level select sets $B916 and Enable blood sets $B918.
+
+With $B918 set, the hit routine (SUBCODE.BIN $D688) spawns a blood splatter object (kind $15B) at the point of impact for each target whose entry in the table at $1CE70 allows it.
+
+===Unused Street mode===
+The US disc still contains the strings for the Japan-only Street mode ("STREET" and "STREET MODE" in DEMO1.BIN, beside ARCADE and PRACTICE). The game mode tables only list Practice and Arcade, so they are never displayed.

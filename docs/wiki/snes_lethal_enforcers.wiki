@@ -1,0 +1,26 @@
+<!-- Draft for a wiki page on Lethal Enforcers (Super Nintendo). Generic MediaWiki; adjust templates to the target wiki. -->
+==Hidden codes==
+The game stores three button sequences together at $81C376 (same address in the US, European and Japanese releases). Each is compared against a buffer of the buttons pressed since the screen started ($7E4490), so it must be entered with no other presses first.
+
+===Section select===
+[[File:Lethal Enforcers SNES Section Select.png|thumb|right|Mission 1 starting at sections 0, 2 and 3]]
+On the Stage Select screen, hold '''Up''' (which moves the crosshair above the mission panels, so the B presses don't select one), then press '''B, B, B, A, B, B, B, A, Right, Left'''. Afterwards, shooting the strip above the panels at the left of the screen chooses the starting section: each 16-pixel column from the left edge is one section, 0 to 3. Then shoot a mission to start it from that section.
+
+===No penalty for shooting civilians===
+Pause the game and press '''A, Y, A, Y, L, R, L, R, X, B, B, B, B''', then unpause. Shooting a civilian no longer costs a life or adds to the civilian count. Entering the code again turns it off. (Flag $1B26: 1 normally, 0 with the code.)
+
+===Extra credits===
+Pause the game and press '''Up, Up, Up, Down, Down, Down, Left, Right, Left, Right, Left, Right, B, A, B, A, B, A, B, A''', then unpause. Credits are set back to 8. Published versions of this code list the buttons differently; this is the sequence the game checks.
+
+==Debug modes==
+The mode chosen by GAME START on the Option Mode menu is loaded at $8089D4 (LDA #$0004). Changing it reaches three screens nothing else in the game can select:
+{| class="wikitable"
+! Game Genie !! Mode !! Screen
+|-
+| D562-1F04 || 7 || Konami Gun System Check Mode
+|-
+| FD62-1F04 || 16 || Sound Check Mode
+|-
+| '''FF62-1F04''' || 17 || OBJ/BG1 test: a crosshair moved with the D-pad over a cyan and magenta block. Select switches the label between OBJ and BG1.
+|}
+[[File:Lethal Enforcers SNES OBJ Test.png|thumb|right|Mode 17]]
