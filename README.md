@@ -2,7 +2,7 @@
 
 Secrets found by disassembling every version of *Lethal Enforcers* and *Lethal Enforcers II: Gun Fighters*, each one
 checked in an emulator. **[All codes on one page →](tools/codes.html)** (open the file in a browser)
-[![v1.9.0](https://img.shields.io/badge/version-1.9.0-c0392b)](CHANGELOG.md)
+[![v1.9.1](https://img.shields.io/badge/version-1.9.1-c0392b)](CHANGELOG.md)
 
 - **Lethal Enforcers:** arcade (all nine revisions), Super Nintendo, Genesis (with the 1993-08-13 beta), Sega CD (USA and Japan).
 - **Lethal Enforcers II:** arcade (EAA, UAA, JAA), Genesis, Sega CD (USA and Japan).
@@ -21,16 +21,26 @@ checked in an emulator. **[All codes on one page →](tools/codes.html)** (open 
 - **Lethal Enforcers II Sega CD:** unused Street mode text on the US disc, how the blood code works, and proof the
   level-select code sets the same flag as Street mode.
 - **Japanese Sega CD discs:** LE1's restores enemy behaviour the US disc lost; LE2's drops the level-select code.
-- **PlayStation:** a debug overlay with its switch removed (GameShark 8006C1C4 0001), and what's in the source
-  archive hidden on the disc.
+- **PlayStation:** a debug overlay with its switch removed (GameShark 8006C1C4 0001); the source archive hidden on
+  the disc, whose 19 January 1997 build boots with its R2 debug and L2 video-memory keys; cut content such as a
+  rock-paper-scissors screen and a French message in the default high scores; and the stage-script changes between
+  the source, the prototype and the release.
+- **Unused graphics** on Genesis, Super Nintendo and arcade, including a whole armoured-car animation on the Super
+  Nintendo and a coated gangster in the LE1 arcade ROMs with no frames at all.
 
 The short version is in [docs/README.md](docs/README.md), with one report per version beside it (addresses, code
 listings, screenshots).
 
 ## Tools
 
+- [`tools/codes.html`](tools/codes.html): the codes page.
 - [`tools/letext.py`](tools/letext.py): text decoder for the Lethal Enforcers Genesis cartridge and Sega CD.
+- [`tools/snestext.py`](tools/snestext.py): text decoder for the Super Nintendo version.
+- [`tools/klz.py`](tools/klz.py): Konami LZ graphics decoders for both Genesis cartridges.
 - [`tools/dis6309.py`](tools/dis6309.py), [`tools/dis020.py`](tools/dis020.py): arcade disassemblers (HD6309, 68EC020).
+- [`tools/cpe2exe.py`](tools/cpe2exe.py): converts an SN Systems `.CPE` build to a PlayStation executable.
+- [`tools/mkpsx.py`](tools/mkpsx.py): builds a bootable raw PlayStation disc image from folders and raw sector runs
+  (used to boot the 19 January 1997 build).
 - [`tools/tests/`](tools/tests/): one emulator script per find, for the BizHawk, Mesen 2 and MAME runners in the
   [nbajam](https://github.com/maxxthunder/nbajam) repo (`tools/emu/`).
 

@@ -71,7 +71,7 @@ footer a { color: var(--accent); }
   <div class="seg" id="versions" role="radiogroup" aria-label="Version"></div>
   <div class="list" id="list" aria-live="polite"></div>
   <footer>Screenshots from BizHawk, Mesen 2 and MAME (MAME draws the arcade games upside down; shots are flipped to read).
-    Emulator scripts for every entry are in <a href="tests/">tools/tests/</a>. Version 1.9.0 (<a href="../CHANGELOG.md">changelog</a>).</footer>
+    Emulator scripts for every entry are in <a href="tests/">tools/tests/</a>. Version 1.9.1 (<a href="../CHANGELOG.md">changelog</a>).</footer>
 </main>
 <dialog id="zoom"><img alt=""></dialog>
 <script>
@@ -105,7 +105,8 @@ const GAMES = {
         p: "The Genesis stage select works here too, and unlike the cartridge the disc still has its STAGE and SECTION labels. Stage 3, section 1 started partway into the airport stage.",
         img: ["segacd_options.png", "segacd_stage_select.png"], doc: "segacd.md" },
       { t: "Stage select (Japanese disc)", n: 1, s: "Tested", how: "Patch 05 → 07 at disc image offsets $5029AB and $502A01 (PRG-RAM $3C9AB, $3CA01)",
-        p: "The same patch on the Mega-CD disc, two bytes earlier because PUSH START is shorter than PRESS START.", doc: "segacd.md#japanese-mega-cd-disc" },
+        p: "The same patch on the Mega-CD disc, two bytes earlier because PUSH START is shorter than PRESS START. Stage 3, section 1 starts at the airport, as on the US disc.",
+        img: ["segacd_jp_stage_select.png"], doc: "segacd.md#japanese-mega-cd-disc" },
       { t: "Restart with A+B+C+Start (US disc only)", n: 1, s: "Tested", how: "In play, hold A+B+C+Start",
         p: "The US disc restarts the game. The later Japanese disc removed the check, so nothing happens there.", doc: "segacd.md#japanese-mega-cd-disc" }
     ],

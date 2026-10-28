@@ -95,5 +95,7 @@ not a debug flag.
 
 ## Not done
 
+- **Unused graphics** are in [graphics.md](graphics.md#arcade): a crouching gunman, a ski-masked robber's firing
+  frames and a 77-tile character with no frames. The background tile ROMs weren't checked.
 - **Button codes:** the cabinet has only Start and trigger per player, and in-game text is tile-coded (not
   decoded), so I didn't hunt for in-game codes.

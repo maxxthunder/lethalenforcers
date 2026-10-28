@@ -87,5 +87,5 @@ Flipping it in MAME (after the power-on ROM check, which otherwise fails on 26B)
 
 ## Not done
 
-- **Unused graphics:** the character viewer only reaches the font layer. Decoding the GX sprite and background
-  ROMs directly would be needed.
+- **Unused graphics:** the sprite ROMs are now decoded in [graphics.md](graphics.md#arcade) (a turning cowboy, the
+  debug font's FIX VRAM / VRAM A / VRAM B / OBJ labels). The background tile ROMs and the sprite palettes aren't.

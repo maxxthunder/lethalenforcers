@@ -100,6 +100,12 @@ voices (`$83F2`, 161) and one other (`$867A`).
   so `$0371` looks like a dropped alternative line. ○ Medium confidence.
 - Many commands are sent through registers or tables, so a full used/unused split wasn't possible.
 
+## Lethal Enforcers I & II (PlayStation)
+
+See [playstation.md](playstation.md#unused-files-and-sounds-on-the-retail-discs): an LE2 music cue (`SD2_Open`)
+nothing plays, two samples no cue reaches, blanked cues in the LE2 boss banks, and a cue pointing at a tone that
+doesn't exist.
+
 ## Not done
 
 - Listening to the candidates. Raw dumps of LE1 Genesis `$5E`–`$61` treated as 8-bit PCM don't centre on 128, so

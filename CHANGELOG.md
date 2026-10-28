@@ -4,6 +4,12 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.9.1 (2026-10-28)
+- **README:** the PlayStation and unused-graphics finds summarised; the tools list now covers every script in `tools/`.
+- **Notes:** cross-links between the regional, arcade, sound and per-version reports; the regional summary no longer
+  says no release has region-only codes.
+- **Codes page:** screenshot for the Japanese Sega CD stage select.
+
 ## 1.9.0 (2026-10-28)
 - **Codes page:** PlayStation: the 19 January build, the rock-paper-scissors sheet and the high-score message.
   Sega CD: A+B+C+Start restart (US only), the Japanese stage select tested, and the Japanese LE2 disc's dead level

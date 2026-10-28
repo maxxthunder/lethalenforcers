@@ -1,8 +1,13 @@
 # Regional differences: research notes
 
 Each pair of releases was aligned with a relocation-aware matcher, which filters out code that only moved and
-pointers that only shifted. What was left was disassembled. No release has hidden debug, cheat or stage-select code
-that the others lack, and none of them censors blood. Super Nintendo differences are in [snes.md](snes.md#-new-europe-and-japan-differences-).
+pointers that only shifted. What was left was disassembled. None of them censors blood. The one region-specific
+code is the other way round: the Japanese *The Western* disc keeps the US level-select code's buttons but never
+checks them, since it has Street mode instead. Other reports cover the rest:
+- Super Nintendo: [snes.md](snes.md#-new-europe-and-japan-differences-) (an uncalled debug routine in Europe and Japan).
+- Sega CD / Mega-CD: [segacd.md](segacd.md#japanese-mega-cd-disc) (LE1's later Japanese build) and
+  [le2_segacd.md](le2_segacd.md#japanese-disc-the-western) (Street mode and the dead level-select code).
+- PlayStation: [playstation.md](playstation.md#usa-vs-japan) (each disc carries both title screens).
 
 ✓ checked in an emulator or verified byte by byte · ○ read from the code
 

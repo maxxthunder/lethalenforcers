@@ -117,6 +117,7 @@ proof nobody has found it.
 - LE2 Genesis: the US cartridge boots on Japanese consoles and hides its ™ there, as if a Japanese release was
   planned. ○ Its boot screen credits KONAMI (AMERICA),INC. where Europe says KONAMI CO.,LTD. ✓
 - LE1 Genesis: PUSH START vs PRESS START, the legal line, a US-only ™, and PAL tuning. Nothing hidden.
+- Sega CD / Mega-CD and PlayStation: see the Japanese-disc entries in their sections above.
 
 ## Graphics ([report](graphics.md))
 - ★ LE1 Genesis: 19 unused sprite frames, now in their real colours, including a whole 4-frame animation of a man
