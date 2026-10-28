@@ -35,7 +35,7 @@ Right after the `0123456789ABCDEF` table (`$2201EC`) sit build switches, all off
 
 | Flag (EAA/JAA) | UAA | Value | What it does |
 |----------------|-----|-------|--------------|
-| `$2201FC` | none | EAA 1, JAA 0 | Export build. Read by the attract and legal-notice code; not traced. |
+| `$2201FC` | none | EAA 1, JAA 0 | Title: *Gun Fighters* (1) or *The Western* (0). See below. |
 | `$2201FD` | `$2201F4` | 0 | **Debug mode.** See below. |
 | `$2201FE` | `$2201F5` | 0 | Hides the "© 1994 KONAMI / ALL RIGHTS RESERVED" lines and the regional legal warning. |
 
@@ -62,7 +62,30 @@ With the debug flag set (✓ that the joystick panel is then read; the rest ○,
 - **Street mode:** the Japanese Sega CD version has a Street mode. The arcade JAA set has no "STREET"
   text.
 
+## Debug panel controls ✓
+
+The panel the tools read (`$D5C000`) is P1's joystick in MAME: bits 0–3 Left, Right, Up, Down; bit 5 Button 2;
+bit 6 Button 3; bit 7 Start. **Bit 4 (Button 1) isn't wired in MAME**, so the main-loop freeze toggle can't be
+pressed. Observed with the debug flag on:
+
+- **Object editor (mode 4):** Right spawns the next actor kind into the stage. The first press brought in an
+  "INNOCENT VICTIM".
+- **Object viewer (mode 5/6):** Up/Down move between KIND, ACT and the TM/OS table; Button 2 changes ACT;
+  Button 3 steps into the table.
+- **Character viewer (mode 3):** Button 2 flips between the two font pages (FLH `00`/`01`), Button 3 changes the
+  selected glyph, and the d-pad moves the cursor. It only shows the 8×8 font layer, with nothing unusual there.
+
+![Object editor spawning an actor](images/le2arc_mode4_spawn.png)
+
+## `$2201FC` is the title switch ✓
+
+Flipping it in MAME (after the power-on ROM check, which otherwise fails on 26B) changes the title: 1 shows the
+*Gun Fighters* logo and voice, 0 shows the Japanese *The Western* logo. It picks between two sprite layouts
+(`$223E40` / `$223E94`) and two sound IDs (`$3A0` / `$3A1`).
+
+![Title with the flag at 1 and 0](images/le2arc_title_flag.png)
+
 ## Not done
 
-- Full control mapping of the three debug screens.
-- What `$2201FC` changes exactly.
+- **Unused graphics:** the character viewer only reaches the font layer. Decoding the GX sprite and background
+  ROMs directly would be needed.

@@ -46,6 +46,13 @@ the control run starts at The Bank Robbery.*
 Test: [`tools/tests/segacd_stage_select.lua`](../tools/tests/segacd_stage_select.lua) (`SET=false` for the control
 run).
 
+## The "Alt" disc: same audio, shifted ✓
+
+The two US dumps have the same track layout (23 tracks, identical lengths) and a byte-identical data track. Every
+audio track differs, but only in position: decoding the CHD audio hunks (FLAC) and comparing shows the Alt disc's
+audio is the same samples **shifted by 1,411 stereo samples (about 32 ms)**. Track 2 and the middle of track 13 both
+match exactly at that offset. So it's a different pressing or rip offset, not different content.
+
 ## Checked and found nothing
 
 - **NO DAMAGE:** the Genesis beta's invincibility text and toggle aren't on the disc.

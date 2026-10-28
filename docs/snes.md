@@ -71,9 +71,31 @@ what it measures.
 
 ![Mode 17](images/snes_mode17_obj.png) ![Mode 17 after Select](images/snes_mode17_bg1.png)
 
+## Text ✓
+
+Text uses a hex-digit-first table: `0`–`9` = `$40`–`$49`, `A`–`F` = `$4A`–`$4F`, `G`–`Z` = `$60`–`$73`, `$00` space,
+`$FE` new line. Large two-row text uses tiles `$6x` (top) and `$7x` (bottom).
+[`tools/snestext.py`](../tools/snestext.py) dumps every string (242 hits in the USA ROM). Besides menus, mission
+briefings, the stage select, the reload hint ("SHOOT OFF SCREEN") and the credits (a SUPER NES staff list and the
+arcade staff list), one string stands out:
+
+- **"NIGHT VISION"** (`$81A251`, large font, flashing for `$170` frames). It's drawn by substate 4 of a sequence at
+  `$82AF20`, which is stage event type 6 in the table at `$82C53B` (entry → `$82CA1C` → `$82AEFF`). None of the six
+  missions reached it in the first minute of hands-off play. Whether any stage script uses event 6 isn't checked
+  yet, so it may be unused. ○ Lead.
+
+## ★ New: Europe and Japan differences ○
+
+Aligning each bank shows most of the 18,762 (Europe) and 42,709 (Japan) differing bytes are code that moved. The
+real changes:
+
+- **Europe and Japan add an uncalled debug routine** at `$80BB93`. When combined input `$38` has Select, it
+  toggles `$1B26` (the civilian-penalty flag that code 2 toggles); when R is pressed, it redraws the pause panel
+  (`$A20D`). Nothing calls it, by `JSL`, `JSR`, `JML` or pointer. The US ROM doesn't have it.
+- **Japan** has Japanese menus (tilemaps in bank `$81` from `$DEB8`) and a Japanese font (bank `$82`).
+- Bank `$85`'s pointer tables shift by 8 bytes in both, only because the code they point to moved.
+
 ## Not done
 
-- **Text:** the game draws text as tiles, with no ASCII strings and no encoding found yet, so unused-text search
-  and a text diff between versions weren't done. Europe differs from the USA in 18,762 bytes and Japan in 42,709.
 - **Disassembly coverage** is low (about 1.6% of the ROM traced), so other code may be unread. The button-table
   search covers the whole ROM, though.

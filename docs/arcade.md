@@ -69,7 +69,15 @@ Tilemap dumps caught it between clears. With that call replaced by NOPs it stays
 
 ![Stats page](images/arcade_ux_stats_panel.png)
 
-*Fresh EEPROM, so the counters are zero.* Test:
+*Fresh EEPROM, so the counters are zero.*
+
+lethalenua's copy is entry `$06` → `$1784`. Pointing its GAME AUDITS entry (`$36002`) there and NOPing the clear
+call at `$37784` shows the same page, but the patch must go in after the power-on ROM check, which would otherwise
+fail on U4:
+
+![lethalenua stats page](images/arcade_ua_stats_panel.png)
+
+Test:
 [`tools/tests/arcade_ux_stats_panel.lua`](../tools/tests/arcade_ux_stats_panel.lua).
 
 **The palette step test** (`$19F1` in lethalenux) cycles one palette entry (`$47FE`) through 32 levels and prints
@@ -89,4 +97,3 @@ not a debug flag.
 
 - **Button codes:** the cabinet has only Start and trigger per player, and in-game text is tile-coded (not
   decoded), so I didn't hunt for in-game codes.
-- **lethalenua's stats page** wasn't put on screen; it has the same strings and the patch would need its addresses.

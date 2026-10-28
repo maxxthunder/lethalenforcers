@@ -32,10 +32,14 @@ proof nobody has found it.
 - Pause code (known, GameFAQs, which lists it wrong): Up ×3, Down ×3, Left-Right ×3, B-A ×4 restores credits to 8. ✓
 - ★ **Civilian-penalty toggle:** pause, A Y A Y L R L R X B B B B. ✓
 - ★ **Section select** on the Stage Select screen. ✓
+- ★ **Uncalled debug routine in the Europe and Japan releases:** Select toggles civilian penalties. ○
+- **Text decoded** ([`tools/snestext.py`](../tools/snestext.py)). Lead: a "NIGHT VISION" banner drawn by a stage
+  event that may be unused. ○
 - ★ **Third debug screen**, mode 17 ("OBJ"/"BG1" test): FF62-1F04. ✓ The other two (Sound Check FD62-1F04, Gun
   Check D562-1F04) were already known.
 
 ### Sega CD ([report](segacd.md))
+- The "Alt" disc is the same disc with its audio shifted by 1,411 samples; the data track is identical. ✓
 - The Genesis stage select still has its **STAGE/SECTION labels** here. With two bytes patched (5 → 7) it works:
   stage 3 section 1 started midway through the airport stage. ✓
 - The game runs on the sub CPU, with the Genesis variables moved to PRG-RAM `$018000`+.
@@ -53,9 +57,10 @@ proof nobody has found it.
 ### Arcade ([report](le2_arcade.md))
 - ★ **Three developer tools** that no code ever enters, opened by writing the mode byte `$C00000`: a character
   viewer (mode 3), an object editor (mode 4, KND ACT PTN FLP X Y ZM HUE) and an object viewer (mode 5/6). ✓
-- ★ **Build switches** after the hex table: debug mode (`$2201FD`), hide copyright (`$2201FE`), and what looks
-  like an export flag (`$2201FC`). Debug mode turns on the joystick panel, a pause/freeze, a stage skip, a
-  countdown freeze and a RAM-test bypass. Panel input ✓, the rest ○.
+- ★ **Build switches** after the hex table: debug mode (`$2201FD`) and hide copyright (`$2201FE`). Debug mode
+  turns on the joystick panel, a pause/freeze, a stage skip, a countdown freeze and a RAM-test bypass. Panel
+  input ✓, the rest ○. Tool controls partly mapped. ✓
+- The neighbouring `$2201FC` is the title switch: *Gun Fighters* (1) or the Japanese *The Western* (0). ✓
 
 ### Genesis ([report](le2_genesis.md))
 - ★ An **orphaned "skip event while A+B+C held"** script command, one slot outside the command table. ○
