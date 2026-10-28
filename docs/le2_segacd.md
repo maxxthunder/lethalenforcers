@@ -22,6 +22,8 @@ Both play a confirmation sound (`$14` and `$1C`). Test:
 [`tools/tests/le2_segacd_codes.lua`](../tools/tests/le2_segacd_codes.lua). The flag set at about frame 4,900 of a
 cold boot, once the title was up.
 
+![The US title, and the STAGE SELECT that code 1 opens at the start of a game](images/le2cd_level_select.png)
+
 ### Code 2 is a blood mode ✓
 
 With code 2 entered, every hit on a person leaves a **red blood splat** where the shot landed. The console version
@@ -68,7 +70,9 @@ then Start boots the disc. ✓ seen in an emulator or verified byte by byte · �
   through the intro and title never set `$B916`, while the blood code took on the 22nd try; on the US disc the same
   script sets both. ✓ Test: [`tools/tests/le2_segacd_jp_codes.lua`](../tools/tests/le2_segacd_jp_codes.lua)
 
-![The Japanese title](images/le2cd_jp_title.png)
+
+![The Japanese title, and STREET in its GAME MODE option (it cycles ARCADE, STREET, PRACTICE)](images/le2cd_jp_street_mode.png)
+
 - **Blood code: the same** buttons, flag `$B918` and input buffer `$9462` (table at `$21742`). ✓
 - **★ Each disc keeps the other region's title graphics.** US loads tiles from `$23BE8`/`$2501C` and Japan from
   `$26352`/`$27A6A`; the data is the same, so the US disc carries the Japanese set unused (`$263BE`/`$27AD6`) and

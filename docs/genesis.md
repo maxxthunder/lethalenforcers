@@ -23,7 +23,7 @@ GUN ADJUST; press C again to turn it off. With it on, getting shot costs no life
 - The retail USA, Europe and Japan ROMs have no reference to `$A156`, no text and no toggle: the life loss at
   `$43CC` (USA) is unconditional.
 
-## Stage select (known) ○
+## Stage select (known) ✓
 
 The known Game Genie codes ([GameHacking.org](https://gamehacking.org/game/15386)) decode as:
 
@@ -35,7 +35,12 @@ The known Game Genie codes ([GameHacking.org](https://gamehacking.org/game/15386
 | A61T-BA76 | Europe | `$2FBC` | same | |
 
 The two rows' labels, "STAGE" and "SECTION", exist only in the beta (`$30E9`, `$30F2`). Retail ROMs have the
-options code for them but no text.
+options code for them but no text: with the two patches, the cursor moves onto two blank rows below EXIT. ✓
+
+![Options unpatched, then the cursor on the two blank rows](images/genesis_stage_select_rows.png)
+
+Test: [`tools/tests/genesis_stage_select.lua`](../tools/tests/genesis_stage_select.lua) (patches the cartridge once the
+title menu is up; patching at power-on blanks the screen).
 
 ## Checked and found nothing
 

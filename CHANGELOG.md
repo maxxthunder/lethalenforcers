@@ -4,6 +4,13 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.10.0 (2026-10-28)
+- **README:** the two arcade title logos, ripped from MAME.
+- **Codes page:** screenshots for the Genesis stage select (now tested), the Super Nintendo credits code, the LE2
+  Sega CD level select, *The Western*'s Street mode, and the Sega CD A+B+C+Start restart on both discs.
+- **Notes:** the same screenshots in the Genesis, Super Nintendo and Sega CD reports.
+- **Tools:** `tools/tests/genesis_stage_select.lua`, `le2_segacd_jp_street.lua`.
+
 ## 1.9.1 (2026-10-28)
 - **README:** the PlayStation and unused-graphics finds summarised; the tools list now covers every script in `tools/`.
 - **Notes:** cross-links between the regional, arcade, sound and per-version reports; the regional summary no longer

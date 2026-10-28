@@ -74,6 +74,8 @@ verified byte by byte · ○ read from the code
   and stops CD audio on reset. ○ BizHawk's Reset button sent both discs back to the BIOS (the US one to the
   Sega CD title, the Japanese one to the CD player), so that part wasn't confirmed.
   Test: [`tools/tests/segacd_jp_reset.lua`](../tools/tests/segacd_jp_reset.lua).
+
+  ![Five seconds after holding A+B+C+Start in stage 1: the US disc is back at the Konami logo, the Japanese disc still in play](images/segacd_abcstart_us_jp.png)
 - **Ending palette** (`END01` `$282BC`): one 16-colour line differs, and Japan's matches the Genesis carts. ✓ Whether
   the US colours look wrong on screen is unconfirmed.
 - **Gun port setup:** port 2 is configured as `$30` in Japan and `$50` in the US (`$A1000B`). ○

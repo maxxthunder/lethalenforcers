@@ -2,7 +2,12 @@
 
 Secrets found by disassembling every version of *Lethal Enforcers* and *Lethal Enforcers II: Gun Fighters*, each one
 checked in an emulator. **[All codes on one page →](tools/codes.html)** (open the file in a browser)
-[![v1.9.1](https://img.shields.io/badge/version-1.9.1-c0392b)](CHANGELOG.md)
+[![v1.10.0](https://img.shields.io/badge/version-1.10.0-c0392b)](CHANGELOG.md)
+
+<p align="center">
+  <img src="docs/images/logo_le1_arcade.png" alt="Lethal Enforcers" height="120">
+  <img src="docs/images/logo_le2_arcade.png" alt="Lethal Enforcers II: Gun Fighters" height="120">
+</p>
 
 - **Lethal Enforcers:** arcade (all nine revisions), Super Nintendo, Genesis (with the 1993-08-13 beta), Sega CD (USA and Japan).
 - **Lethal Enforcers II:** arcade (EAA, UAA, JAA), Genesis, Sega CD (USA and Japan).

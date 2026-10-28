@@ -71,7 +71,7 @@ footer a { color: var(--accent); }
   <div class="seg" id="versions" role="radiogroup" aria-label="Version"></div>
   <div class="list" id="list" aria-live="polite"></div>
   <footer>Screenshots from BizHawk, Mesen 2 and MAME (MAME draws the arcade games upside down; shots are flipped to read).
-    Emulator scripts for every entry are in <a href="tests/">tools/tests/</a>. Version 1.9.1 (<a href="../CHANGELOG.md">changelog</a>).</footer>
+    Emulator scripts for every entry are in <a href="tests/">tools/tests/</a>. Version 1.10.0 (<a href="../CHANGELOG.md">changelog</a>).</footer>
 </main>
 <dialog id="zoom"><img alt=""></dialog>
 <script>
@@ -85,7 +85,8 @@ const GAMES = {
       { t: "No penalty for shooting civilians", n: 1, s: "Tested", how: "Pause, then A Y A Y L R L R X B B B B, then unpause",
         p: "Shooting a civilian no longer costs a life or counts against you. Enter it again to turn it off.", doc: "snes.md#code-2-no-penalty-for-shooting-civilians-" },
       { t: "Credits back to 8", s: "Tested", how: "Pause, then Up Up Up Down Down Down Left Right Left Right Left Right B A B A B A B A",
-        p: "Already known, but published lists give the buttons wrong. This is the sequence stored in the game.", doc: "snes.md" },
+        p: "Already known, but published lists give the buttons wrong. This is the sequence stored in the game.",
+        img: ["snes_credits_code.png"], doc: "snes.md" },
       { t: "OBJ / BG1 test screen", n: 1, s: "Tested", how: "Game Genie FF62-1F04, then GAME START on Option Mode",
         p: "A third hidden debug screen: a crosshair the d-pad moves over a cyan and magenta block; Select switches OBJ to BG1. The other two codes in the same spot are known: FD62-1F04 (Sound Check) and D562-1F04 (Gun Check).",
         img: ["snes_mode17_obj.png", "snes_mode17_bg1.png"], doc: "snes.md#debug-modes-three-two-known" },
@@ -97,8 +98,9 @@ const GAMES = {
       { t: "NO DAMAGE (1993-08-13 beta)", n: 1, s: "Tested", how: "Beta only: press C on the title menu (ARCADE MODE)",
         p: "NO DAMAGE appears next to GUN ADJUST, and getting shot costs no life. Press C again to turn it off. It also works during pause. The retail cartridges removed it.",
         img: ["genesis_beta_nodamage_menu.png", "genesis_beta_nodamage_play.png"], doc: "genesis.md" },
-      { t: "Stage select", s: "From the code", how: "Game Genie A61T-BE36 + A61T-BA6J (USA, Japan) · A61T-BE5T + A61T-BA76 (Europe)",
-        p: "Already known. Two unlabelled rows appear under EXIT in Options: stage and section. Only the beta has the STAGE and SECTION labels.", doc: "genesis.md#stage-select-known-" }
+      { t: "Stage select", s: "Tested", how: "Game Genie A61T-BE36 + A61T-BA6J (USA, Japan) · A61T-BE5T + A61T-BA76 (Europe)",
+        p: "Already known. Two unlabelled rows appear under EXIT in Options: stage and section. Only the beta has the STAGE and SECTION labels.",
+        img: ["genesis_stage_select_rows.png"], doc: "genesis.md#stage-select-known-" }
     ],
     "Sega CD": [
       { t: "Stage select, labels included", n: 1, s: "Tested", how: "Patch 05 → 07 at disc image offsets $5029AD and $502A03 (or PRG-RAM $3C9AD, $3CA03)",
@@ -108,7 +110,8 @@ const GAMES = {
         p: "The same patch on the Mega-CD disc, two bytes earlier because PUSH START is shorter than PRESS START. Stage 3, section 1 starts at the airport, as on the US disc.",
         img: ["segacd_jp_stage_select.png"], doc: "segacd.md#japanese-mega-cd-disc" },
       { t: "Restart with A+B+C+Start (US disc only)", n: 1, s: "Tested", how: "In play, hold A+B+C+Start",
-        p: "The US disc restarts the game. The later Japanese disc removed the check, so nothing happens there.", doc: "segacd.md#japanese-mega-cd-disc" }
+        p: "The US disc restarts the game. The later Japanese disc removed the check, so nothing happens there.",
+        img: ["segacd_abcstart_us_jp.png"], doc: "segacd.md#japanese-mega-cd-disc" }
     ],
     "PlayStation (I & II)": [
       { t: "Debug overlay", n: 1, s: "Tested", how: "GameShark 8006C1C4 0001 (USA) · 8006B8BC 0001 (Japan); shows in gameplay",
@@ -147,12 +150,14 @@ const GAMES = {
     ],
     "Sega CD": [
       { t: "Level select", s: "Tested", how: "Title screen: Up Up Down Down Left Right Left Right A B C",
-        p: "Already known. Type it first thing on the title; the game keeps your last 16 presses and clears them when full.", doc: "le2_segacd.md" },
+        p: "Already known. Type it first thing on the title; the game keeps your last 16 presses and clears them when full. Starting a game then opens a STAGE SELECT.",
+        img: ["le2cd_level_select.png"], doc: "le2_segacd.md" },
       { t: "Blood", s: "Tested", how: "Title screen: A C B B Up Up Up Left Left A B C C",
         p: "Already known. Every hit on a person leaves a blood splat, like the arcade's VIOLENT MODE setting.",
         img: ["le2cd_code2_blood.png"], doc: "le2_segacd.md#code-2-is-a-blood-mode-" },
       { t: "Street mode text", n: 1, s: "From the code", how: "Unused on the US disc",
-        p: "The Japan-only Street mode's text is still on the US disc, but the menus only offer Arcade and Practice. The level-select code sets the same flag Street mode does ($B916), so the code is Street mode in disguise. The Japanese disc keeps the level-select button table but never checks it.", doc: "le2_segacd.md#japanese-disc-the-western" },
+        p: "The Japan-only Street mode's text is still on the US disc, but the menus only offer Arcade and Practice. The level-select code sets the same flag Street mode does ($B916), so the code is Street mode in disguise. The Japanese disc keeps the level-select button table but never checks it.",
+        img: ["le2cd_jp_street_mode.png"], doc: "le2_segacd.md#japanese-disc-the-western" },
       { t: "Level select (Japanese disc)", n: 1, s: "Tested", how: "Up Up Down Down Left Right Left Right A B C on the title does nothing",
         p: "The Japanese disc keeps the code's buttons but never checks them; it has Street mode on the GAME MODE menu instead. The blood code still works.",
         img: ["le2cd_jp_title.png"], doc: "le2_segacd.md#japanese-disc-the-western" }

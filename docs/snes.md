@@ -22,6 +22,8 @@ press, so a stray button means starting over.
 GameFAQs lists code 1 as "Left, Right (3x), B, A (4x)". The table shows it's Left-Right three times and B-A four
 times.
 
+![Code 1: credits forced to 3, then 8 after the code is entered on the pause screen](images/snes_credits_code.png)
+
 ### Code 2: no penalty for shooting civilians ✓
 
 - Entered while paused; it takes effect when you unpause. Enter it again to undo. `$1B26` is 1 in normal play and
