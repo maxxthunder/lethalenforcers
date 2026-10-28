@@ -1,0 +1,21 @@
+# ROMs and disc images live in roms/; never commit them. The patterns below catch any left elsewhere
+roms/
+*.sfc
+*.smc
+*.md.bak
+*.chd
+*.iso
+*.bin
+*.zip
+# saved third-party web pages used for checking
+res/
+__pycache__/
+
+# emulator test output
+tools/tests/_run.lua
+tools/tests/_s.lua
+tools/tests/log.txt
+tools/tests/*.png
+tools/tests/*.ram
+tools/tests/nvram/
+tools/tests/cfg/

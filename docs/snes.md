@@ -1,0 +1,79 @@
+# Lethal Enforcers (Super Nintendo): secrets report
+
+ROMs checked: USA, Europe and Japan. All three hold the codes below at the same addresses (`$81C376`–`$81C3D3`).
+Method: 65816 disassembly (a copy of `D:/repos/nbajam/tools/disasm.py` run with blank label files), a search of
+the whole ROM for every mode change and button table, and Mesen 2 runs (`D:/repos/nbajam/tools/emu/mesen.py`).
+Addresses are for the USA ROM.
+
+✓ entered in an emulator · ○ read from the game's data, not entered
+
+## The three button codes
+
+The game keeps one table of three button sequences, each ending in `$0000`, at `$81C376`. A checker at `$82A089`
+compares them with a buffer of buttons pressed (`$7E4490`, count `$1D24`). The match must be exact from the first
+press, so a stray button means starting over.
+
+| # | Where | Buttons | Effect | Status |
+|---|-------|---------|--------|--------|
+| 1 | Pause, checked on unpause | Up Up Up, Down Down Down, Left Right Left Right Left Right, B A B A B A B A | Credits (`$1FF6`) back to 8 | ✓ known (GameFAQs) |
+| 2 | Pause, checked on unpause | A Y A Y, L R L R (shoulder buttons), X, B B B B | Toggles `$1B26`: civilian shots stop costing lives | ✓ ★ New |
+| 3 | Stage Select screen | Up, B B B, A, B B B, A, Right, Left | Section select | ✓ ★ New |
+
+GameFAQs lists code 1 as "Left, Right (3x), B, A (4x)". The table shows it's Left-Right three times and B-A four
+times.
+
+### Code 2: no penalty for shooting civilians ✓
+
+- Entered while paused; it takes effect when you unpause. Enter it again to undo. `$1B26` is 1 in normal play and
+  the code flips it to 0 (test: 1 → 0, credits untouched).
+- `$1B26` is read at `$8485C7`. When a shot object of type `$28` or higher (civilians) is killed with the flag set,
+  the game sets `$1DC4` for that player and plays sound `$10`. With the flag clear, it does neither. Two more reads,
+  at `$848736` and `$84AAD4`, guard similar paths; I didn't trace them.
+- `$1DC4` is the penalty. Forcing it in play cost a life (`$B2` 2 → 1) and added one to the civilian-hit count
+  (`$1DA8` 0 → 1), through `$8298C7`.
+- Not entered: actually shooting a civilian with the code on. The flag toggle was tested; the effect comes from
+  reading the code plus the forced-penalty run.
+
+### Code 3: section select ✓
+
+On the STAGE SELECT screen (mode 6, `$72` = 3), every new button press is recorded until the code matches
+(`$82BBA1`). B fires a shot, so **hold Up first**: that moves the pad crosshair above the mission panels, and the
+B presses then miss harmlessly. Then:
+
+- `$1CA6` = 1. Any shot into the strip above the panels (Y < `$3C`) at X 0–63 sets the section to X ÷ 16,
+  so 0–3 from left to right (`$82BB88` → `$A2` and `$1F08`).
+- Then shoot a mission. It starts at that section instead of the beginning.
+
+![Mission 1: no code, section 0, section 2, section 3](images/snes_section_select.png)
+
+*Mission 1 starting normally, then at sections 0, 2 and 3.*
+
+Test: [`tools/tests/snes_section_select.lua`](../tools/tests/snes_section_select.lua). The two shots are
+simulated by writing gun 1's position and trigger (`$049A`, `$049E`, `$04B6`) just before `$82BB3F` reads them,
+since a pad doesn't move the gun crosshair.
+
+## Debug modes: three, two known
+
+The game's mode is `$42`, and the table at `$8084C3` holds 18 entries. A ROM-wide search for every mode change (the
+setters at `$808690`/`$80869B`, and `INC $42`) found nothing that ever selects modes **2, 7, 10, 15, 16 or 17**.
+Modes 10 and 15 are empty (`RTL`). The rest are reached by changing the mode that GAME START on the Option Mode
+menu sets: `LDA #$0004` at `$8089D4`.
+
+| Mode | Screen | Game Genie | Status |
+|------|--------|-----------|--------|
+| 7 | Konami Gun System Check Mode | D562-1F04 | ✓ known |
+| 16 | Sound Check Mode (RG024) | FD62-1F04 | ✓ known |
+| 17 | "OBJ" / "BG1" test screen | **FF62-1F04** | ✓ ★ New |
+
+Mode 17 (`$82A5DC`) shows "OBJ", a cyan and magenta block, and a crosshair the d-pad moves. Select switches the
+label to "BG1". It looks like a test of the gun against a sprite and a background layer; I didn't trace exactly
+what it measures.
+
+![Mode 17](images/snes_mode17_obj.png) ![Mode 17 after Select](images/snes_mode17_bg1.png)
+
+## Not done
+
+- **Text:** the game draws text as tiles, with no ASCII strings and no encoding found yet, so unused-text search
+  and a text diff between versions weren't done. Europe differs from the USA in 18,762 bytes and Japan in 42,709.
+- **Disassembly coverage** is low (about 1.6% of the ROM traced), so other code may be unread. The button-table
+  search covers the whole ROM, though.
