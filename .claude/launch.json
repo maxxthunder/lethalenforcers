@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "pages", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8766", "-d", "."], "port": 8766 }
+    { "name": "pages", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8766", "-d", "."], "port": 8766 },
+    { "name": "site", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8767", "-d", "D:/tmp/claude/D--repos-lethalenforcers/site"], "port": 8767 }
   ]
 }

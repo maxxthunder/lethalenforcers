@@ -1,8 +1,9 @@
 # Lethal Enforcers I & II: hidden codes and debug screens
 
 Secrets found by disassembling every version of *Lethal Enforcers* and *Lethal Enforcers II: Gun Fighters*, each one
-checked in an emulator. **[All codes on one page →](tools/codes.html)** (open the file in a browser)
-[![v1.10.0](https://img.shields.io/badge/version-1.10.0-c0392b)](CHANGELOG.md)
+checked in an emulator.
+
+**[Secret codes →](https://maxxthunder.github.io/lethalenforcers/)** &nbsp;[![v1.11.0](https://img.shields.io/badge/version-1.11.0-c0392b)](CHANGELOG.md)
 
 <p align="center">
   <img src="docs/images/logo_le1_arcade.png" alt="Lethal Enforcers" height="120">
@@ -33,7 +34,8 @@ checked in an emulator. **[All codes on one page →](tools/codes.html)** (open 
 - **Unused graphics** on Genesis, Super Nintendo and arcade, including a whole armoured-car animation on the Super
   Nintendo and a coated gangster in the LE1 arcade ROMs with no frames at all.
 
-The short version is in [docs/README.md](docs/README.md), with one report per version beside it (addresses, code
+The codes page also works offline: open [`tools/codes.html`](tools/codes.html) in a browser (it needs `docs/images/` beside
+it for pictures). The short version is in [docs/README.md](docs/README.md), with one report per version beside it (addresses, code
 listings, screenshots).
 
 ## Tools

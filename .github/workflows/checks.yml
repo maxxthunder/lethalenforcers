@@ -1,0 +1,66 @@
+# Runs the checks that don't need the ROMs, then publishes the codes page.
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: The codes page's script parses
+        run: |
+          node -e "const s=require('fs').readFileSync('tools/codes.html','utf8'); new Function([...s.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n'))" || { echo "tools/codes.html script doesn't parse"; exit 1; }
+      - name: Page footer and README badge match the CHANGELOG version
+        run: |
+          v=$(grep -m1 -oP '^## \K[0-9.]+' CHANGELOG.md)
+          grep -q ">v$v</a>" tools/codes.html || { echo "tools/codes.html footer isn't v$v"; exit 1; }
+          grep -qF "badge/version-$v-" README.md || { echo "README badge isn't $v"; exit 1; }
+      - name: Every image and local link resolves
+        run: |
+          python - <<'EOF'
+          import re, os, glob, sys
+          bad = []
+          for f in ["README.md", "CHANGELOG.md"] + glob.glob("docs/*.md"):
+              s = open(f, encoding="utf-8").read(); base = os.path.dirname(f)
+              for t in re.findall(r"\]\(([^)#\s]+)", s) + re.findall(r'src="([^"]+)"', s):
+                  if not t.startswith("http") and not os.path.exists(os.path.normpath(os.path.join(base, t))):
+                      bad.append((f, t))
+          s = open("tools/codes.html", encoding="utf-8").read()
+          for t in set(re.findall(r'"([a-z0-9_]+\.png)"', s)):
+              if not os.path.exists("docs/images/" + t):
+                  bad.append(("tools/codes.html", t))
+          print("\n".join(f"{f}: {t}" for f, t in bad))
+          sys.exit(1 if bad else 0)
+          EOF
+
+  pages:
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect the page
+        run: |
+          mkdir site
+          sed 's#\.\./docs/images/#img/#g' tools/codes.html > site/index.html
+          cp -r docs/images site/img
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

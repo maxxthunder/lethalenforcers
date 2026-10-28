@@ -4,6 +4,12 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.11.0 (2026-10-28)
+- **Codes page:** published like the nbajam pages: the game's logo in the header and on each game card, links to the
+  research notes on GitHub, and a footer with the repo and version. `.github/workflows/checks.yml` checks the page
+  and publishes it to GitHub Pages on every push to main.
+- **README:** links to the hosted page.
+
 ## 1.10.0 (2026-10-28)
 - **README:** the two arcade title logos, ripped from MAME.
 - **Codes page:** screenshots for the Genesis stage select (now tested), the Super Nintendo credits code, the LE2
