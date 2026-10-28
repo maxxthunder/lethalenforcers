@@ -33,8 +33,10 @@ proof nobody has found it.
 - ★ **Civilian-penalty toggle:** pause, A Y A Y L R L R X B B B B. ✓
 - ★ **Section select** on the Stage Select screen. ✓
 - ★ **Uncalled debug routine in the Europe and Japan releases:** Select toggles civilian penalties. ○
-- **Text decoded** ([`tools/snestext.py`](../tools/snestext.py)). Lead: a "NIGHT VISION" banner drawn by a stage
-  event that may be unused. ○
+- ★ **Uncalled debug-key handler:** Select + buttons on pads 1 and 2 fire stage events directly (one is the
+  Chemical Plant's NIGHT VISION). ○
+- **Text decoded** ([`tools/snestext.py`](../tools/snestext.py)). The NIGHT VISION banner turned out to be normal
+  gameplay in the Chemical Plant. ✓
 - ★ **Third debug screen**, mode 17 ("OBJ"/"BG1" test): FF62-1F04. ✓ The other two (Sound Check FD62-1F04, Gun
   Check D562-1F04) were already known.
 

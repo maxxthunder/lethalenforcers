@@ -79,10 +79,32 @@ Text uses a hex-digit-first table: `0`–`9` = `$40`–`$49`, `A`–`F` = `$4A`�
 briefings, the stage select, the reload hint ("SHOOT OFF SCREEN") and the credits (a SUPER NES staff list and the
 arcade staff list), one string stands out:
 
-- **"NIGHT VISION"** (`$81A251`, large font, flashing for `$170` frames). It's drawn by substate 4 of a sequence at
-  `$82AF20`, which is stage event type 6 in the table at `$82C53B` (entry → `$82CA1C` → `$82AEFF`). None of the six
-  missions reached it in the first minute of hands-off play. Whether any stage script uses event 6 isn't checked
-  yet, so it may be unused. ○ Lead.
+- **"NIGHT VISION"** (`$81A251`, large font). It turned out to be normal gameplay. In the Chemical Plant
+  (mission 5, section 2), a shootable object (`$84C39F`, 4 HP) fires event `$0C` when destroyed. The event table at
+  `$82C53D` (entry 6 → `$82CA1C` → `$82AEFF`) then switches the scene to a green night-vision view and flashes the
+  banner for `$170` frames. ✓
+
+![NIGHT VISION in the Chemical Plant](images/snes_night_vision.png)
+
+## ★ New: uncalled debug-key handler ○
+
+Chasing NIGHT VISION led to a routine at `$829E52` (USA and Europe; `$829E5C` in Japan) that nothing calls, by
+`JSL`, `JSR`, `JML` or pointer. It's a set of developer button combos that fire stage events directly:
+
+| Pad | Hold | Press | Effect |
+|-----|------|-------|--------|
+| 1 | Select | B | `$1EF6` = 1 (the routine's own mode switch) |
+| 1 | Select | Y | `$1D5A` = 1 |
+| 1 | Select | X | Event `$0C`: NIGHT VISION |
+| 1 | Select | R | `$1B10` = 1 |
+| 2 | Select | Y | Event `$0A` (with `$C4` = 2) |
+| 2 | Select | Up / Down | Stage sequence `$1CC0` = 1 / 2 |
+| 2 | Select | B | Event `$10` |
+| 2 | Select | Left | `$C4` = 8 |
+
+Events `$0A` and `$10` are the same ones the game fires itself elsewhere (`$848A7C`, `$80B955`). The routine
+dispatches on `$1EF6` through a four-entry table (`$9E8C`, `$9F0F`, `$9F7A`, `$A023`), so it has more pages than
+this first one. Those pages weren't traced.
 
 ## ★ New: Europe and Japan differences ○
 
