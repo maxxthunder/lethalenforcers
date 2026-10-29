@@ -4,6 +4,14 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.12.0 (2026-10-29)
+- **Notes:** code coverage sections for the LE1 Genesis, Sega CD and arcade reports and the LE2 Genesis and arcade
+  reports, from MAME traces under random input. Everything sizeable that never ran is normal flow random play doesn't
+  reach (endings, name entry, later stages) or code already documented (the LE2 arcade debug viewers, the PAL
+  lockout). No new finds. PlayStation coverage isn't traced (MAME needs a CD-controller dump).
+- **Tools:** `tools/tracecov.py`, `tools/uncalled.py`, `tools/tests/mame_coverage.lua`.
+- **README:** the new tools listed.
+
 ## 1.11.0 (2026-10-28)
 - **Codes page:** published like the nbajam pages: the game's logo in the header and on each game card, links to the
   research notes on GitHub, and a footer with the repo and version. `.github/workflows/checks.yml` checks the page

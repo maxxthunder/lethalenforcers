@@ -21,6 +21,13 @@ That's a developer "skip this event while A+B+C is held" command. It sits one sl
 number reaches it, and nothing else references `$2012`. Holding A+B+C in BizHawk, during the attract story and
 during stage 1, changed nothing (✓ that it's inactive).
 
+## Code coverage ○
+
+MAME debugger traces under random input ([`tools/tests/mame_coverage.lua`](../tools/tests/mame_coverage.lua)), folded with [`tools/tracecov.py`](../tools/tracecov.py) and ranked with [`tools/uncalled.py`](../tools/uncalled.py), which lists code no caller ran and branches that always went one way. Two 240-second runs of the USA cartridge from power-on ran 6,251 distinct instructions. No lives address is known
+for this cartridge, so random play stayed in the first stage. The largest never-run block (`$7030`–`$9000`) starts
+with the PAL lockout ([regions.md](regions.md)) and continues with object code for later scenes; nothing in it was
+found to be hidden.
+
 ## Checked and found nothing
 
 - **The Sega CD level-select code** (Up Up Down Down Left Right Left Right A B C at the title) does nothing here

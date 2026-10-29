@@ -85,6 +85,13 @@ Flipping it in MAME (after the power-on ROM check, which otherwise fails on 26B)
 
 ![Title with the flag at 1 and 0](images/le2arc_title_flag.png)
 
+## Code coverage ○
+
+MAME debugger traces under random input ([`tools/tests/mame_coverage.lua`](../tools/tests/mame_coverage.lua)), folded with [`tools/tracecov.py`](../tools/tracecov.py) and ranked with [`tools/uncalled.py`](../tools/uncalled.py), which lists code no caller ran and branches that always went one way. Two runs of `le2` (coins, start, and the guns aimed and fired at random) were stopped after about 80 minutes,
+with 16–17 GB of trace each; they ran 9,540 distinct instructions. The largest never-run code is the debug viewers
+above (modes 3–6, `$217BEA`–`$21B5B2`). The rest (`$207D7A`–`$216CBC`) is mostly later stages, which random fire
+doesn't reach; it wasn't identified further.
+
 ## Not done
 
 - **Unused graphics:** the sprite ROMs are now decoded in [graphics.md](graphics.md#arcade) (a turning cowboy, the

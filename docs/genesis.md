@@ -55,6 +55,16 @@ title menu is up; patching at power-on blanks the screen).
 - **Version differences:** besides the beta's extra strings, Japan and Europe say "MEGA DRIVE STAFF" for
   "GENESIS STAFF". No other text differs.
 
+## Code coverage ○
+
+MAME debugger traces under random input ([`tools/tests/mame_coverage.lua`](../tools/tests/mame_coverage.lua)), folded with [`tools/tracecov.py`](../tools/tracecov.py) and ranked with [`tools/uncalled.py`](../tools/uncalled.py), which lists code no caller ran and branches that always went one way. 33 runs of the USA cartridge: five from power-on, and 28 of 75 seconds that start at every stage and sections 0–3
+(stage `$FFA170`, section `$FFA172`, lives held at 5). Together they ran 9,117 distinct instructions.
+
+Everything sizeable that never ran belongs to the normal flow that random play doesn't reach: states 1, 8, 9 and 11 of
+the state table at `$157E`, among them the rank screen and ending (state 8, `$118EE`, plus the object code at
+`$7390`–`$8338` that its data at `$1174E` points to), and the high-score table drawing at `$3330`. Nothing unexplained
+is left over, so the coverage agrees with the review above.
+
 ## Text format
 
 `0x00` space, `0x02`–`0x14` digits 0–9, `0x16`–`0x48` A–Z (step 2), `0xFF` end; each string is preceded by a VRAM

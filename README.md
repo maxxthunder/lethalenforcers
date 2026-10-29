@@ -3,7 +3,7 @@
 Secrets found by disassembling every version of *Lethal Enforcers* and *Lethal Enforcers II: Gun Fighters*, each one
 checked in an emulator.
 
-**[Secret codes →](https://maxxthunder.github.io/lethalenforcers/)** &nbsp;[![v1.11.0](https://img.shields.io/badge/version-1.11.0-c0392b)](CHANGELOG.md)
+**[Secret codes →](https://maxxthunder.github.io/lethalenforcers/)** &nbsp;[![v1.12.0](https://img.shields.io/badge/version-1.12.0-c0392b)](CHANGELOG.md)
 
 <p align="center">
   <img src="docs/images/logo_le1_arcade.png" alt="Lethal Enforcers" height="120">
@@ -48,6 +48,8 @@ listings, screenshots).
 - [`tools/cpe2exe.py`](tools/cpe2exe.py): converts an SN Systems `.CPE` build to a PlayStation executable.
 - [`tools/mkpsx.py`](tools/mkpsx.py): builds a bootable raw PlayStation disc image from folders and raw sector runs
   (used to boot the 19 January 1997 build).
+- [`tools/tracecov.py`](tools/tracecov.py), [`tools/uncalled.py`](tools/uncalled.py): code coverage from MAME debugger
+  traces, and the 68000/68020 code it never ran (driven by `tools/tests/mame_coverage.lua`).
 - [`tools/tests/`](tools/tests/): one emulator script per find, for the BizHawk, Mesen 2 and MAME runners in the
   [nbajam](https://github.com/maxxthunder/nbajam) repo (`tools/emu/`).
 

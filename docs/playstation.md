@@ -216,3 +216,5 @@ Checked against every name either executable can build: literal paths, the stage
 
 - No Europe disc to check whether it calls the warning screen.
 - LE2 stages in the 19 January build (they stop at LOADING).
+- **Code coverage:** not traced. MAME's PlayStation driver also needs the CD-controller MCU dump, which wasn't to
+  hand, and BizHawk's Lua hooks are far too slow for a full trace.

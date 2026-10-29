@@ -86,6 +86,13 @@ the step number in hex. Read from the code only.
 A dead end, noted so nobody repeats it: `$397E`, which some of this code tests, is DIP switch 1 (Sound Output),
 not a debug flag.
 
+## Code coverage ○
+
+MAME debugger traces under random input ([`tools/tests/mame_coverage.lua`](../tools/tests/mame_coverage.lua)), folded with [`tools/tracecov.py`](../tools/tracecov.py) and ranked with [`tools/uncalled.py`](../tools/uncalled.py), which lists code no caller ran and branches that always went one way. Two 240-second runs of `lethalen` (coins, start, guns aimed and fired at random) ran 5,682 distinct instructions,
+4,906 of them in the fixed bank (`$8000`–`$FFFF`). The trace gives CPU addresses without the bank number, so code in
+the `$0000`–`$1FFF` window can't be told apart by bank. In the fixed bank, almost all of `$D000`–`$FFFF` never ran,
+but it's data (the coin text at `$E32C`, tables, the build date at `$FD03`). Nothing new.
+
 ## Checked and found nothing
 
 - **Test menu:** every item in the final version (I/O, GUN, SCREEN, COLOR, SOUND, MASK ROM, GAME OPTIONS,

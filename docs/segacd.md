@@ -89,6 +89,13 @@ verified byte by byte · ○ read from the code
 ![The Japanese disc's ARCADE MODE menu, and stage 3 section 1 started through the patched options](images/segacd_jp_stage_select.png)
 - No region-only debug, cheat or code features, and no blood or censorship changes.
 
+## Code coverage ○
+
+MAME debugger traces under random input ([`tools/tests/mame_coverage.lua`](../tools/tests/mame_coverage.lua)), folded with [`tools/tracecov.py`](../tools/tracecov.py) and ranked with [`tools/uncalled.py`](../tools/uncalled.py), which lists code no caller ran and branches that always went one way. Two 300-second runs of the USA disc, tracing the sub CPU (`:segacd:segacd_68k`), ran 9,964 distinct
+instructions; a PRG-RAM dump taken in MAME maps them to code. The largest never-run code in `DEMO01` is the high-score
+name entry (`$3D2C8`–`$3D740`: a 10 × 3 letter grid for both players, by pad or by gun when `$180FE` = 2), which random
+play never earns. The other large hits are data decoded as code. Nothing new.
+
 ## Checked and found nothing
 
 - **NO DAMAGE:** the Genesis beta's invincibility text and toggle aren't on the disc.
