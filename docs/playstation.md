@@ -55,6 +55,14 @@ Forcing it on in BizHawk shows the overlay over the attract-mode demo (`Frame/Se
 its title loop prints J/K/L palette-fade counters. It has no write to the flag either, so the R2 toggle had already
 gone by 31 January. ✓
 
+**★ The R2 switch can be put back in retail.** The US executable reads the pad into `$8006D03A`–`$8006D03B`
+(active low; R2 is bit 1 of `$8006D03B`, L2 bit 0). A 17-instruction handler written over the uncalled `\IMAGE.RAM`
+dumper (`$800100C4`, see [below](#-uncalled-code-in-the-retail-build-)) flips `debug` when R2 goes down, reloads
+`a1` from it and jumps on to the frame swap (`$80037118`). Pointing the 13 frame-swap calls that pass `debug` at
+the handler makes R2 turn the overlay on and off, as the source intended. It's too long for a GameShark code (47
+lines), so it's a Lua patch: [`tools/tests/ps1_debug_r2.lua`](../tools/tests/ps1_debug_r2.lua). ✓ The VRAM viewer
+on L2 isn't restored; its code is gone.
+
 ## ★ The 19 January build, booted ✓
 
 The archive includes the build made from the 19 January source (`LE.CPE`, SN Systems format). It loads loose files
@@ -78,12 +86,32 @@ standard pad the d-pad moves the cursor, **R1 fires** and Cross reloads. Here th
 Test: [`tools/tests/ps1_jan19_build.lua`](../tools/tests/ps1_jan19_build.lua).
 
 **LE2 in this build** has a stage select of five stages (The Bank Robbery, The Stage Hold-Up, The Saloon Showdown,
-The Train Robbery, The Hide-Out) and borrows LE1's red title screen; its own title was still on the to-do list. The
-Stage Hold-Up has no script in the archive, and the bank and saloon stop at their LOADING screens. Every file their
-scripts name is on the rebuilt disc, so the hang may come from the music files, which are the prototype's, or
-from the build itself. ✓ (screens) / ○ (cause)
+The Train Robbery, The Hide-Out) and borrows LE1's red title screen; its own title was still on the to-do list.
 
 ![LE2 in the 19 January build: the borrowed title, the stage select, and the bank's loading screen](images/ps1_jan19_le2.png)
+
+**★ Four of the five stages play.** On the first rebuilt disc, the Bank and the Saloon stopped at LOADING and then
+went white. The game hadn't hung: an address error in the palette fade (`$8003B6B0`), on characters whose sprite
+files had never loaded. The build finds files with libcd's `CdSearchFile`, which caches a directory by reading only
+**one 2,048-byte sector** of it (`$8004CDEC`, at most 64 entries). The LE2 sprite folders hold 38–60 files, and with
+the usual 60-byte records (the XA field included) the later ones fell into a second sector, so `BMJUN`, `BMKEVN`,
+`BMLONG` and `GWMARL` were never found. The file opener (`$8002FC98`) doesn't check, and reads on from wherever the last search left off.
+The development setup presumably had no such limit.
+
+- `tools/mkpsx.py` now leaves the XA field off ordinary files (46-byte records), so the Bank and Saloon folders fit
+  one sector. Both stages then play. ✓
+- The Hide-Out's 60-file `SPRITES\LE2\MINE` can't fit. With `--span` (directory records run on across the sector
+  boundary) and a RAM patch that makes libcd read two sectors into free memory at `$801F0000`, it plays too. ✓
+- The Train Robbery loads, but its script (dated 17 January) is a stub: the background, a cow, the engine parts and
+  music, and empty headings for the wagons. It shows the HUD over black. ✓
+- The Stage Hold-Up still has no script.
+
+The stages take about 40 seconds to load. The disc leaves off only non-game files: the script compiler and its batch
+files, and seven sound-source folders (`SOUNDFX\LE1Q*`). LE1 still plays on it.
+
+![The 19 January build's LE2 stages: the Bank Robbery, the Saloon Showdown and the Hide-Out](images/ps1_jan19_le2_stages.png)
+
+Test: [`tools/tests/ps1_jan19_le2.lua`](../tools/tests/ps1_jan19_le2.lua) (the libcd patch is in it).
 
 ## Cut and changed between the source and retail ○/✓
 
@@ -126,6 +154,14 @@ From the source compared against the US executable (addresses = file offset + `$
   on the Japanese disc the file entry points at sector 0 (an empty stub). ✓ (image) / ○ (uncalled)
 
 ![The unused warning screen on the US disc](images/ps1_warning_unused.png)
+
+**★ The warning runs.** Pointing the boot code's Konami logo call (`jal $800F1DA4` at `$80026D10`) at the routine
+shows the notice for about 5 seconds in place of the logo, and the game then loads normally. The routine still works.
+- **GameShark (USA):** `80026D10 9A31` + `80026D12 0C00` ✓
+
+Test: [`tools/tests/ps1_warning_screen.lua`](../tools/tests/ps1_warning_screen.lua).
+
+![Left: the warning in game, from the GameShark code. Middle and right: R2 turning retail's debug overlay on and off again with the restore patch.](images/ps1_retail_patches.png)
 
 ## ★ Stage scripts: source, prototype and retail
 
@@ -215,6 +251,5 @@ Checked against every name either executable can build: literal paths, the stage
 ## Not done
 
 - No Europe disc to check whether it calls the warning screen.
-- LE2 stages in the 19 January build (they stop at LOADING).
 - **Code coverage:** not traced. MAME's PlayStation driver also needs the CD-controller MCU dump, which wasn't to
-  hand, and BizHawk's Lua hooks are far too slow for a full trace.
+  hand, and BizHawk's PlayStation core doesn't fire Lua memory hooks at all (checked on execute and write).

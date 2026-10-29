@@ -4,6 +4,17 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.13.0 (2026-10-29)
+- **Notes:** PlayStation: the 19 January build's LE2 Bank, Saloon and Hide-Out now play. They had crashed because
+  libcd caches only one sector of each directory, and the rebuilt disc's LE2 sprite folders spilled into a second.
+  The Train is a stub. The uncalled anti-piracy warning runs in game, and a patch gives retail's debug overlay its
+  R2 switch back.
+- **Codes page:** the warning screen's GameShark code; the R2 patch and the LE2 stages added to the PlayStation
+  entries.
+- **Tools:** `tools/mkpsx.py` writes the XA field only on streamed files and takes `--span`;
+  `tools/tests/ps1_jan19_le2.lua`, `ps1_warning_screen.lua`, `ps1_debug_r2.lua`.
+- **README:** the new PlayStation finds.
+
 ## 1.12.0 (2026-10-29)
 - **Notes:** code coverage sections for the LE1 Genesis, Sega CD and arcade reports and the LE2 Genesis and arcade
   reports, from MAME traces under random input. Everything sizeable that never ran is normal flow random play doesn't

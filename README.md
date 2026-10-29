@@ -3,7 +3,7 @@
 Secrets found by disassembling every version of *Lethal Enforcers* and *Lethal Enforcers II: Gun Fighters*, each one
 checked in an emulator.
 
-**[Secret codes →](https://maxxthunder.github.io/lethalenforcers/)** &nbsp;[![v1.12.0](https://img.shields.io/badge/version-1.12.0-c0392b)](CHANGELOG.md)
+**[Secret codes →](https://maxxthunder.github.io/lethalenforcers/)** &nbsp;[![v1.13.0](https://img.shields.io/badge/version-1.13.0-c0392b)](CHANGELOG.md)
 
 <p align="center">
   <img src="docs/images/logo_le1_arcade.png" alt="Lethal Enforcers" height="120">
@@ -27,8 +27,10 @@ checked in an emulator.
 - **Lethal Enforcers II Sega CD:** unused Street mode text on the US disc, how the blood code works, and proof the
   level-select code sets the same flag as Street mode.
 - **Japanese Sega CD discs:** LE1's restores enemy behaviour the US disc lost; LE2's drops the level-select code.
-- **PlayStation:** a debug overlay with its switch removed (GameShark 8006C1C4 0001); the source archive hidden on
-  the disc, whose 19 January 1997 build boots with its R2 debug and L2 video-memory keys; cut content such as a
+- **PlayStation:** a debug overlay with its switch removed (GameShark 8006C1C4 0001), and a patch that gives it R2
+  back; the uncalled anti-piracy warning, shown in game (GameShark 80026D10 9A31 + 80026D12 0C00); the source
+  archive hidden on the disc, whose 19 January 1997 build boots with its R2 debug and L2 video-memory keys and now
+  plays its early LE2 Bank, Saloon and Hide-Out; cut content such as a
   rock-paper-scissors screen and a French message in the default high scores; and the stage-script changes between
   the source, the prototype and the release.
 - **Unused graphics** on Genesis, Super Nintendo and arcade, including a whole armoured-car animation on the Super

@@ -20,7 +20,8 @@ proof nobody has found it.
 | LE I | Genesis beta | **NO DAMAGE:** press C on the title menu | ✓ ★ |
 | LE I | Arcade (earliest sets) | **Developer stats page** nothing calls | ✓ ★ |
 | LE I & II | PlayStation | **Debug overlay** whose R2 switch was removed: GameShark 8006C1C4 0001 | ✓ ★ |
-| LE I & II | PlayStation | **The 19 January 1997 build** from the hidden source archive, booted: R2 debug, L2 VRAM view | ✓ ★ |
+| LE I & II | PlayStation | **The 19 January 1997 build** from the hidden source archive, booted: R2 debug, L2 VRAM view, early LE2 stages | ✓ ★ |
+| LE I & II | PlayStation | **Anti-piracy warning** nothing calls: GameShark 80026D10 9A31 + 80026D12 0C00 | ✓ ★ |
 | LE II | Sega CD | **Japan's disc keeps the level-select code but never checks it;** the US code sets Street mode's flag | ✓/○ ★ |
 
 ## Lethal Enforcers
@@ -90,16 +91,18 @@ proof nobody has found it.
   port's source: C++ code, stage scripts, assets, in-house tools and their docs. ✓
 - ★ **Debug overlay:** the source toggles it with R2, but the released builds never write the flag. Forced on, it
   prints frame rate and polygon/sprite counts in play. GameShark `8006C1C4 0001` (USA), `8006B8BC 0001` (Japan). ✓
+  A patch over an uncalled routine gives retail its R2 switch back ([`tools/tests/ps1_debug_r2.lua`](../tools/tests/ps1_debug_r2.lua)). ✓
 - ★ **The 19 January build boots.** The archive's compiled build runs on a disc rebuilt from the archive's assets
   ([`tools/cpe2exe.py`](../tools/cpe2exe.py), [`tools/mkpsx.py`](../tools/mkpsx.py)). In it, R2 really toggles the
-  overlay (with memory, frame counter and per-character lines in play) and L2 shows video memory. ✓
+  overlay (with memory, frame counter and per-character lines in play) and L2 shows video memory. Its early LE2
+  Bank, Saloon and Hide-Out play once the disc's directories fit libcd's one-sector cache; the Train is a stub. ✓
 - ★ **Rock-paper-scissors** minigame in the source, never called; its sprite sheet includes a middle finger the
   code never shows. ✓
 - ★ The retail **default high-score names** spell "Bien le bonjour à toute la famille" (French: "a big hello to the
   whole family"). ✓
 - ★ Uncalled in retail: a script dump, screenshot and memory dumps to the developer's PC, and an anti-piracy warning
-  screen whose European-style image is on the US disc. The LETHAL.STR intro movie is on both discs but never
-  played. ✓/○
+  screen whose European-style image is on the US disc; it runs when called (GameShark `80026D10 9A31` +
+  `80026D12 0C00`). The LETHAL.STR intro movie is on both discs but never played. ✓/○
 - ★ **Stage scripts compared** across the source, the prototype and retail. Retail drops the source's highway-chase
   bikers (Drug 4) and LE2's balcony-railing gimmick, mine-cart ride and working elevator, and adds crane-crate
   gunmen to Drug 1 and Gatling guns to the train. The guns LE2 enemies carried are written to a list nothing reads.

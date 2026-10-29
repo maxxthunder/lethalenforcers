@@ -1,7 +1,9 @@
 """mkpsx.py out.bin sysarea.img exe [isodir=hostdir]... [raw:isopath=img:lba:count:form2]...
 Build a raw (2352) PlayStation mode-2 disc: system area copied from sysarea.img, PSX.EXE + SYSTEM.CNF,
 host directories mapped to ISO dirs (form 1), and raw sector runs copied from other images (XA/STR).
-Writes out.bin and out.cue."""
+Writes out.bin and out.cue.
+--span lets directory records run across sector boundaries (not ISO 9660), for a libcd patched to read a
+directory's sectors into one buffer (see docs/playstation.md)."""
 import sys, os, struct
 
 # --- EDC / ECC (mode 2 form 1) ---
@@ -43,6 +45,8 @@ def form1(lba, data, sub=b'\0\0\x08\0'):
     s[12:16] = hdr
     return bytes(s)
 
+SPAN = '--span' in sys.argv
+if SPAN: sys.argv.remove('--span')
 out, sysimg, exe = sys.argv[1], sys.argv[2], open(sys.argv[3], 'rb').read()
 dirs = {'': {}}
 
@@ -72,14 +76,14 @@ for a in sys.argv[4:]:
 order = sorted(dirs, key=lambda d: (d.count('/') + 1 if d else 0, d))
 PT = 18; lba = 22   # L path table 18 (+copy 19), M path table 20 (+copy 21)
 
-def recsize(name, isdir):
+def recsize(name, isdir, form2=False):
     n = 33 + len(name) + (0 if isdir else 2); n += n & 1
-    return n + 14
+    return n + (14 if form2 else 0)
 
 def dsize(d):
     used = 0
-    for r in [recsize('\0', True)] * 2 + [recsize(nm, 'dir' in e) for nm, e in sorted(dirs[d].items())]:
-        if used % 2048 + r > 2048: used += 2048 - used % 2048
+    for r in [recsize('\0', True)] * 2 + [recsize(nm, 'dir' in e, e.get('form2')) for nm, e in sorted(dirs[d].items())]:
+        if not SPAN and used % 2048 + r > 2048: used += 2048 - used % 2048
         used += r
     return (used + 2047) // 2048 * 2048
 
@@ -98,8 +102,9 @@ def rec(name, l, size, isdir, form2=False):
     nb = name if isinstance(name, bytes) else name.encode() + (b'' if isdir else b';1')
     n = 33 + len(nb); pad = n & 1
     attr = 0x8D55 if isdir else (0x3555 if form2 else 0x0D55)
-    xa = struct.pack('>HHH', 0, 0, attr) + b'XA' + b'\0' * 6
-    r = bytearray([n + pad + 14, 0]) + struct.pack('<I', l) + struct.pack('>I', l) + struct.pack('<I', size) + struct.pack('>I', size)
+    # XA field only on streamed files: libcd caches one directory sector, so short records fit more files
+    xa = struct.pack('>HHH', 0, 0, attr) + b'XA' + b'\0' * 6 if form2 else b''
+    r = bytearray([n + pad + len(xa), 0]) + struct.pack('<I', l) + struct.pack('>I', l) + struct.pack('<I', size) + struct.pack('>I', size)
     r += bytes([97, 1, 1, 0, 0, 0, 0, 2 if isdir else 0, 0, 0]) + struct.pack('<H', 1) + struct.pack('>H', 1) + bytes([len(nb)]) + nb + b'\0' * pad + xa
     return bytes(r)
 
@@ -111,7 +116,7 @@ def dirdata(d):
         recs.append(rec(name, dl[e['dir']], dsize(e['dir']), True) if 'dir' in e else rec(name, e['lba'], e['size'], False, e.get('form2')))
     buf = bytearray()
     for r in recs:
-        if len(buf) % 2048 + len(r) > 2048: buf += b'\0' * (2048 - len(buf) % 2048)
+        if not SPAN and len(buf) % 2048 + len(r) > 2048: buf += b'\0' * (2048 - len(buf) % 2048)
         buf += r
     return bytes(buf) + b'\0' * (dsize(d) - len(buf))
 
