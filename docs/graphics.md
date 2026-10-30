@@ -75,11 +75,12 @@ weren't traced. ○
 
 ## Arcade
 
-Sprite codes only; the tilemap ROMs weren't checked. LE1's sprites are 6bpp 16×16 tiles in `191a04`–`a06` (the
+Sprites first; background tiles are further down. LE1's sprites are 6bpp 16×16 tiles in `191a04`–`a06` (the
 K053245 swaps code bits 1–4 before lookup); objects come from a kind table at `$F824`, with action tables, 4-byte
 animation steps and two frame formats per bank, and 64-colour palettes in bank 18. LE2's are 8bpp tiles in
 `312a08`–`a11`, with a 67-entry kind table (`$2254A4` in EAA), 8-byte animation steps and 8-byte frame parts; its
-palettes weren't found, so LE2 is grey. A code counts as used if any animation table or special table reaches it.
+palettes are in the program ROM (below), but the sheet is still grey. A code counts as used if any animation table or
+special table reaches it.
 LE1 has 15,218 non-blank codes, 626 unreached; LE2 has 31,691, 518 unreached. Most of LE1's leftovers are font,
 test-pattern and HUD pieces drawn by code, which aren't claimed here. ○
 
@@ -95,7 +96,7 @@ test-pattern and HUD pieces drawn by code, which aren't claimed here. ○
   (grey: palette unknown). Bank 24 also has an unreferenced soldier and a near-duplicate of a cook with his hands up.
 - **★ LE2: a cowboy turning with his rifle raised** (`$25F306`), the in-between frame just before a used one; 22 of
   its tiles are used nowhere else. Also partial leftovers: an old bearded prospector with his arms up, a lying body,
-  half a desert rock, and smoke effects.
+  half a desert rock, and smoke effects. Now drawn in game, below.
 - **LE2's debug sprite font** (`$0000`–`$007F`) has labels reading FIX VRAM, VRAM A, VRAM B, OBJ, G, E and P,
   apparently for a memory or graphics viewer among the debug tools. Some of it is drawn, so it's a lead, not proof.
 - **Revisions:** all LE1 sets share their graphics ROMs. The earliest (`lethalenux`) uses a different rating-word
@@ -104,7 +105,40 @@ test-pattern and HUD pieces drawn by code, which aren't claimed here. ○
 
 ![Unused arcade sprites (yellow boxes) beside the used frames around them](images/arcade_unused_gfx.png)
 
+### Background tiles ○
+
+Both boards draw their photographic backgrounds with a K056832 tilemap chip from 8bpp 8×8 tiles: LE1's 65,536 in
+`191a07`–`a10` (two 4bpp halves, `a08`/`a10` and `a07`/`a09`, combined), LE2's 131,072 in `312a12`–`a15`. Scenes are
+stored as rectangles of consecutive tile codes, 36 tiles (one 288-pixel screen) wide in LE2; nothing in the program
+ROM maps them tile by tile.
+
+To find tiles nothing draws, MAME runs read the chip's whole video RAM every 20 frames and logged every tile code on
+screen. Random play gets nowhere in LE1 (it loses the first stage and goes back to attract, so no new tiles after the
+first minute). LE2 went further: five runs, three with the STAGE SELECT DIP switch on, reached about 51,600 of the
+105,400 non-blank codes ([`tools/tests/le2_arcade_tile_usage.lua`](../tools/tests/le2_arcade_tile_usage.lua)). The unseen ranges, drawn by the game itself 36 tiles wide
+([`tools/tests/le2_arcade_tile_view.lua`](../tools/tests/le2_arcade_tile_view.lua) overwrites the video RAM), are mostly scenery from stages the runs didn't reach (hills, building fronts), in palettes I could only guess.
+So there's no find here. The tile ROMs' readable text (STAGE SELECT, the stage names, LEVEL 1–6) is the normal
+stage-select screen.
+
+### LE2's palettes, and the cowboy in colour ✓
+
+LE2 keeps its palettes in the program ROM as plain 24-bit RGB triplets, which the game copies into palette RAM
+(`$D90000`, one `00RRGGBB` long per colour). Palette RAM dumped every 10 seconds of attract mode held 731 different
+16-colour groups; 398 of 400 sampled were found byte for byte in the program ROM, between `$2235A2` and `$276E22`.
+
+That also gives the unused cowboy frame its colours, by letting the game draw it. `$25F306` belongs to kind 13
+(TET in the 3-letter list), just before the first frame of action 5's animation (`$25F36A`). The test points
+kind 13's action 0 at that animation, points its first step at `$25F306`, and spawns TET with the debug object
+editor (mode 4). He appears half-turned with his rifle up, in his real colours. The object viewer (mode 5) draws
+sprites black, so it can't show this.
+
+![LE2's TET: the used first frame of action 5, then the unused frame](images/le2arc_unused_cowboy.png)
+
+*Left, the used frame; right, the unused `$25F306`, both drawn by the game over the bank stage.*
+Test: [`tools/tests/le2_arcade_unused_cowboy.lua`](../tools/tests/le2_arcade_unused_cowboy.lua).
+
 ## Not done
 
 - The LE2 Europe ROM; any uncompressed graphics outside these blocks.
-- The arcade tilemap ROMs, and LE2's sprite palettes.
+- Which background tiles go unused on the arcade boards: that needs every stage reached (and LE1 needs a way to
+  survive the first). LE2's palettes are found, but the LE2 sprite sheet isn't recoloured yet.

@@ -248,8 +248,25 @@ Checked against every name either executable can build: literal paths, the stage
   with no Konami logo. ✓ Hidden Palace's release notes already list the title, menu and startup differences.
 - The options still say "Bloody Mode" (retail: "Blood Mode"). ✓ (string)
 
+## Code coverage ○
+
+MAME's `psu` driver runs the retail disc (its CD-controller program is `psx_cd.zip`, BIOS in `psj.zip`). Three
+debugger traces under random pad input ([`tools/tests/mame_coverage.lua`](../tools/tests/mame_coverage.lua), the
+third without Left so the cabinet cursor drifts to LE2) ran about an hour each before being stopped, and reached
+gameplay (the frame swap `$80037118`). Together they executed 34,882 distinct addresses, 28,628 of them in the
+executable (`$80010000`–`$80084FFF`). [`tools/uncalled.py`](../tools/uncalled.py) now takes `mips` to rank what
+never ran.
+
+- **Two stretches never ran in any run:** `$80020000`–`$80023FFF` and `$80028000`–`$8002FFFF`. Some of the
+  debug-overlay call sites are there, so it's gameplay code, probably the half of the game random input never got
+  into. The largest uncalled routines (`$8001CA40` and `$8001CC70`, with 10 and 9 callers, none of which ran) lead
+  into the same unplayed code.
+- Nothing small and isolated stood out the way the warning screen did.
+
+BizHawk's PlayStation core can't do this: it doesn't fire Lua memory hooks at all (checked on execute and write).
+
 ## Not done
 
 - No Europe disc to check whether it calls the warning screen.
-- **Code coverage:** not traced. MAME's PlayStation driver also needs the CD-controller MCU dump, which wasn't to
-  hand, and BizHawk's PlayStation core doesn't fire Lua memory hooks at all (checked on execute and write).
+- **Code coverage** is partial: which game the never-run stretches belong to isn't settled, and a run that plays
+  each game on purpose would fill them in.

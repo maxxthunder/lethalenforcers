@@ -4,6 +4,15 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.14.0 (2026-10-30)
+- **Notes:** Super Nintendo: a second coverage pass that starts every mission and section (23,871 instructions run,
+  up from 13,197); what's left is two stage events and some object kinds. LE2 arcade: the palettes are plain RGB in
+  the program ROM, and the unused cowboy frame is drawn by the game in colour. Arcade background tiles decoded and
+  logged (LE2 scenes are 36-tile-wide rectangles); random play doesn't reach enough stages to call any unused.
+  PlayStation: MAME traces the retail disc after all, with two stretches of gameplay code no run reached.
+- **Tools:** `tools/uncalled.py` takes `mips`; `tools/tests/snes_coverage_missions.lua`,
+  `le2_arcade_unused_cowboy.lua`, `le2_arcade_tile_usage.lua`, `le2_arcade_tile_view.lua`.
+
 ## 1.13.0 (2026-10-29)
 - **Notes:** PlayStation: the 19 January build's LE2 Bank, Saloon and Hide-Out now play. They had crashed because
   libcd caches only one sector of each directory, and the rebuilt disc's LE2 sprite folders spilled into a second.

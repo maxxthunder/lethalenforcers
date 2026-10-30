@@ -128,7 +128,8 @@ proof nobody has found it.
 - ★ LE2 Genesis: 3 unused frames, a cowboy drawing and a falling pose at two sizes. ○
 - ★ Arcade: in LE1, a crouching gunman frame, eight frames of a ski-masked robber leaning out to fire, and a
   77-tile character in sunglasses and a long coat with no frame data at all; in LE2, a cowboy turning with his rifle
-  raised. LE2's debug sprite font has FIX VRAM / VRAM A / VRAM B / OBJ labels. ○
+  raised, now drawn by the game in its real colours (LE2's palettes are plain RGB in the program ROM) ✓. LE2's debug
+  sprite font has FIX VRAM / VRAM A / VRAM B / OBJ labels. ○
 - ★ LE1 Super Nintendo: an unused 8-frame armoured-car animation, an earlier drawing of the one the game streams in
   the airport mission;
   and Japanese gun-check text that the USA and Europe ROMs load but never show. ○

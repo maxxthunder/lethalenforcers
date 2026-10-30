@@ -95,4 +95,5 @@ doesn't reach; it wasn't identified further.
 ## Not done
 
 - **Unused graphics:** the sprite ROMs are now decoded in [graphics.md](graphics.md#arcade) (a turning cowboy, the
-  debug font's FIX VRAM / VRAM A / VRAM B / OBJ labels). The background tile ROMs and the sprite palettes aren't.
+  debug font's FIX VRAM / VRAM A / VRAM B / OBJ labels), with the palettes found and the cowboy drawn in colour.
+  The background tiles were logged over five runs but random play doesn't reach every stage.

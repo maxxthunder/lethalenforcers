@@ -156,7 +156,26 @@ handler (`$829E52`) and the button-code checker (`$82A09F`), which random presse
 (`$84B142`, `$82A8A3`, `$84C193`, `$809A67`, …) weren't identified; most are probably later missions and
 endings the runs didn't reach.
 
+**Second pass, every mission.** 24 more runs ([`tools/tests/snes_coverage_missions.lua`](../tools/tests/snes_coverage_missions.lua)),
+one per stage-select panel (Training and missions 1–5) and starting section (0–3, through code 3). Each holds lives
+(`$B2`) at 5, sets the section-skip flag `$1B10` about every 1,500 frames, and mixes random pad input with random
+gun shots. Between them they reached every mission, the end-of-section tallies, GAME OVER and the option menu. All
+runs together executed **23,871** distinct instructions in ROM (from 13,197). As entry points, they raise the
+disassembler's traced code to 30,332 instructions (3.6% of the ROM); 69% of that ran.
+
+What still never ran, largest first:
+
+- **Two stage events nothing fired.** The event table at `$82C53D` (the one NIGHT VISION uses) sends event `$0A` to
+  `$82B115` and event `$12` to `$82C7F0`, about 1.3 KB together. Both drive the scene script runner `$82A1C8`.
+  Event `$0A` is fired by the handler for object type `$21` (`$848A79`) and by the uncalled debug keys (pad 2,
+  Select+Y); `$82C7F0` advances the stage sequence `$1CC0` that the debug keys' Select+Up/Down also set. Firing
+  each by hand in missions 1–3 ran it, with no change on screen I could pin down, so what they're for is still open.
+- **Object handlers for kinds that never spawned**, through the bank `$85` pointer tables: `$84A41A` (1.3 KB, the
+  largest), `$848E35`, `$84B6C8` and `$84C3EB`. Random shots rarely kill enough to trigger later spawns.
+- The known unreachable code above (`$829E52`, `$82A09F`).
+
 ## Not done
 
-- **Disassembly coverage** is still low (2.7% of the ROM traced), so other code may be unread. The button-table
-  search covers the whole ROM, though.
+- **Disassembly coverage** is still low (3.6% of the ROM traced, most of the ROM being graphics), so other code
+  may be unread. The button-table search covers the whole ROM, though. Events `$0A`/`$12` and the object kinds
+  above weren't identified.
