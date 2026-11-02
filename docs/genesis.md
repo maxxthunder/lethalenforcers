@@ -42,6 +42,17 @@ options code for them but no text: with the two patches, the cursor moves onto t
 Test: [`tools/tests/genesis_stage_select.lua`](../tools/tests/genesis_stage_select.lua) (patches the cartridge once the
 title menu is up; patching at power-on blanks the screen).
 
+**★ Labels restored (ROM patch) ✓.** Retail lost more than the text: the beta also draws the stage and section
+numbers next to the labels (`$3032`/`$3040`, called from its options redraw), and retail dropped those calls. A patch
+puts both back: it copies the beta's option-label table and strings (`$308C`–`$30F9`) to free ROM at `$1FF000` and
+points the label `lea` (`$2EB6`) there, and swaps the redraw's `bsr $3028; rts` (`$2F94`) for a jump to a few
+instructions that redraw and then print `$A170` and `$A172`+1 with retail's number routine (`$3DFA`, the beta's
+`$3E7E`). With the two known codes and the master code, retail's Options shows STAGE and SECTION with their values,
+as in the beta. It's too long for a Game Genie. Test:
+[`tools/tests/genesis_stage_select_labels.lua`](../tools/tests/genesis_stage_select_labels.lua).
+
+![Retail with the labels back: Options, stage 3, then section 2](images/genesis_stage_select_labels.png)
+
 **Why patching at power-on blanks the screen:** every version (beta included) adds up the whole ROM at boot and
 compares the sum with the header's checksum (`$18E`, compared at `$380`). On a mismatch it turns the screen red and stops. A
 Game Genie changes what the console reads, so the sum fails too. The master code below skips the check
@@ -74,7 +85,12 @@ the pause screen is drawn at `$50C2`, it switches the window plane at `$554`; re
 
 ## Beta, retail and Sega CD stage scripts ○
 
-- **Beta vs retail:** the stage scripts (table `$EB02` in the beta, `$EA1A` in retail) are identical, apart from
+- **Beta vs retail code:** aligning the two disassemblies instruction by instruction (`$200`–`$14A85`, with numbers
+  masked) finds them 98.9% the same. Everything the beta has and retail lacks is already known: the NO DAMAGE toggle
+  (`$39DC`, text at `$3AC0`), its pause-panel text and checks (`$19CE`, `$5100`–`$5150`), and the code that draws the
+  stage select's labels and numbers (`$3032`–`$3050`). The other differing blocks are pointer tables and data that
+  shifted. No other debug feature was removed.
+- **Beta vs retail scripts:** the stage scripts (table `$EB02` in the beta, `$EA1A` in retail) are identical, apart from
   pointers that moved by `$E8`. No enemy, event or section was changed between the 1993-08-13 beta and release.
 - **Sega CD vs Genesis:** the Sega CD keeps the same scripts in `SUBCODE.BIN` (`$31D0`–`$3FFF`), same stages and
   sections. The differences are sound and timing: the disc plays CD tracks with command 4

@@ -205,7 +205,10 @@ The other never-run handlers aren't whole objects: `$84B6C8` is state 2 of type 
 Enemies in state `$12` go through `$848A29`, which special-cases types `$16`, `$1F` and `$21`. Only type `$21`
 fires event `$0A` (`$848A79`, with `$C4` = 2), after which it spawns object `$806E` every fourth frame for `$7F`
 frames. A spawn log (`$849825`) over six more runs, one per stage-select panel (four of them crashed Mesen partway),
-saw 28 enemy types, but not `$21`, and none of the coverage runs reached its handler (`$849180`). Which stage places it is still open.
+saw 28 enemy types, but not `$21`, and none of the coverage runs reached its handler (`$849180`).
+The spawner reads its type from 32-byte records at `$7EF000` (type at +4, or +6 on a random bit), but reading that
+area a few seconds into every mission and section found no records there (the index `$1B14` stayed 0), so those
+sections place enemies another way. Which stage places it is still open.
 
 ## Not done
 

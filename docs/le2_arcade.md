@@ -105,8 +105,13 @@ read from the table at `$2254A4` (12 bytes per kind). Test:
   every read of a kind's entry in `$2254A4` ([`tools/tests/le2_arcade_stages.lua`](../tools/tests/le2_arcade_stages.lua)).
   52 kinds turned up. The 15 that didn't are `$11` (BMI), `$16` (BGN), `$21`–`$24` (BWB, BWD, BWE, SKL), `$26`–`$28`
   (BS1–BS3), `$2A` (BS5), `$2C` (GMF), `$2E` (GME), `$33` (GCC), `$41` (GWH) and `$42` (GMC). Random fire never
-  clears a stage, so the runs only saw each stage's opening sections; these are most likely later enemies and
-  hostages rather than unused ones. Not settled.
+  clears a stage, so the runs only saw each stage's opening sections.
+- **Most of those 15 are placed in the stage data** (12-byte spawn records, kind at byte 4, ending `00 00 10 00`):
+  BMI, BGN, BWB, BWD, BWE, BS1, BS5, GME and GWH all appear in records at `$226C98`–`$22BAC2`. **The skeleton is
+  used:** event code at `$213466` (in the later-stage code no run reached) spawns nine SKL in slots 1–9 from the
+  records at `$229FAC`, plus one more in another action. GMF and GMC turn up only in the object editor's own list
+  (`$22E344`). BS2, BS3 and GCB are in no record, but neither is BS4, which play did show, so bosses are spawned
+  some other way; those three stay unsettled. ○
 
 ## Code coverage ○
 

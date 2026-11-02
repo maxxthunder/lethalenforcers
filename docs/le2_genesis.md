@@ -25,6 +25,24 @@ demo leaves its own section behind, which a simpler one-code `addq` version pick
 
 ![Stage 3 section 7, stage 5 section 5, stage 1 section 4, stage 2 section 3](images/le2md_stage_select.png)
 
+## ★ New: no damage, infinite credits, infinite ammo (Game Genie) ✓
+
+Same addresses on the USA and Europe cartridges; each needs the master code CTBT-AA6G.
+
+| Code | Effect | Change |
+|------|--------|--------|
+| **JAHA-AY10** | No damage: getting shot costs no life (both players) | `$EF6`: the life loss (`sbcd`) becomes `tst.w` |
+| **JAET-AY12** | Infinite credits: joining or continuing doesn't take a credit | `$9F8`: same, in the credit routine `$9EE` |
+| **LJGA-AY1T** | Infinite ammo (both players) | `$CF0`: `subq.w #1,(a2)` → `tst.w (a2)` |
+
+Lives are `$B0AE`/`$B0B0` (shown as stars, 5 at the start; `$80xx` is the continue countdown, `$FFFF` out), credits
+are BCD at `$B0A5`, and ammo is `$B0BE`/`$B0C0`. The life and credit loops subtract with `sbcd` without clearing X
+first, so the codes replace the subtraction rather than the 1. Tested against control runs: lives stayed at 5
+(control: 5 → 1 → continue countdown), credits stayed at 10 (control: 9 → 5), ammo stayed at 6 while firing (control:
+6 → 0, in MAME, since BizHawk's port-2 Justifier puts the menu in gun mode). Tests:
+[`tools/tests/le2_genesis_codes.lua`](../tools/tests/le2_genesis_codes.lua),
+[`tools/tests/le2_genesis_ammo.lua`](../tools/tests/le2_genesis_ammo.lua).
+
 ## ★ New: "wait for A+B+C" script command ✓
 
 Each stage runs an event script. The interpreter (`$1F2A`) reads it per stage (`$B18A`, 1–5) and section (`$B18C`)
@@ -66,8 +84,8 @@ spawns (`$16`) differ in their arguments. Those weren't read one by one. No disc
 ## Code coverage ○
 
 MAME debugger traces under random input ([`tools/tests/mame_coverage.lua`](../tools/tests/mame_coverage.lua)), folded with [`tools/tracecov.py`](../tools/tracecov.py) and ranked with [`tools/uncalled.py`](../tools/uncalled.py), which lists code no caller ran and branches that always went one way. Two 240-second runs from power-on (6,251 distinct instructions), then 26 runs of 75 seconds, one per stage and section, started with
-the stage and section select codes above written into the cartridge ROM (no lives address is known, but random Start
-presses keep continuing in the same section). Together they ran **9,875** distinct instructions.
+the stage and section select codes above written into the cartridge ROM (lives weren't held, since the lives address
+above was found afterwards; random Start presses keep continuing in the same section). Together they ran **9,875** distinct instructions.
 
 What never ran, largest first, is the normal flow random play doesn't reach:
 

@@ -4,6 +4,15 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.16.0 (2026-11-02)
+- **Codes page:** LE2 Genesis: no damage, infinite credits and infinite ammo (Game Genie). LE1 Genesis: a ROM patch
+  that gives retail's stage select back its STAGE and SECTION labels and numbers.
+- **Notes:** LE1 Genesis: the beta's code compared with retail's (nothing removed beyond NO DAMAGE and the
+  stage-select labels). LE2 Genesis: lives, credits and ammo addresses. LE2 arcade: the kinds play didn't show are
+  mostly placed by later stages' data; the skeleton is spawned nine at a time by stage event code. Super Nintendo:
+  one more dead end for event `$0A`.
+- **Tools:** `tools/tests/le2_genesis_codes.lua`, `le2_genesis_ammo.lua`, `genesis_stage_select_labels.lua`.
+
 ## 1.15.0 (2026-11-02)
 - **Codes page:** Genesis: new Game Genie codes. LE1: NO DAMAGE, infinite credits and infinite ammo for the retail
   carts; LE2: stage select, section select and a "wait for A+B+C" developer command. Both carts checksum their ROM at

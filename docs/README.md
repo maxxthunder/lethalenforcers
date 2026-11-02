@@ -20,6 +20,7 @@ proof nobody has found it.
 | LE I | Genesis beta | **NO DAMAGE:** press C on the title menu | ✓ ★ |
 | LE I | Genesis | **No damage, infinite credits, infinite ammo:** Game Genie CTBT-AA6E + ABBT-BA8T / JBAT-AYW8 / SBCT-AYXJ | ✓ ★ |
 | LE II | Genesis | **Stage and section select:** Game Genie CTBT-AA6G + AE8A-AAFT … AY8A-AAFT (stage 1–5) | ✓ ★ |
+| LE II | Genesis | **No damage, infinite credits, infinite ammo:** Game Genie CTBT-AA6G + JAHA-AY10 / JAET-AY12 / LJGA-AY1T | ✓ ★ |
 | LE I | Arcade (earliest sets) | **Developer stats page** nothing calls | ✓ ★ |
 | LE I & II | PlayStation | **Debug overlay** whose R2 switch was removed: GameShark 8006C1C4 0001 | ✓ ★ |
 | LE I & II | PlayStation | **The 19 January 1997 build** from the hidden source archive, booted: R2 debug, L2 VRAM view, early LE2 stages | ✓ ★ |
@@ -34,7 +35,8 @@ proof nobody has found it.
 - Stage select (known): decoded the Game Genie codes. The STAGE/SECTION labels only exist in the beta.
 - ★ **New Game Genie codes** for the retail carts: NO DAMAGE, infinite credits and infinite ammo, with a master code
   for the boot-time ROM checksum (the reason patches made at power-on gave a red screen). ✓
-- Beta and retail stage scripts are identical; the Sega CD's differ only in CD-audio commands and wait lengths. ○
+- ★ The stage select's STAGE/SECTION labels and numbers restored in retail by a ROM patch. ✓
+- Beta and retail code differ only in the known NO DAMAGE and stage-select parts; their stage scripts are identical; the Sega CD's differ only in CD-audio commands and wait lengths. ○
 - No button codes in retail.
 
 ### Super Nintendo ([report](snes.md))
@@ -77,10 +79,12 @@ proof nobody has found it.
   turns on the joystick panel, a pause/freeze, a stage skip, a countdown freeze and a RAM-test bypass. Panel
   input ✓, the rest ○. Tool controls partly mapped. ✓
 - The neighbouring `$2201FC` is the title switch: *Gun Fighters* (1) or the Japanese *The Western* (0). ✓
-- All **67 object kinds** shown in the object viewer, among them a black skeleton (SKL); 52 turned up in play. ✓
+- All **67 object kinds** shown in the object viewer, among them a black skeleton (SKL); 52 turned up in play,
+  and most of the rest (the skeleton included) are placed by the stage data of later stages. ✓/○
 
 ### Genesis ([report](le2_genesis.md))
-- ★ **Stage and section select** Game Genie codes (with a master code for the ROM checksum). ✓
+- ★ **Stage and section select**, **no damage**, **infinite credits** and **infinite ammo** Game Genie codes (with a master
+  code for the ROM checksum). ✓
 - ★ A **"wait for A+B+C"** script command: no script uses it, but command `$FFFF` reaches it; patched into stage 1,
   the stage holds until A+B+C. ✓
 - "2PLAYERS JOYPAD1 & JOYPAD2" appears with a 3-button pad in port 2. ✓ Every script byte is referenced, there's no
