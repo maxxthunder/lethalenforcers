@@ -57,7 +57,11 @@ With the debug flag set (✓ that the joystick panel is then read; the rest ○,
 
 - **Two credit lists:** the polished "DEVELOPMENT STAFF" roll with full names and SPECIAL THANKS, and a rougher
   "LETHAL ENFORCERS 2 / DEVELOPMENT STUFF" [sic] list with short names and "ACTORS & ACTORESS" [sic]. Both are
-  drawn by the ending routine (`$20E76C`); not checked on screen.
+  used by the ending, gameplay substate 10 (`$C00003`, table at `$20C7D8`, routine `$20E76C`). Its first state
+  points a scroller (`$20E664`) at the rough list (`$224B00`, line pointers `$225059`…). Its credits state calls
+  `$20E6C4` for the polished list (`$224680`), and a trigger pull skips it. So both are shown, one after the other.
+  Not seen on screen: forcing substate 10 from the first stage fades the stage to sepia and then freezes, whether
+  the ending's own state (`$C05788`) is left at 0 or set to the credits state.
 - **Game options include VIOLENT MODE**, and DIP switch 3 is STAGE SELECT. Both are normal operator settings.
 - **Street mode:** the Japanese Sega CD version has a Street mode. The arcade JAA set has no "STREET"
   text.
@@ -84,6 +88,25 @@ Flipping it in MAME (after the power-on ROM check, which otherwise fails on 26B)
 (`$223E40` / `$223E94`) and two sound IDs (`$3A0` / `$3A1`).
 
 ![Title with the flag at 1 and 0](images/le2arc_title_flag.png)
+
+## All 67 object kinds ✓
+
+The object viewer (mode 5/6) shows each kind's first action. KIND is `$C03DEC`; P1 Button 2 steps it down, and
+Button 1 (unwired in MAME) would step it up. Each kind's 3-letter name is in the list at `$22E24B`, and its actions are
+read from the table at `$2254A4` (12 bytes per kind). Test:
+[`tools/tests/le2_arcade_object_kinds.lua`](../tools/tests/le2_arcade_object_kinds.lua).
+
+![All 67 kinds in the object viewer, numbered in hex](images/le2arc_object_kinds.png)
+
+- **Kinds 0–4 draw nothing in the viewer** (NHT, MSK, HIT, GLS, "3D "); play uses all five. **Kind 5 (TRN)** is a
+  solid black L-shaped block, used in the Train.
+- **Kind `$24` (SKL) is a black skeleton.** The Genesis version's Hide-Out has skeletons (stage 5, section 5).
+- To see which kinds play uses, ten-minute MAME runs of each stage (from the STAGE SELECT screen, lives held) logged
+  every read of a kind's entry in `$2254A4` ([`tools/tests/le2_arcade_stages.lua`](../tools/tests/le2_arcade_stages.lua)).
+  52 kinds turned up. The 15 that didn't are `$11` (BMI), `$16` (BGN), `$21`–`$24` (BWB, BWD, BWE, SKL), `$26`–`$28`
+  (BS1–BS3), `$2A` (BS5), `$2C` (GMF), `$2E` (GME), `$33` (GCC), `$41` (GWH) and `$42` (GMC). Random fire never
+  clears a stage, so the runs only saw each stage's opening sections; these are most likely later enemies and
+  hostages rather than unused ones. Not settled.
 
 ## Code coverage ○
 

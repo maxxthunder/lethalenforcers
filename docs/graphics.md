@@ -115,7 +115,9 @@ ROM maps them tile by tile.
 To find tiles nothing draws, MAME runs read the chip's whole video RAM every 20 frames and logged every tile code on
 screen. Random play gets nowhere in LE1 (it loses the first stage and goes back to attract, so no new tiles after the
 first minute). LE2 went further: five runs, three with the STAGE SELECT DIP switch on, reached about 51,600 of the
-105,400 non-blank codes ([`tools/tests/le2_arcade_tile_usage.lua`](../tools/tests/le2_arcade_tile_usage.lua)). The unseen ranges, drawn by the game itself 36 tiles wide
+105,400 non-blank codes. Five more ten-minute runs, one started on each stage from the STAGE SELECT screen
+([`tools/tests/le2_arcade_stages.lua`](../tools/tests/le2_arcade_stages.lua)), added only 985 codes: random fire doesn't get past each stage's
+first sections ([`tools/tests/le2_arcade_tile_usage.lua`](../tools/tests/le2_arcade_tile_usage.lua)). The unseen ranges, drawn by the game itself 36 tiles wide
 ([`tools/tests/le2_arcade_tile_view.lua`](../tools/tests/le2_arcade_tile_view.lua) overwrites the video RAM), are mostly scenery from stages the runs didn't reach (hills, building fronts), in palettes I could only guess.
 So there's no find here. The tile ROMs' readable text (STAGE SELECT, the stage names, LEVEL 1–6) is the normal
 stage-select screen.

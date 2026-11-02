@@ -4,6 +4,21 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.15.0 (2026-11-02)
+- **Codes page:** Genesis: new Game Genie codes. LE1: NO DAMAGE, infinite credits and infinite ammo for the retail
+  carts; LE2: stage select, section select and a "wait for A+B+C" developer command. Both carts checksum their ROM at
+  power-on, so each set comes with a master code (and the known LE1 stage select needs it too). LE2's two-player
+  joypad mode.
+- **Notes:** Genesis: why patches at power-on gave a red screen; the beta's pause toggle explained; beta and retail
+  scripts identical; Genesis vs Sega CD scripts for both games (same sections; the carts blank the CD-audio
+  commands); LE2's orphaned command is reachable as `$FFFF` and waits for A+B+C; every LE2 script byte is used; no
+  Japanese text on the LE2 cart; LE2 coverage of every stage and section. LE2 arcade: all 67 object kinds (a skeleton
+  among them), which ones the stages use, and the rough credits list traced to the ending. Super Nintendo: the
+  effect object nothing spawned is the civilian "CAUTION!" banner; two cut effect kinds; event `$0A` narrowed.
+  PlayStation: the never-run code is both games' menus and endings and LE2's gameplay.
+- **Tools:** `tools/tests/genesis_codes.lua`, `le2_genesis_stage_select.lua`, `le2_genesis_wait_abc.lua`,
+  `snes_effect_kinds.lua`, `le2_arcade_object_kinds.lua`, `le2_arcade_stages.lua`.
+
 ## 1.14.0 (2026-10-30)
 - **Notes:** Super Nintendo: a second coverage pass that starts every mission and section (23,871 instructions run,
   up from 13,197); what's left is two stage events and some object kinds. LE2 arcade: the palettes are plain RGB in

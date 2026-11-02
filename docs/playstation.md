@@ -263,10 +263,28 @@ never ran.
   into the same unplayed code.
 - Nothing small and isolated stood out the way the warning screen did.
 
+**What the never-run code is.** Listing the file names and strings each routine builds with `lui`/`addiu` settles
+it. The runs loaded `\VRAM1\LE1MISC.VRM` and `MAINTITL.VRM` but never `\VRAM3\LE2MISC.VRM`, so they only ever played
+Lethal Enforcers 1. What never ran is the rest of the front end of both games, plus LE2's gameplay:
+
+| Never ran | Loads or prints |
+|-----------|-----------------|
+| `$8001918C`, `$800191BC` | `OPTIONS2.VRM`, `OPTIONS1.VRM` |
+| `$8001C6F4`, `$80024170`–`$80024FE0` | `INTRSHRG.VRM`, `INTRO1.VRM`, `INTRO21`–`INTRO28.VRM` |
+| `$8001EFE4`, `$8002008C` | `ENDLE1.VRM`, `ENDLE2.VRM` (the two endings) |
+| `$8002058C`–`$80021E14` | `SELECT2.VRM`, `SELECT1.VRM`, "STAGE SELECT", "SHOOT TO SELECT" |
+| `$8002390C` | `TITLE1.VRM` |
+| `$80026FB0` | `LE2MISC.VRM` |
+| `$800298C8`–`$80029E90` | the pause menu: "GAME PAUSED", "Quit Game?", "Yes" |
+| `$8002ECA8` | "YOU CAN'T SHOOT 'TIL WE DRAW" (LE2's quick-draw duels) |
+| `$80042224` | `HOFLE1.VRM` (`HOFLE2.VRM` did load) |
+
+So the two big stretches are menus, endings and LE2, not hidden code. ○
+
 BizHawk's PlayStation core can't do this: it doesn't fire Lua memory hooks at all (checked on execute and write).
 
 ## Not done
 
 - No Europe disc to check whether it calls the warning screen.
-- **Code coverage** is partial: which game the never-run stretches belong to isn't settled, and a run that plays
-  each game on purpose would fill them in.
+- **Code coverage** is partial: the runs only played LE1, so LE2's gameplay, both endings and the menus are
+  unexercised. A run that picks LE2 and plays on would fill them in.

@@ -174,8 +174,41 @@ What still never ran, largest first:
   largest), `$848E35`, `$84B6C8` and `$84C3EB`. Random shots rarely kill enough to trigger later spawns.
 - The known unreachable code above (`$829E52`, `$82A09F`).
 
+## Effect objects that never appeared ✓
+
+The objects at `$0D00`–`$117F` (16 slots of `$48` bytes) are the effects spawned when something is shot. Their kind
+(`$14`) picks a state table through `$8586B8`, and the largest never-run handler above, `$84A41A`, is kind 9's
+first state. The spawner (`$84A94F`) picks the kind from the shot object's type (table `$858758`, kinds 1–4) or,
+for a civilian (type `$28` or higher), kind 1 or 9 by bit 0 of `$38`. Just before the civilian call (`$848663`)
+the game clears that bit, so **kind 9 is the normal effect for shooting a civilian**. The coverage runs simply never
+hit one (`$8485C7`, the civilian-penalty check, never ran either).
+
+Forcing each kind into the first effect spawned in a mission (patching the kind written at `$84A9AA`):
+
+| Kind | Seen |
+|------|------|
+| 9 | A **"CAUTION!"** banner at the spot for 48 frames (image `$F9DA`), then gone. The civilian warning. |
+| A, D | Deleted on their first frame. |
+| B | Falls with gravity, can be shot (it counts `$1DF6` and plays sound `$14`), sound `$15` when it lands. Draws nothing in any mission. |
+| C | Arcs toward a random point, sound `$32`. Draws nothing in any mission. |
+
+![Kind 9: CAUTION! where the robber fell](images/snes_caution_effect.png)
+
+No code writes kinds A–D: besides `$84A94F`, the only other spawner (`$84AA20`) is passed kinds 4, `$0E` and `$0F`.
+Kinds B and C are thrown or dropped objects that were cut, and their image pointers no longer lead to graphics.
+
+The other never-run handlers aren't whole objects: `$84B6C8` is state 2 of type `$10` in the enemy list,
+`$848E35` is enemy type `$35`'s handler, and `$84C3EB` is a state past type `$27`.
+
+### Event `$0A` narrowed
+
+Enemies in state `$12` go through `$848A29`, which special-cases types `$16`, `$1F` and `$21`. Only type `$21`
+fires event `$0A` (`$848A79`, with `$C4` = 2), after which it spawns object `$806E` every fourth frame for `$7F`
+frames. A spawn log (`$849825`) over six more runs, one per stage-select panel (four of them crashed Mesen partway),
+saw 28 enemy types, but not `$21`, and none of the coverage runs reached its handler (`$849180`). Which stage places it is still open.
+
 ## Not done
 
 - **Disassembly coverage** is still low (3.6% of the ROM traced, most of the ROM being graphics), so other code
-  may be unread. The button-table search covers the whole ROM, though. Events `$0A`/`$12` and the object kinds
-  above weren't identified.
+  may be unread. The button-table search covers the whole ROM, though. Event `$12` and the stage that places
+  enemy type `$21` (event `$0A`) weren't found.

@@ -42,9 +42,49 @@ options code for them but no text: with the two patches, the cursor moves onto t
 Test: [`tools/tests/genesis_stage_select.lua`](../tools/tests/genesis_stage_select.lua) (patches the cartridge once the
 title menu is up; patching at power-on blanks the screen).
 
+**Why patching at power-on blanks the screen:** every version (beta included) adds up the whole ROM at boot and
+compares the sum with the header's checksum (`$18E`, compared at `$380`). On a mismatch it turns the screen red and stops. A
+Game Genie changes what the console reads, so the sum fails too. The master code below skips the check
+(`$384`: `beq` → `bra`); with it, every patch works from power-on (✓ BizHawk).
+
+## ★ New: Game Genie codes ✓
+
+Each one was entered from power-on in BizHawk with the master code, and checked against a control run.
+
+| Effect | USA, Japan | Europe | Change |
+|--------|-----------|--------|--------|
+| **Master code** (needed for all of these) | CTBT-AA6E | CTBT-AA6E | `$384`: skip the ROM checksum |
+| **NO DAMAGE**, player 1 | ABBT-BA8T | ABCA-BA2E | `$43D0` (EU `$4404`): life loss subtracts 0 |
+| NO DAMAGE, player 2 | ABCA-BA7G | ABCA-BA84 | `$44A6` (EU `$44DA`) |
+| **Infinite credits** | JBAT-AYW8 | JBAT-AYYW | `$415E` (EU `$4192`): the continue no longer takes a credit |
+| **Infinite ammo**, player 1 | SBCT-AYXJ | SBCT-AYY6 | `$4568` (EU `$459C`): a shot no longer uses a bullet |
+| Infinite ammo, player 2 | SBDA-AYV6 | SBDA-AYXT | `$463C` (EU `$4670`) |
+
+NO DAMAGE does on the retail cartridges what the beta's hidden menu toggle did: the beta skips the same subtraction
+(`$4450`) when `$A156` is set. In the tests, lives (`$A09F`) stayed at 5 for the whole run while the control run
+died, a continue left credits (`$A094`) at 5 where the control dropped to 4, and ammo (`$A0AE`) stayed at 6 while
+firing. The Europe codes were found by matching the code around each address; only the USA ones were run. Test:
+[`tools/tests/genesis_codes.lua`](../tools/tests/genesis_codes.lua).
+
+## The beta's pause route to NO DAMAGE ○
+
+The beta also toggles NO DAMAGE with C at `$19D6` "when `$A092` is set". `$A092` is the pause window's flag (set when
+the pause screen is drawn at `$50C2`, it switches the window plane at `$554`; retail has it too), so that's simply
+**C while paused**. Nothing else sets it.
+
+## Beta, retail and Sega CD stage scripts ○
+
+- **Beta vs retail:** the stage scripts (table `$EB02` in the beta, `$EA1A` in retail) are identical, apart from
+  pointers that moved by `$E8`. No enemy, event or section was changed between the 1993-08-13 beta and release.
+- **Sega CD vs Genesis:** the Sega CD keeps the same scripts in `SUBCODE.BIN` (`$31D0`–`$3FFF`), same stages and
+  sections. The differences are sound and timing: the disc plays CD tracks with command 4
+  (`0004 000A track 0002 8000`) and command 5, which the cartridge replaces with FM music (`0006 0006 008F`), and
+  some wait lengths differ (`$5A` on CD, `$43` on cartridge). The per-command differences beyond those weren't read
+  one by one; the earlier stage 5-3 finding ([segacd.md](segacd.md)) is the only enemy change known.
+
 ## Checked and found nothing
 
-- **Button codes in retail:** all 97 reads of the pads (`$A06C`–`$A079`) in the code were reviewed. They are Start to
+- **Button codes in retail:** (the codes above are Game Genie patches, not button codes) all 97 reads of the pads (`$A06C`–`$A079`) in the code were reviewed. They are Start to
   skip, menu movement, pause and the gun trigger; no sequence or held-button check, no table compare.
 - **Game states:** all 12 entries in the state table at `$1580` are reachable. State 8 (`$118EE`) is the rank screen,
   ending, cast roll and staff credits. Its one dead setter at `$37E6` doesn't matter, since state 7 steps into it at

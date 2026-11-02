@@ -18,6 +18,8 @@ proof nobody has found it.
 | LE I | Super Nintendo | **No penalty for shooting civilians:** pause, A Y A Y L R L R X B B B B | ✓ ★ |
 | LE I | Super Nintendo | **Third debug screen** ("OBJ"/"BG1"): Game Genie FF62-1F04 | ✓ ★ |
 | LE I | Genesis beta | **NO DAMAGE:** press C on the title menu | ✓ ★ |
+| LE I | Genesis | **No damage, infinite credits, infinite ammo:** Game Genie CTBT-AA6E + ABBT-BA8T / JBAT-AYW8 / SBCT-AYXJ | ✓ ★ |
+| LE II | Genesis | **Stage and section select:** Game Genie CTBT-AA6G + AE8A-AAFT … AY8A-AAFT (stage 1–5) | ✓ ★ |
 | LE I | Arcade (earliest sets) | **Developer stats page** nothing calls | ✓ ★ |
 | LE I & II | PlayStation | **Debug overlay** whose R2 switch was removed: GameShark 8006C1C4 0001 | ✓ ★ |
 | LE I & II | PlayStation | **The 19 January 1997 build** from the hidden source archive, booted: R2 debug, L2 VRAM view, early LE2 stages | ✓ ★ |
@@ -30,6 +32,9 @@ proof nobody has found it.
 - ★ **NO DAMAGE** in the 1993-08-13 beta: C on the title menu (or during pause) toggles invincibility. Removed
   from the retail ROMs. ✓
 - Stage select (known): decoded the Game Genie codes. The STAGE/SECTION labels only exist in the beta.
+- ★ **New Game Genie codes** for the retail carts: NO DAMAGE, infinite credits and infinite ammo, with a master code
+  for the boot-time ROM checksum (the reason patches made at power-on gave a red screen). ✓
+- Beta and retail stage scripts are identical; the Sega CD's differ only in CD-audio commands and wait lengths. ○
 - No button codes in retail.
 
 ### Super Nintendo ([report](snes.md))
@@ -43,6 +48,8 @@ proof nobody has found it.
   gameplay in the Chemical Plant. ✓
 - ★ **Third debug screen**, mode 17 ("OBJ"/"BG1" test): FF62-1F04. ✓ The other two (Sound Check FD62-1F04, Gun
   Check D562-1F04) were already known.
+- Code coverage of every mission: the biggest never-run object is just the civilian "CAUTION!" banner; two effect
+  kinds (a dropped and a thrown object) are cut leftovers with no graphics. ✓
 
 ### Sega CD ([report](segacd.md))
 - The "Alt" disc is the same disc with its audio shifted by 1,411 samples; the data track is identical. ✓
@@ -70,9 +77,14 @@ proof nobody has found it.
   turns on the joystick panel, a pause/freeze, a stage skip, a countdown freeze and a RAM-test bypass. Panel
   input ✓, the rest ○. Tool controls partly mapped. ✓
 - The neighbouring `$2201FC` is the title switch: *Gun Fighters* (1) or the Japanese *The Western* (0). ✓
+- All **67 object kinds** shown in the object viewer, among them a black skeleton (SKL); 52 turned up in play. ✓
 
 ### Genesis ([report](le2_genesis.md))
-- ★ An **orphaned "skip event while A+B+C held"** script command, one slot outside the command table. ○
+- ★ **Stage and section select** Game Genie codes (with a master code for the ROM checksum). ✓
+- ★ A **"wait for A+B+C"** script command: no script uses it, but command `$FFFF` reaches it; patched into stage 1,
+  the stage holds until A+B+C. ✓
+- "2PLAYERS JOYPAD1 & JOYPAD2" appears with a 3-button pad in port 2. ✓ Every script byte is referenced, there's no
+  Japanese text, and the Sega CD scripts have the same sections. ○
 - The Sega CD codes aren't in the cartridge. ✓
 
 ### Sega CD ([report](le2_segacd.md))
@@ -112,6 +124,8 @@ proof nobody has found it.
 - The 1997-01-31 prototype keeps fuller debug output; its padding file is empty. ✓ Its title and menu differences
   are already listed by Hidden Palace.
 - USA vs Japan: each disc carries both title screens and loads its own. ✓
+- Code coverage in MAME: the code no run reached is both games' menus, intros and endings, the pause menu and LE2's
+  gameplay (the runs only played LE1). ○
 
 ## Regional differences ([report](regions.md))
 - ★ LE2 arcade: the Japanese set adds Japanese subtitles (seen in MAME: 「1873年」, 「西部には」, ...); the Asia set
