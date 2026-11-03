@@ -4,6 +4,18 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.17.0 (2026-11-03)
+- **Codes page:** LE1 Genesis: start on any stage and section from the title, USA and Europe. LE2 Genesis: view the
+  ending. Super Nintendo: no damage for Europe and Japan. Codes already on GameHacking.org are no longer marked new
+  (the LE1 master, P1 no damage and stage codes; LE2's master, stage, no damage and ammo codes), and LE2's Genesis codes
+  were filed under LE1's Super Nintendo by mistake; fixed.
+- **Notes:** every Europe Genesis code run in an emulator (LE1 no damage, credits, ammo; LE2 stage select, no damage,
+  credits, "wait"). LE2 Genesis: the ending is script command `$0E`; reached for real (it loops back to stage 1) and
+  the high-score name entry too. Super Nintendo: the known codes ported to Europe and Japan. Graphics: an attempt to
+  show LE1's unused frames in game, not finished.
+- **Tools:** `tools/tests/genesis_start_stage.lua`, `le2_genesis_ending.lua`, `snes_codes_regions.lua`; Europe
+  options in `genesis_codes.lua` and `le2_genesis_wait_abc.lua`.
+
 ## 1.16.0 (2026-11-02)
 - **Codes page:** LE2 Genesis: no damage, infinite credits and infinite ammo (Game Genie). LE1 Genesis: a ROM patch
   that gives retail's stage select back its STAGE and SECTION labels and numbers.

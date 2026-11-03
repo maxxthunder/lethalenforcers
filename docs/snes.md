@@ -73,6 +73,26 @@ what it measures.
 
 ![Mode 17](images/snes_mode17_obj.png) ![Mode 17 after Select](images/snes_mode17_bg1.png)
 
+## ★ New: the known Game Genie codes for Europe and Japan ✓ / ○
+
+[GameHacking.org](https://gamehacking.org/game/43562) lists USA codes only. Matching the code around each patched byte
+finds the same instruction in the other two ROMs: the Europe ROM has most of them at the same address, and Japan's are
+`$0A` later in bank `$82`.
+
+| Code (USA) | Effect | Europe | Japan |
+|------------|--------|--------|-------|
+| 3CB5-140C | No damage from bad guys (`$829979`, DEC of lives `$B2` → NOP) | 3CB5-140C ✓ | 3CB6-1DAC ✓ |
+| 3CCE-C4AB | Infinite bullets (`$82A6FB`, DEC of `$1FC0` → NOP) | 3CCE-C4AB ○ | 3CCD-3F0B ○ |
+| 6DC2-CF24 | Invincible (`$84AAD7`) | 6DC2-C724 ○ | 6DC2-C724 ○ |
+| 6DBF-1FAC | Keep weapon until you die (`$829917`) | 6DBF-1FAC ○ | 6DB4-1D0C ○ |
+| 3CB2-446C | No life lost for hitting civilians (`$8298DA`) | 3CB2-446C ○ | 3CB3-4FDC ○ |
+
+No damage was run in Mesen on both ROMs: lives stayed at 5 for a minute of enemy fire, where the control runs went
+from 5 to 0. The simulated gun shots used in these tests don't take a bullet even without a code, so the bullet code
+couldn't be checked that way. USA's "infinite continue" (C2A3-17A8) only changes the credits set when a game starts
+(`$82CDEF`), so it wasn't ported. A mission select needs no code: the Stage Select screen already offers every
+mission. Test: [`tools/tests/snes_codes_regions.lua`](../tools/tests/snes_codes_regions.lua).
+
 ## Text ✓
 
 Text uses a hex-digit-first table: `0`–`9` = `$40`–`$49`, `A`–`F` = `$4A`–`$4F`, `G`–`Z` = `$60`–`$73`, `$00` space,

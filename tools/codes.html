@@ -79,7 +79,7 @@ footer a { color: var(--accent); text-decoration: none; display: inline-flex; al
   <div class="list" id="list" aria-live="polite"></div>
   <p class="note">Screenshots from BizHawk, Mesen 2 and MAME (MAME draws the arcade games upside down; shots are flipped
     to read). Emulator scripts for every entry are in <a href="https://github.com/maxxthunder/lethalenforcers/tree/main/tools/tests">tools/tests</a>.</p>
-  <footer><a href="https://github.com/maxxthunder/lethalenforcers"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.14.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>maxxthunder/lethalenforcers</a><a href="https://github.com/maxxthunder/lethalenforcers/blob/main/CHANGELOG.md">v1.16.0</a></footer>
+  <footer><a href="https://github.com/maxxthunder/lethalenforcers"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.14.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>maxxthunder/lethalenforcers</a><a href="https://github.com/maxxthunder/lethalenforcers/blob/main/CHANGELOG.md">v1.17.0</a></footer>
 </main>
 <dialog id="zoom"><img alt=""></dialog>
 <script>
@@ -87,12 +87,8 @@ const IMG = "../docs/images/";
 const GAMES = {
   le1: {
     "Super Nintendo": [
-      { t: "No damage", n: 1, s: "Tested", how: "Game Genie CTBT-AA6G + JAHA-AY10 (USA, Europe)",
-        p: "Getting shot no longer costs a life, for both players.", doc: "le2_genesis.md#-new-no-damage-infinite-credits-infinite-ammo-game-genie-" },
-      { t: "Infinite credits", n: 1, s: "Tested", how: "Game Genie CTBT-AA6G + JAET-AY12 (USA, Europe)",
-        p: "Joining in or continuing no longer uses up a credit.", doc: "le2_genesis.md#-new-no-damage-infinite-credits-infinite-ammo-game-genie-" },
-      { t: "Infinite ammo", n: 1, s: "Tested", how: "Game Genie CTBT-AA6G + LJGA-AY1T (USA, Europe)",
-        p: "Shots no longer use bullets, for both players.", doc: "le2_genesis.md#-new-no-damage-infinite-credits-infinite-ammo-game-genie-" },
+      { t: "No damage (Europe, Japan)", n: 1, s: "Tested", how: "Game Genie 3CB5-140C (Europe, same as USA) · 3CB6-1DAC (Japan)",
+        p: "The known USA no-damage code, ported: enemy shots no longer cost a life. More ports (bullets, invincibility, keep weapon) are in the notes, read from the code but not tested.", doc: "snes.md#-new-the-known-game-genie-codes-for-europe-and-japan---" },
       { t: "Section select", n: 1, s: "Tested", how: "Stage Select screen: hold Up, then B B B A B B B A Right Left",
         p: "Holding Up moves the crosshair above the mission panels, so the B presses don't pick a stage. Then a shot in the strip above the panels picks the section: the left quarter of the screen, split in four. Shoot a mission and it starts there.",
         img: ["snes_section_select.png"], doc: "snes.md#code-3-section-select-" },
@@ -112,12 +108,15 @@ const GAMES = {
       { t: "NO DAMAGE (1993-08-13 beta)", n: 1, s: "Tested", how: "Beta only: press C on the title menu (ARCADE MODE)",
         p: "NO DAMAGE appears next to GUN ADJUST, and getting shot costs no life. Press C again to turn it off. It also works during pause. The retail cartridges removed it.",
         img: ["genesis_beta_nodamage_menu.png", "genesis_beta_nodamage_play.png"], doc: "genesis.md" },
-      { t: "No damage (retail)", n: 1, s: "Tested", how: "Game Genie CTBT-AA6E + ABBT-BA8T (P1) + ABCA-BA7G (P2) (USA, Japan) · CTBT-AA6E + ABCA-BA2E + ABCA-BA84 (Europe)",
-        p: "The beta's NO DAMAGE on the released cartridges: getting shot no longer costs a life. CTBT-AA6E is a master code that skips the cartridge's ROM checksum, which otherwise turns the screen red; every Game Genie code here needs it.", doc: "genesis.md#-new-game-genie-codes-" },
-      { t: "Infinite credits", n: 1, s: "Tested", how: "Game Genie CTBT-AA6E + JBAT-AYW8 (USA, Japan) · CTBT-AA6E + JBAT-AYYW (Europe)",
-        p: "Continuing no longer uses up a credit.", doc: "genesis.md#-new-game-genie-codes-" },
-      { t: "Infinite ammo", n: 1, s: "Tested", how: "Game Genie CTBT-AA6E + SBCT-AYXJ (P1) + SBDA-AYV6 (P2) (USA, Japan) · CTBT-AA6E + SBCT-AYY6 + SBDA-AYXT (Europe)",
-        p: "Shots no longer use bullets, so you never need to reload.", doc: "genesis.md#-new-game-genie-codes-" },
+      { t: "No damage (retail)", s: "Tested", how: "Game Genie CTBT-AA6E + ABBT-BA8T (P1) + ABCA-BA7G (P2) (USA, Japan) · CTBT-AA6E + ABCA-BA2E + ABCA-BA84 (Europe)",
+        p: "The beta's NO DAMAGE on the released cartridges: getting shot no longer costs a life. CTBT-AA6E is a master code that skips the cartridge's ROM checksum, which otherwise turns the screen red; every Game Genie code here needs it. The master code and P1 code are already on GameHacking.org; the P2 and Europe codes are new.", doc: "genesis.md#game-genie-codes-" },
+      { t: "Infinite credits", s: "Tested", how: "Game Genie CTBT-AA6E + JBAT-AYW8 (USA, Japan) · CTBT-AA6E + JBAT-AYYW (Europe)",
+        p: "Continuing no longer uses up a credit. GameHacking.org has an equivalent USA code (ABAT-BE46); the Europe one is new.", doc: "genesis.md#game-genie-codes-" },
+      { t: "Infinite ammo", s: "Tested", how: "Game Genie CTBT-AA6E + SBCT-AYXJ (P1) + SBDA-AYV6 (P2) (USA, Japan) · CTBT-AA6E + SBCT-AYY6 + SBDA-AYXT (Europe)",
+        p: "Shots no longer use bullets, so you never need to reload. GameHacking.org has USA codes for player 1; the P2 and Europe codes are new.", doc: "genesis.md#game-genie-codes-" },
+      { t: "Start on any stage and section", n: 1, s: "Tested", how: "Game Genie CTBT-AA6E + AE0A-AABJ … AY0A-AABJ (stage 1–5) + SA0A-BEVN / SA0A-BJVN / SA0A-BNVN / SA0A-BTVN (section 1–4) (USA, Japan) · AE0A-AAC6 … AY0A-AAC6 + SA0A-BEXA / SA0A-BJXA / SA0A-BNXA / SA0A-BTXA (Europe)",
+        p: "Press Start on the title and the game starts there, no Options screen needed. The USA stage codes are already known (GameHacking.org); the section codes and the Europe codes are new. Stage 3 section 4 is the Shooting Range.",
+        img: ["genesis_start_stage.png"], doc: "genesis.md#start-on-any-stage-and-section-game-genie-" },
       { t: "Stage select", s: "Tested", how: "Game Genie A61T-BE36 + A61T-BA6J (USA, Japan) · A61T-BE5T + A61T-BA76 (Europe), plus master code CTBT-AA6E",
         p: "Already known. Two unlabelled rows appear under EXIT in Options: stage and section. Only the beta has the STAGE and SECTION labels. On a real cartridge it also needs the master code, since the game checksums its ROM at power-on.",
         img: ["genesis_stage_select_rows.png"], doc: "genesis.md#stage-select-known-" },
@@ -139,7 +138,7 @@ const GAMES = {
     "PlayStation (I & II)": [
       { t: "Debug overlay", n: 1, s: "Tested", how: "GameShark 8006C1C4 0001 (USA) · 8006B8BC 0001 (Japan); shows in gameplay",
         p: "A developer readout of frames per second and polygon, sprite and draw-mode counts in the top left. The source code toggles it with R2, but no released build can turn it on. Covers both games on the disc. A longer patch (tools/tests/ps1_debug_r2.lua) gives it the R2 switch back.",
-        img: ["ps1_debug_overlay.png", "ps1_retail_patches.png"], doc: "playstation.md#debug-overlay-" },
+        img: ["ps1_debug_overlay.png", "ps1_retail_patches.png"], doc: "playstation.md#-debug-overlay-" },
       { t: "Anti-piracy warning screen", n: 1, s: "Tested", how: "GameShark 80026D10 9A31 + 80026D12 0C00 (USA); shows at power-on",
         p: "A British-English piracy notice that no release ever calls. The code runs it in place of the Konami logo for about 5 seconds, then the game loads as usual.",
         img: ["ps1_retail_patches.png", "ps1_warning_unused.png"], doc: "playstation.md#-uncalled-code-in-the-retail-build-" },
@@ -171,14 +170,23 @@ const GAMES = {
         p: "Turns on the joystick panel, a pause/freeze, a stage skip, a countdown freeze and a way past the power-on RAM test. A neighbouring byte hides the copyright text.", doc: "le2_arcade.md#-new-debug-flags-in-rom---" }
     ],
     "Genesis": [
-      { t: "Stage select", n: 1, s: "Tested", how: "Game Genie CTBT-AA6G + one of AE8A-AAFT (stage 1), AJ8A-AAFT (2), AN8A-AAFT (3), AT8A-AAFT (4), AY8A-AAFT (5) (USA, Europe)",
-        p: "Start a new game on any stage. CTBT-AA6G is a master code that skips the cartridge's ROM checksum, which otherwise turns the screen red.",
-        img: ["le2md_stage_select.png"], doc: "le2_genesis.md#-new-stage-and-section-select-game-genie-" },
+      { t: "Stage select", s: "Tested", how: "Game Genie CTBT-AA6G + one of AE8A-AAFT (stage 1), AJ8A-AAFT (2), AN8A-AAFT (3), AT8A-AAFT (4), AY8A-AAFT (5) (USA, Europe)",
+        p: "Already known (GameHacking.org, USA); also works on the Europe cartridge. Start a new game on any stage. CTBT-AA6G is a master code that skips the cartridge's ROM checksum, which otherwise turns the screen red.",
+        img: ["le2md_stage_select.png"], doc: "le2_genesis.md#stage-and-section-select-game-genie-" },
       { t: "Section select", n: 1, s: "Tested", how: "Add M28A-BDP0 + VT8A-BDP6 + one of AA8A-AAF4 (section 0), AE8A-AAF4 (1), AJ8A-AAF4 (2), AN8A-AAF4 (3), AT8A-AAF4 (4), AY8A-AAF4 (5), A28A-AAF4 (6), A68A-AAF4 (7)",
-        p: "With the stage select, start partway into a stage. Stages have 5, 4, 8, 3 and 6 sections, counting from 0. All five codes fit the Game Genie.",
-        doc: "le2_genesis.md#-new-stage-and-section-select-game-genie-" },
+        p: "With the stage select, start partway into a stage. Stages have 5, 4, 8, 3 and 6 sections, counting from 0. All five codes fit the Game Genie. The known one-code section codes (SA8A-BEZY ...) go wrong once the attract demo has run; these don't.",
+        doc: "le2_genesis.md#stage-and-section-select-game-genie-" },
+      { t: "No damage", s: "Tested", how: "Game Genie CTBT-AA6G + JAHA-AY10 (USA, Europe)",
+        p: "Getting shot no longer costs a life, for both players. GameHacking.org already has an equivalent code (AJHA-AA92).", doc: "le2_genesis.md#no-damage-infinite-credits-infinite-ammo-game-genie-" },
+      { t: "Infinite credits", n: 1, s: "Tested", how: "Game Genie CTBT-AA6G + JAET-AY12 (USA, Europe)",
+        p: "Joining in or continuing no longer uses up a credit.", doc: "le2_genesis.md#no-damage-infinite-credits-infinite-ammo-game-genie-" },
+      { t: "Infinite ammo", s: "Tested", how: "Game Genie CTBT-AA6G + LJGA-AY1T (USA, Europe)",
+        p: "Shots no longer use bullets, for both players. GameHacking.org already has a code for the same instruction (REGA-A61T).", doc: "le2_genesis.md#no-damage-infinite-credits-infinite-ammo-game-genie-" },
       { t: "Wait for A+B+C", n: 1, s: "Tested", how: "Game Genie CTBT-AA6G + 98XA-B95G (USA) · CTBT-AA6G + 98XA-B95R (Europe)",
         p: "A developer script command no released script uses: the stage stops at that point until A+B+C is held. The code puts it near the start of the Bank, which then holds there until you press A+B+C.", doc: "le2_genesis.md#-new-wait-for-abc-script-command-" },
+      { t: "View the ending", n: 1, s: "Tested", how: "Game Genie CTBT-AA6G + B4XA-AADG (USA) · CTBT-AA6G + B4XA-AADR (Europe)",
+        p: "Press Start and the ending's credits roll right away instead of the Bank stage. The stage that follows has garbled scenery, so reset afterwards.",
+        img: ["le2md_ending.png"], doc: "le2_genesis.md#-new-view-the-ending-game-genie-and-the-ending-reached-" },
       { t: "Two-player joypad mode", s: "Tested", how: "Plug a 3-button pad into port 2",
         p: "2PLAYERS JOYPAD1 & JOYPAD2 only appears on the title menu when a 3-button pad is in the second port; with a gun or nothing there the menu offers other choices.",
         img: ["le2md_menu_two_pads.png"], doc: "le2_genesis.md#checked-and-found-nothing" }

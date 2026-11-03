@@ -18,9 +18,9 @@ proof nobody has found it.
 | LE I | Super Nintendo | **No penalty for shooting civilians:** pause, A Y A Y L R L R X B B B B | ✓ ★ |
 | LE I | Super Nintendo | **Third debug screen** ("OBJ"/"BG1"): Game Genie FF62-1F04 | ✓ ★ |
 | LE I | Genesis beta | **NO DAMAGE:** press C on the title menu | ✓ ★ |
-| LE I | Genesis | **No damage, infinite credits, infinite ammo:** Game Genie CTBT-AA6E + ABBT-BA8T / JBAT-AYW8 / SBCT-AYXJ | ✓ ★ |
-| LE II | Genesis | **Stage and section select:** Game Genie CTBT-AA6G + AE8A-AAFT … AY8A-AAFT (stage 1–5) | ✓ ★ |
-| LE II | Genesis | **No damage, infinite credits, infinite ammo:** Game Genie CTBT-AA6G + JAHA-AY10 / JAET-AY12 / LJGA-AY1T | ✓ ★ |
+| LE I | Genesis | **Start on any section:** Game Genie CTBT-AA6E + stage code + SA0A-BEVN … SA0A-BTVN; Europe versions of every code | ✓ ★ |
+| LE II | Genesis | **Section select that survives the attract demo:** CTBT-AA6G + M28A-BDP0 + VT8A-BDP6 + AA8A-AAF4 … | ✓ ★ |
+| LE II | Genesis | **Infinite credits:** Game Genie CTBT-AA6G + JAET-AY12; **wait for A+B+C** script command | ✓ ★ |
 | LE I | Arcade (earliest sets) | **Developer stats page** nothing calls | ✓ ★ |
 | LE I & II | PlayStation | **Debug overlay** whose R2 switch was removed: GameShark 8006C1C4 0001 | ✓ ★ |
 | LE I & II | PlayStation | **The 19 January 1997 build** from the hidden source archive, booted: R2 debug, L2 VRAM view, early LE2 stages | ✓ ★ |
@@ -33,14 +33,17 @@ proof nobody has found it.
 - ★ **NO DAMAGE** in the 1993-08-13 beta: C on the title menu (or during pause) toggles invincibility. Removed
   from the retail ROMs. ✓
 - Stage select (known): decoded the Game Genie codes. The STAGE/SECTION labels only exist in the beta.
-- ★ **New Game Genie codes** for the retail carts: NO DAMAGE, infinite credits and infinite ammo, with a master code
-  for the boot-time ROM checksum (the reason patches made at power-on gave a red screen). ✓
+- Game Genie codes for NO DAMAGE, infinite credits and infinite ammo, with the master code for the boot-time ROM
+  checksum (the reason patches made at power-on gave a red screen). The USA player 1 codes overlap GameHacking.org's
+  list; ★ the player 2 and Europe codes are new. ✓
+- ★ **Start on any section** from the title (the stage codes were known); Europe versions too. ✓
 - ★ The stage select's STAGE/SECTION labels and numbers restored in retail by a ROM patch. ✓
 - Beta and retail code differ only in the known NO DAMAGE and stage-select parts; their stage scripts are identical; the Sega CD's differ only in CD-audio commands and wait lengths. ○
 - No button codes in retail.
 
 ### Super Nintendo ([report](snes.md))
 - Pause code (known, GameFAQs, which lists it wrong): Up ×3, Down ×3, Left-Right ×3, B-A ×4 restores credits to 8. ✓
+- ★ The known USA Game Genie codes ported to the **Europe and Japan** ROMs; no damage tested on both. ✓/○
 - ★ **Civilian-penalty toggle:** pause, A Y A Y L R L R X B B B B. ✓
 - ★ **Section select** on the Stage Select screen. ✓
 - ★ **Uncalled debug routine in the Europe and Japan releases:** Select toggles civilian penalties. ○
@@ -83,8 +86,10 @@ proof nobody has found it.
   and most of the rest (the skeleton included) are placed by the stage data of later stages. ✓/○
 
 ### Genesis ([report](le2_genesis.md))
-- ★ **Stage and section select**, **no damage**, **infinite credits** and **infinite ammo** Game Genie codes (with a master
-  code for the ROM checksum). ✓
+- Stage select, no damage and infinite ammo Game Genie codes (already on GameHacking.org), all confirmed on the Europe
+  cartridge. ★ New: a section select that still works after the attract demo, and infinite credits. ✓
+- ★ **View the ending:** CTBT-AA6G + B4XA-AADG puts the ending into stage 1-1. The real ending loops back to stage 1;
+  the name entry was reached too, with nothing hidden. ✓
 - ★ A **"wait for A+B+C"** script command: no script uses it, but command `$FFFF` reaches it; patched into stage 1,
   the stage holds until A+B+C. ✓
 - "2PLAYERS JOYPAD1 & JOYPAD2" appears with a 3-button pad in port 2. ✓ Every script byte is referenced, there's no

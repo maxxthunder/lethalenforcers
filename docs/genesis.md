@@ -58,24 +58,49 @@ compares the sum with the header's checksum (`$18E`, compared at `$380`). On a m
 Game Genie changes what the console reads, so the sum fails too. The master code below skips the check
 (`$384`: `beq` → `bra`); with it, every patch works from power-on (✓ BizHawk).
 
-## ★ New: Game Genie codes ✓
+## Game Genie codes ✓
 
-Each one was entered from power-on in BizHawk with the master code, and checked against a control run.
+Each one was entered from power-on in BizHawk with the master code, and checked against a control run. The USA codes
+for player 1 overlap [GameHacking.org](https://gamehacking.org/game/15386)'s list: its master code and "infinite
+lives" are the same codes, and its infinite credits (ABAT-BE46) and ammo (GBCT-AA5J) patch the same routines. That
+list has no Europe codes and no Game Genie codes for player 2, so those are ★ new.
 
-| Effect | USA, Japan | Europe | Change |
+| Effect | USA, Japan | Europe ★ | Change |
 |--------|-----------|--------|--------|
-| **Master code** (needed for all of these) | CTBT-AA6E | CTBT-AA6E | `$384`: skip the ROM checksum |
-| **NO DAMAGE**, player 1 | ABBT-BA8T | ABCA-BA2E | `$43D0` (EU `$4404`): life loss subtracts 0 |
-| NO DAMAGE, player 2 | ABCA-BA7G | ABCA-BA84 | `$44A6` (EU `$44DA`) |
+| **Master code** (needed for all of these) | CTBT-AA6E (known) | CTBT-AA6E | `$384`: skip the ROM checksum |
+| **NO DAMAGE**, player 1 | ABBT-BA8T (known) | ABCA-BA2E | `$43D0` (EU `$4404`): life loss subtracts 0 |
+| NO DAMAGE, player 2 | ★ ABCA-BA7G | ABCA-BA84 | `$44A6` (EU `$44DA`) |
 | **Infinite credits** | JBAT-AYW8 | JBAT-AYYW | `$415E` (EU `$4192`): the continue no longer takes a credit |
 | **Infinite ammo**, player 1 | SBCT-AYXJ | SBCT-AYY6 | `$4568` (EU `$459C`): a shot no longer uses a bullet |
-| Infinite ammo, player 2 | SBDA-AYV6 | SBDA-AYXT | `$463C` (EU `$4670`) |
+| Infinite ammo, player 2 | ★ SBDA-AYV6 | SBDA-AYXT | `$463C` (EU `$4670`) |
 
 NO DAMAGE does on the retail cartridges what the beta's hidden menu toggle did: the beta skips the same subtraction
-(`$4450`) when `$A156` is set. In the tests, lives (`$A09F`) stayed at 5 for the whole run while the control run
+(`$4450`) when `$A156` is set. Pro Action Replay codes for lives, credits, ammo, stage and section are on GameHacking.org
+too (`FFA09E`, `FFA094`, `FFA0AE`, `FFA171`, `FFA173`). In the tests, lives (`$A09F`) stayed at 5 for the whole run while the control run
 died, a continue left credits (`$A094`) at 5 where the control dropped to 4, and ammo (`$A0AE`) stayed at 6 while
-firing. The Europe codes were found by matching the code around each address; only the USA ones were run. Test:
-[`tools/tests/genesis_codes.lua`](../tools/tests/genesis_codes.lua).
+firing. The Europe codes (the same code, `$34` later) were run the same way and gave the same results. Test:
+[`tools/tests/genesis_codes.lua`](../tools/tests/genesis_codes.lua) (`EU=true` for Europe).
+
+## Start on any stage and section (Game Genie) ✓
+
+Pressing Start on the title runs `move.w #1,$A170; clr.w $A172` (`$2C26`, Europe `$2C5A`): stage 1, section 0. The
+stage codes, which change the 1, are already on GameHacking.org (by Tony Hedstrom, USA only), along with a "view the
+ending" code that changes the state number after it (`$2C32`). ★ New: the section codes turn the `clr` into
+`addq.w #section`, which works because power-on and game over both leave the section at 0, and all the Europe codes.
+With the master code that's three codes, with no trip to the Options screen.
+
+| Effect | USA, Japan | Europe ★ |
+|--------|-----------|--------|
+| Start on stage 1 / 2 / 3 / 4 / 5 | AE0A-AABJ / AJ0A-AABJ / AN0A-AABJ / AT0A-AABJ / AY0A-AABJ (known) | AE0A-AAC6 / AJ0A-AAC6 / AN0A-AAC6 / AT0A-AAC6 / AY0A-AAC6 |
+| ★ Start on section 1 / 2 / 3 / 4 (counting from 0) | SA0A-BEVN / SA0A-BJVN / SA0A-BNVN / SA0A-BTVN | SA0A-BEXA / SA0A-BJXA / SA0A-BNXA / SA0A-BTXA |
+
+Stages 1, 2 and 4 have sections 0–3, stage 3 has 0–4 (4 is the Shooting Range) and stage 5 has 0–2; the script table
+(`$EA1A`) repeats the last section to fill five slots. Tested from power-on in BizHawk: 1-0, 2-3, 4-1, 5-2 and 3-4 on
+the USA cartridge and 2-1 and 5-2 on the Europe one, with a game over and an attract demo in between in one run. The
+section code adds to whatever the Options screen's section row (known codes above) was set to. Test:
+[`tools/tests/genesis_start_stage.lua`](../tools/tests/genesis_start_stage.lua).
+
+![Starting on 2-3, 4-1, 5-2 and 3-4](images/genesis_start_stage.png)
 
 ## The beta's pause route to NO DAMAGE ○
 

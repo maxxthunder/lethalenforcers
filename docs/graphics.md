@@ -141,6 +141,12 @@ Test: [`tools/tests/le2_arcade_unused_cowboy.lua`](../tools/tests/le2_arcade_unu
 
 ## Not done
 
+- **Showing the unused Genesis frames in game.** LE1's group G (the man in a suit) is unpacked in stage 4, section 0
+  (logged at the decompressor, `$1DD0`). Patching his script (`$80CEC`) to play the four unused frames with the used
+  frame's mapping made the game unpack them, but nothing changed on screen against a control run, so the object
+  that draws them wasn't found. The other groups' characters weren't unpacked in 60 seconds of random play on any
+  section.
+
 - The LE2 Europe ROM; any uncompressed graphics outside these blocks.
 - Which background tiles go unused on the arcade boards: that needs every stage reached (and LE1 needs a way to
   survive the first). LE2's palettes are found, but the LE2 sprite sheet isn't recoloured yet.
