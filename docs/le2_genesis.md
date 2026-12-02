@@ -104,10 +104,53 @@ Test: [`tools/tests/le2_genesis_ending.lua`](../tools/tests/le2_genesis_ending.l
 
 ## Sega CD vs Genesis scripts ○
 
-The Sega CD (`SUBCODE.BIN`, `$F6CC`–`$11458`) has the same stages with the same number of sections (5, 4, 8, 3, 6),
-each ending the same way. Matching each cartridge section with its disc script (similarity 0.60–0.89), the disc's
-scripts are longer: besides the four commands above, it uses command `$18` 14 more times, and many waits (`$0B`) and
-spawns (`$16`) differ in their arguments. Those weren't read one by one. No disc section is missing from the cartridge or the other way round.
+The Sega CD (`SUBCODE.BIN`, `$F6CC`–`$11458`) has the same stages with the same number of sections (5, 4, 8, 3, 6).
+Every section was diffed command by command against its disc script, and every enemy wave table record by record.
+Disc addresses are `SUBCODE.BIN` file offsets (it loads at `$BA00`).
+
+Enemies come from wave tables, not script commands: command 2 loads wave n (cartridge table `$F778`; on the disc,
+inside each section's DATA file), and `$14`, `$1B` and `$1C` load waves too. `$16` isn't a spawn, as this page said
+before: it's the music fade (sound `$F7` on the cartridge, a CD fade on the disc).
+
+**Disc-only commands** (disc jump table at file `$3F4C`; the four the cartridge leaves empty are here):
+
+| Command | Disc uses | What it does |
+|---------|-----------|--------------|
+| 4 | 37 | Loads a DATA or BONUS file to `$20000`, or a PCM bank to `$50000` |
+| 5 | 17 | Stops the CD |
+| 6 | 29 | Plays a CD track (on the cartridge, FM music: IDs `$9B`–`$A4`) |
+| `$15` | 10 | Swaps `$50000` with Word RAM `$98000`, around PCM loads |
+| `$1A` | 12 | Stashes or restores `$20000` in Word RAM, so a section can use two DATA files |
+| `$18` | 14 | Sound effect (once on the cartridge) |
+
+**Content differences:**
+
+- **★ 5-5: a post-boss scene the cartridge dropped.**
+  - **On the disc,** after the boss the script shows graphics set `$14`, waits, plays sound `$EB`, shows set `$15`,
+    then plays a jingle (disc `$1141C`–`$11438`).
+  - **On the cartridge,** sets `$14`, `$15` and `$16` all point at the same list (`$C2AC`–`$C2B4` = `$0000C5A0`).
+    The code at `$2080` still special-cases set `$15`, giving it an animation delay. So the scene was probably cut,
+    and the leftover code shows it was planned.
+- **★ 2-0: an extra wave on the disc.** The disc runs `0002 0006 0003` (disc `$102B6`): DATA21's wave 3, five
+  enemies. The cartridge's table for that section (`$17FA2`) has only two waves. Most of 2-0's delays are also
+  shorter on the disc (`$40` → `$10`), and two records change type (`$87` → `$7F`).
+- **Enemies only on the cartridge:**
+  - 1-4: type `$41` (`$17E70`).
+  - 3-0: type `$8E` (`$18450`).
+  - 5-3: two of type `$10F` (`$1A918`, `$1A9CA`).
+- **Enemies only on the disc:** two of type `$CC` in 5-1.
+- **Other changes:**
+  - 3-0 gains scene object `$15F`.
+  - 5-1's three `$12C` objects become `$160`/`$161` (cartridge `$B8FA`, disc `$1117C`).
+  - 5-3's delays are almost all shorter.
+  - Two enemies change type: `$2D`→`$15C` and `$4B`→`$15D`.
+- **One cartridge-only flag:** in 1-0 and 4-0 the cartridge briefly sets `$B1FA`, which makes the enemy code at
+  `$36F2` use a fixed animation instead of a random one. The disc never sets its copy.
+- **Waits:** the waits after a fade are 2.7–3.2 times longer on the disc, probably to cover the CD seek.
+- **Unused:** the disc's BONUS files hold a wave 2 (type `$15E`) that nothing loads. ○
+
+Type numbers weren't matched to characters, so whether a type change turns, say, a civilian into an outlaw is
+open. No disc section is missing from the cartridge or the other way round.
 
 ## Code coverage ○
 

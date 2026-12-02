@@ -34,6 +34,16 @@ So these frames were already cut in the beta.
 
 `$12BB44` is unreferenced too, but it's blank.
 
+**Group G shown in game ✓.** The man in a suit (stage 4, section 0, sitting behind a car) plays `$16B0CA`–`$16B66E`
+forward, holds, then plays them back (`$80CEC`). Pointing the play-back half at the four unused blocks, each held
+`$30` frames, makes the game unpack each one into VRAM as its turn comes (logged at the decompressor, frames 1500,
+1550, 1605 and 1656). The man then shows four poses that the used animation never shows. He's small and often
+behind the hit splat, which is why an earlier comparison missed him. Changing the mapping long had no effect on
+screen. Eight mappings right after the last used one (`$1FDB9C`–`$1FDC02`) are unreferenced, which fits frames
+that were cut. Test: [`tools/tests/genesis_unused_suit.lua`](../tools/tests/genesis_unused_suit.lua).
+
+![A used pose (control run), then the four unused frames in game, enlarged](images/genesis_unused_suit_ingame.png)
+
 ## ★ Lethal Enforcers II: 3 unused sprite frames
 
 - `$1549DE`: a cowboy drawing his gun (115 tiles, mapping `$1EFD6`), between the used `$15475E` and `$154EEE`.
@@ -117,7 +127,11 @@ screen. Random play gets nowhere in LE1 (it loses the first stage and goes back 
 first minute). LE2 went further: five runs, three with the STAGE SELECT DIP switch on, reached about 51,600 of the
 105,400 non-blank codes. Five more ten-minute runs, one started on each stage from the STAGE SELECT screen
 ([`tools/tests/le2_arcade_stages.lua`](../tools/tests/le2_arcade_stages.lua)), added only 985 codes: random fire doesn't get past each stage's
-first sections ([`tools/tests/le2_arcade_tile_usage.lua`](../tools/tests/le2_arcade_tile_usage.lua)). The unseen ranges, drawn by the game itself 36 tiles wide
+first sections ([`tools/tests/le2_arcade_tile_usage.lua`](../tools/tests/le2_arcade_tile_usage.lua)). ✓ Two
+walks with the debug section skip ([`tools/tests/le2_arcade_walk.lua`](../tools/tests/le2_arcade_walk.lua), see
+[le2_arcade.md](le2_arcade.md#-new-the-debug-section-skip-)) added 29,437 more, for 81,822 of 105,412 (78%). The
+second walk hung after section 0E (a lost quick-draw with "YOU LOSE" drawn over the stats screen), so not every
+section was reached and the rest still can't be called unused. ○ The unseen ranges, drawn by the game itself 36 tiles wide
 ([`tools/tests/le2_arcade_tile_view.lua`](../tools/tests/le2_arcade_tile_view.lua) overwrites the video RAM), are mostly scenery from stages the runs didn't reach (hills, building fronts), in palettes I could only guess.
 So there's no find here. The tile ROMs' readable text (STAGE SELECT, the stage names, LEVEL 1–6) is the normal
 stage-select screen.
@@ -141,12 +155,9 @@ Test: [`tools/tests/le2_arcade_unused_cowboy.lua`](../tools/tests/le2_arcade_unu
 
 ## Not done
 
-- **Showing the unused Genesis frames in game.** LE1's group G (the man in a suit) is unpacked in stage 4, section 0
-  (logged at the decompressor, `$1DD0`). Patching his script (`$80CEC`) to play the four unused frames with the used
-  frame's mapping made the game unpack them, but nothing changed on screen against a control run, so the object
-  that draws them wasn't found. The other groups' characters weren't unpacked in 60 seconds of random play on any
-  section.
+- **The other unused Genesis frames in game.** Group G is now shown (above). The other groups' characters weren't
+  unpacked in 60 seconds of random play on any section.
 
 - The LE2 Europe ROM; any uncompressed graphics outside these blocks.
-- Which background tiles go unused on the arcade boards: that needs every stage reached (and LE1 needs a way to
-  survive the first). LE2's palettes are found, but the LE2 sprite sheet isn't recoloured yet.
+- Which background tiles go unused on the arcade boards: LE2's walks reached 78% of the codes but not every
+  section, and LE1 still needs a way to survive the first stage. LE2's palettes are found, but the LE2 sprite sheet isn't recoloured yet.

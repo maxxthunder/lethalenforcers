@@ -4,6 +4,16 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.18.0 (2026-12-01)
+- **Codes page:** Super Nintendo: infinite bullets, invincible and keep weapon for Europe and Japan, now tested.
+- **Notes:** LE1 Genesis: the man in the suit's four unused frames shown in game. Sega CD vs cartridge scripts
+  compared command by command; LE2's cartridge lost 5-5's post-boss scene and a 2-0 wave. LE2 arcade: the debug
+  pause on Button 1 (a bit MAME doesn't map), the debug section skip, and two more debug bits; 78% of the
+  background tile codes now seen, but the ending isn't reached yet. Super Nintendo: the ported codes played with
+  the gun firing; where events `$0A` and `$12` come from (type `$21` fired, `$12` not reached).
+- **Tools:** `tools/tests/genesis_unused_suit.lua`, `le2_arcade_button1.lua`, `le2_arcade_walk.lua`,
+  `snes_codes_gun.lua`, `snes_events.lua`.
+
 ## 1.17.0 (2026-11-03)
 - **Codes page:** LE1 Genesis: start on any stage and section from the title, USA and Europe. LE2 Genesis: view the
   ending. Super Nintendo: no damage for Europe and Japan. Codes already on GameHacking.org are no longer marked new

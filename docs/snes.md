@@ -73,7 +73,7 @@ what it measures.
 
 ![Mode 17](images/snes_mode17_obj.png) ![Mode 17 after Select](images/snes_mode17_bg1.png)
 
-## ★ New: the known Game Genie codes for Europe and Japan ✓ / ○
+## ★ New: the known Game Genie codes for Europe and Japan ✓
 
 [GameHacking.org](https://gamehacking.org/game/43562) lists USA codes only. Matching the code around each patched byte
 finds the same instruction in the other two ROMs: the Europe ROM has most of them at the same address, and Japan's are
@@ -82,14 +82,25 @@ finds the same instruction in the other two ROMs: the Europe ROM has most of the
 | Code (USA) | Effect | Europe | Japan |
 |------------|--------|--------|-------|
 | 3CB5-140C | No damage from bad guys (`$829979`, DEC of lives `$B2` → NOP) | 3CB5-140C ✓ | 3CB6-1DAC ✓ |
-| 3CCE-C4AB | Infinite bullets (`$82A6FB`, DEC of `$1FC0` → NOP) | 3CCE-C4AB ○ | 3CCD-3F0B ○ |
-| 6DC2-CF24 | Invincible (`$84AAD7`) | 6DC2-C724 ○ | 6DC2-C724 ○ |
-| 6DBF-1FAC | Keep weapon until you die (`$829917`) | 6DBF-1FAC ○ | 6DB4-1D0C ○ |
+| 3CCE-C4AB | Infinite bullets (`$82A6FB`, DEC of `$1FC0` → NOP) | 3CCE-C4AB ✓ | 3CCD-3F0B ✓ |
+| 6DC2-CF24 | Invincible (`$84AAD7`; Europe and Japan `$84AADF`) | 6DC2-C724 ✓ | 6DC2-C724 ✓ |
+| 6DBF-1FAC | Keep weapon until you die (`$829917`, BEQ → BRA past the store to `$1FBC`) | 6DBF-1FAC ✓ | 6DB4-1D0C ✓ |
 | 3CB2-446C | No life lost for hitting civilians (`$8298DA`) | 3CB2-446C ○ | 3CB3-4FDC ○ |
 
 No damage was run in Mesen on both ROMs: lives stayed at 5 for a minute of enemy fire, where the control runs went
-from 5 to 0. The simulated gun shots used in these tests don't take a bullet even without a code, so the bullet code
-couldn't be checked that way. USA's "infinite continue" (C2A3-17A8) only changes the credits set when a game starts
+from 5 to 0.
+
+The other three were checked by firing with the pad. The simulated gun shot used elsewhere sets the trigger latch
+(bit 0 of `$4B6`) itself, and the routine that takes a bullet (`$82A6DE`) returns early when that bit is already set.
+So those shots never cost a bullet. Pad B (bit `$8000` of `$1DA2`, read at `$829A04`) goes through that routine. In
+20 seconds of the first mission on each ROM, against a control run:
+
+- **Bullets:** stayed at 6, while the patched instruction ran about 48 times. Control: 6 → 0.
+- **Keep weapon:** a weapon put in `$1FBC` survived three or four hits. Control: reset to 0 on the first hit.
+- **Invincible:** lives stayed at 5. Control: 5 → 2.
+
+The civilian code stays ○: no civilian was hit, so its instruction never ran. Test:
+[`tools/tests/snes_codes_gun.lua`](../tools/tests/snes_codes_gun.lua). USA's "infinite continue" (C2A3-17A8) only changes the credits set when a game starts
 (`$82CDEF`), so it wasn't ported. A mission select needs no code: the Stage Select screen already offers every
 mission. Test: [`tools/tests/snes_codes_regions.lua`](../tools/tests/snes_codes_regions.lua).
 
@@ -220,18 +231,31 @@ Kinds B and C are thrown or dropped objects that were cut, and their image point
 The other never-run handlers aren't whole objects: `$84B6C8` is state 2 of type `$10` in the enemy list,
 `$848E35` is enemy type `$35`'s handler, and `$84C3EB` is a state past type `$27`.
 
-### Event `$0A` narrowed
+### Events `$0A` and `$12`: where they are ✓ / ○
 
-Enemies in state `$12` go through `$848A29`, which special-cases types `$16`, `$1F` and `$21`. Only type `$21`
-fires event `$0A` (`$848A79`, with `$C4` = 2), after which it spawns object `$806E` every fourth frame for `$7F`
-frames. A spawn log (`$849825`) over six more runs, one per stage-select panel (four of them crashed Mesen partway),
-saw 28 enemy types, but not `$21`, and none of the coverage runs reached its handler (`$849180`).
-The spawner reads its type from 32-byte records at `$7EF000` (type at +4, or +6 on a random bit), but reading that
-area a few seconds into every mission and section found no records there (the index `$1B14` stayed 0), so those
-sections place enemies another way. Which stage places it is still open.
+Enemies come from per-section wave lists in bank `$85`. The loader `$8499F7` follows `$859A7C[$A0]` to each
+section's wave list and expands each 9-byte ROM record into a 32-byte record at `$7EF000` (`$849B8A`; the type goes
+to +4 at `$849BEC`). An earlier probe found those records empty because it read `$7FF000` by mistake. When a wave runs
+out, the game sets `$1D5A` (`$849587`) and loads the next, up to the last wave in `$8582A4`.
+
+- **Type `$21` is placed once:** `$85D643` (`70 00 00 21 21 09 10 00 1F`), mission 5, section 2, in the last wave
+  (wave 3). Its action 9 (picked through `$858094`) goes to `$848A29`, which counts `$1CC0` up and fires event `$0A`
+  (`$848A79`). This corrects the note above: `$848A29` is action 9, not "state `$12`", and `$849180` is type
+  `$21`'s action-F entry. Types `$1D`–`$20` end missions 1–4, so `$21` is probably mission 5's boss.
+  - **✓ Fired in Mesen:** mission 5, section 2 from the Stage Select screen (code 3), with `$1D5A` set to move the
+    waves on. `$848A79` ran as wave 3 began, and the event-`$0A` handler `$82B115` ran 10 frames later.
+  - **What it shows is still open:** the player was already down to a continue in that run, and the scenery broke up
+    right after the event. That may come from forcing the waves rather than from the event.
+- **Event `$12`** is set in one place, `$848D58` (`LDA #$8012; STA $C2`), in type `$0D`'s action-F handler, on its
+  first frame when the section (`$A2`) is 1. The only `$0D` placed in a section 1 is `$85B551`: mission 3, section 1,
+  last wave (record 19 of 24). ○ In a 9,000-frame run with fire aimed at live enemies, that wave started but the
+  `$0D` never appeared, because about 20 of the wave's enemies have to go first.
+
+Placed types that never appeared in the spawn logs include `$35`, whose never-run handler `$848E35` is listed above
+(`$85B24E`, mission 3, section 0, wave 2). Test: [`tools/tests/snes_events.lua`](../tools/tests/snes_events.lua).
 
 ## Not done
 
 - **Disassembly coverage** is still low (3.6% of the ROM traced, most of the ROM being graphics), so other code
-  may be unread. The button-table search covers the whole ROM, though. Event `$12` and the stage that places
-  enemy type `$21` (event `$0A`) weren't found.
+  may be unread. The button-table search covers the whole ROM, though. What event `$0A` shows, and event `$12` fired in
+  play, are still open (above).

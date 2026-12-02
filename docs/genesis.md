@@ -118,10 +118,44 @@ the pause screen is drawn at `$50C2`, it switches the window plane at `$554`; re
 - **Beta vs retail scripts:** the stage scripts (table `$EB02` in the beta, `$EA1A` in retail) are identical, apart from
   pointers that moved by `$E8`. No enemy, event or section was changed between the 1993-08-13 beta and release.
 - **Sega CD vs Genesis:** the Sega CD keeps the same scripts in `SUBCODE.BIN` (`$31D0`–`$3FFF`), same stages and
-  sections. The differences are sound and timing: the disc plays CD tracks with command 4
-  (`0004 000A track 0002 8000`) and command 5, which the cartridge replaces with FM music (`0006 0006 008F`), and
-  some wait lengths differ (`$5A` on CD, `$43` on cartridge). The per-command differences beyond those weren't read
-  one by one; the earlier stage 5-3 finding ([segacd.md](segacd.md)) is the only enemy change known.
+  sections. See the command-by-command comparison below.
+
+## Sega CD vs Genesis, command by command ○
+
+Every section's script was paired with its disc version and diffed by command, and every enemy wave table was
+compared record by record. Enemies aren't placed by the scripts: command 2 loads a wave from a table (cartridge
+`$9868`; on the disc, inside each section's DATA file at `$28004`), so the tables matter more than the scripts.
+Disc addresses are `SUBCODE.BIN` file offsets (it loads at `$1C800`).
+
+**No enemy, item or event is added or removed.** All 65 waves pair up with the same number of enemies. What changes:
+
+- **Sound and loading.** Two corrections to what this page said before:
+  - Command 4 (`0004 000A n 0002 8000`) doesn't play CD audio. It loads disc file n (in directory order, 0 = DATA01,
+    1 = DATA11 …) to `$28000`.
+  - CD music is command 5, which the cartridge replaces with FM music (`0005 0006 008F`, cartridge `$EABA`).
+  - `$43` and `$5A` aren't wait lengths. They're sound IDs: command `$24` calls the sound driver on both, and the
+    disc renumbers the sounds (`$43`→`$5A`/`$5B`, `$44`→`$5D`/`$5E`, `$49`→`$77`). For example, cartridge `$EAD8`
+    `0024 0006 0043` pairs with disc `$321A` `0024 0006 005A`.
+- **Disc-only commands** (the cartridge leaves these empty; disc jump table at file `$2078`):
+
+  | Command | What it does |
+  |---------|--------------|
+  | `$16` | Stops the CD |
+  | `$17` | Fades the CD |
+  | `$18` | Probably waits for a jingle to end |
+  | `$1E` | Sets `$180F2`; attract loop only |
+- **Waits:** section-end waits double on the disc (command `$12`, `$80` → `$100`, 16 times), which probably
+  covers the CD seek.
+- **Enemy renumbering:** types `$DD`→`$8E` (4-1) and `$DB`/`$DC`→`$AB`/`$AC` (5-1). These are one for one, so probably
+  only the numbering changed for the DATA files.
+- **Entry points:** some enemies enter from a different x on the disc, and three delays are shorter. The cases are
+  1-2 (x -`$20` → 8), 4-0 and 5-0 (x -`$10` → `$20`; delays `$70`→`$40`, `$40`→`$10`, `$48`→`$18`).
+- **Order:** in 4-1 and 5-2 the disc starts a wave before a RAM write, where the cartridge does it the other way
+  round. The cartridge also has one extra write into the wave buffer in 5-2 (`$F6C6`), probably harmless, and a 5-2
+  object sits at x `$C8` instead of `$E0`.
+
+The stage 5-3 change in [segacd.md](segacd.md) doesn't show up here: it's in DATA53's per-object scripts, not the
+stage scripts.
 
 ## Checked and found nothing
 

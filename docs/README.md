@@ -38,12 +38,12 @@ proof nobody has found it.
   list; ★ the player 2 and Europe codes are new. ✓
 - ★ **Start on any section** from the title (the stage codes were known); Europe versions too. ✓
 - ★ The stage select's STAGE/SECTION labels and numbers restored in retail by a ROM patch. ✓
-- Beta and retail code differ only in the known NO DAMAGE and stage-select parts; their stage scripts are identical; the Sega CD's differ only in CD-audio commands and wait lengths. ○
+- Beta and retail code differ only in the known NO DAMAGE and stage-select parts; their stage scripts are identical; the Sega CD's differ in CD-audio and disc-file commands and wait lengths, compared command by command. ○
 - No button codes in retail.
 
 ### Super Nintendo ([report](snes.md))
 - Pause code (known, GameFAQs, which lists it wrong): Up ×3, Down ×3, Left-Right ×3, B-A ×4 restores credits to 8. ✓
-- ★ The known USA Game Genie codes ported to the **Europe and Japan** ROMs; no damage tested on both. ✓/○
+- ★ The known USA Game Genie codes ported to the **Europe and Japan** ROMs: no damage, bullets, invincible and keep weapon tested on both with the gun firing; the civilian code is read from the code only. ✓/○
 - ★ **Civilian-penalty toggle:** pause, A Y A Y L R L R X B B B B. ✓
 - ★ **Section select** on the Stage Select screen. ✓
 - ★ **Uncalled debug routine in the Europe and Japan releases:** Select toggles civilian penalties. ○
@@ -80,7 +80,9 @@ proof nobody has found it.
   viewer (mode 3), an object editor (mode 4, KND ACT PTN FLP X Y ZM HUE) and an object viewer (mode 5/6). ✓
 - ★ **Build switches** after the hex table: debug mode (`$2201FD`) and hide copyright (`$2201FE`). Debug mode
   turns on the joystick panel, a pause/freeze, a stage skip, a countdown freeze and a RAM-test bypass. Panel
-  input ✓, the rest ○. Tool controls partly mapped. ✓
+  input, the pause (Button 1, a bit MAME doesn't map) and the section skip ✓, the rest ○. Tool controls partly mapped.
+- ★ **Section skip:** with debug mode on, `$D5A001` bit 5 low plus Service 1 ends the section. Walking with it
+  reached most of the game's sections. ✓
 - The neighbouring `$2201FC` is the title switch: *Gun Fighters* (1) or the Japanese *The Western* (0). ✓
 - All **67 object kinds** shown in the object viewer, among them a black skeleton (SKL); 52 turned up in play,
   and most of the rest (the skeleton included) are placed by the stage data of later stages. ✓/○
@@ -95,6 +97,8 @@ proof nobody has found it.
 - "2PLAYERS JOYPAD1 & JOYPAD2" appears with a 3-button pad in port 2. ✓ Every script byte is referenced, there's no
   Japanese text, and the Sega CD scripts have the same sections. ○
 - The Sega CD codes aren't in the cartridge. ✓
+- ★ **Cut from the cartridge:** stage 5-5's post-boss scene (its three script sets all point at one stub), and an
+  extra wave in 2-0 that only the disc has. ○
 
 ### Sega CD ([report](le2_segacd.md))
 - Level select (known, Sega Retro): Up Up Down Down Left Right Left Right A B C on the title. ✓
@@ -147,7 +151,8 @@ proof nobody has found it.
 
 ## Graphics ([report](graphics.md))
 - ★ LE1 Genesis: 19 unused sprite frames, now in their real colours, including a whole 4-frame animation of a man
-  in a suit, motorcycle in-betweens, a full-body gunman and an orange fireball. Already cut in the 1993 beta. ○
+  in a suit (shown in game by pointing his script at them ✓), motorcycle in-betweens, a full-body gunman and an orange
+  fireball. Already cut in the 1993 beta. ○
 - ★ LE2 Genesis: 3 unused frames, a cowboy drawing and a falling pose at two sizes. ○
 - ★ Arcade: in LE1, a crouching gunman frame, eight frames of a ski-masked robber leaning out to fire, and a
   77-tile character in sunglasses and a long coat with no frame data at all; in LE2, a cowboy turning with his rifle

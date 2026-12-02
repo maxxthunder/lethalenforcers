@@ -42,16 +42,17 @@ Right after the `0123456789ABCDEF` table (`$2201EC`) sit build switches, all off
 With the debug flag set (✓ that the joystick panel is then read; the rest ○, from the code), it:
 
 - reads the joystick panel every frame into `$C00C46`–`$C00C4B` (`$201A4E`);
-- in attract or gameplay, makes panel bit 4 toggle `$C00B46` (`$201B08`), probably a pause or freeze;
+- in attract or gameplay, makes panel bit 4 toggle a byte of `$C00B46` (`$201B08`): a pause (✓, below);
 - in gameplay, makes panel bit 5 reset the stage's substate (`$20427E`);
 - makes the boot RAM test skippable through a DIP switch (`$200C36`), and stops the game from hanging when the
   RAM/ROM check fails (`$201022`);
 - freezes a countdown while `$D5A001` bit 6 is clear (`$202E44`; MAME doesn't expose that bit);
-- jumps a stage to state 4, probably a skip, when Service 2 (`$D5A001` bit 5) is held with a trigger
-  combination (`$204102`);
+- ends the current section when `$D5A001` bit 5 is low and Service 1 is pressed (`$204102`; ✓, below);
 - with Coin 1's bit (`$D5A001` bit 0) clear, uses the DIP switch high nibble (`$D5A000`) in place of a value
   compared in object selection (`$206DCA`);
-- relaxes a check at `$203668`.
+- relaxes a check at `$203668`;
+- in the object loop (`$2079D8`), prints the values at `$C012DE` and `$C0131E` (`$20681C`) when `$D5A001` bit 3 is
+  low, and calls `$2068F4` when bit 1 is low. Not tried. ○
 
 ## Other notes
 
@@ -66,11 +67,39 @@ With the debug flag set (✓ that the joystick panel is then read; the rest ○,
 - **Street mode:** the Japanese Sega CD version has a Street mode. The arcade JAA set has no "STREET"
   text.
 
+## ★ New: the debug section skip ✓
+
+Gameplay is phase 2 of `$C00001`. Its state is at `$C00002` (3 = playing, 4 = section over), and the section number
+is at `$C00022`. Normally the scroll position ends a section (`$2054A4`). With the debug flag set, `$204102` also
+ends it when `$D5A001` bit 5 is low and Service 1 is newly pressed (bit 4 of `$D5A002`).
+
+MAME wires nothing to `$D5A001`: it reads `$FF`, and MAME's "Service 2" is a bit of `$D5A002` instead. So the test
+clears bit 5 with a read tap. If the bit is held low all the time, the stage title card waits for a trigger pull.
+
+Each press ended the section. The end-of-section substates ran (`$C00003`, table `$20C7D8`), and the next section
+loaded. Substate 2 (`$20C93C`) counts down the word at `$C00006`, then adds 1 to `$C00022` and checks table
+`$2257C8` to choose between the next section and the end of the stage. After a stage's last section, the game went
+back to the STAGE SELECT screen (DIP switch on). Sections reached, in order: 00–05, 0F–10, 07–08, 11–16, 05–07,
+10–11 and 08–0E.
+
+A second, longer walk hung after section 0E. It lost a quick-draw, and "YOU LOSE" stayed drawn over the stats screen
+in substate 5 for the rest of the run. So the ending (substate 10) still hasn't been seen.
+
+`$C00006` is that countdown, not the lives. Earlier tests held it as "lives", which may be why forcing the ending
+froze (see "Other notes"; not retried). Test: [`tools/tests/le2_arcade_walk.lua`](../tools/tests/le2_arcade_walk.lua).
+
 ## Debug panel controls ✓
 
 The panel the tools read (`$D5C000`) is P1's joystick in MAME: bits 0–3 Left, Right, Up, Down; bit 5 Button 2;
-bit 6 Button 3; bit 7 Start. **Bit 4 (Button 1) isn't wired in MAME**, so the main-loop freeze toggle can't be
-pressed. Observed with the debug flag on:
+bit 6 Button 3; bit 7 Start. **Bit 4 (Button 1) isn't wired in MAME.** The panel is active low (the game inverts it
+at `$201A66`), so a MAME read tap that clears bit 4 of `$D5C000` for two frames presses it. Observed with the debug
+flag on:
+
+- **★ Pause (bit 4, attract or gameplay):** while the toggled byte is set, the main loop skips the whole mode
+  dispatch (`$201B34` → `$201BB8`), so the game stops dead. In attract, the screen changed over 60 frames in the control
+  span, then stayed identical for five seconds after one press, and moved on again after a second press. ✓ (input
+  forced in the emulator)
+- **Object viewer, bit 4:** steps KIND up (`00` → `01` → `02` → `03` for three presses), the other way from Button 2. ✓
 
 - **Object editor (mode 4):** Right spawns the next actor kind into the stage. The first press brought in an
   "INNOCENT VICTIM".
@@ -80,6 +109,10 @@ pressed. Observed with the debug flag on:
   selected glyph, and the d-pad moves the cursor. It only shows the 8×8 font layer, with nothing unusual there.
 
 ![Object editor spawning an actor](images/le2arc_mode4_spawn.png)
+
+![Paused: the same frame five seconds apart; then the object viewer at KIND 00 and, after three presses, 03](images/le2arc_button1.png)
+
+Test: [`tools/tests/le2_arcade_button1.lua`](../tools/tests/le2_arcade_button1.lua).
 
 ## `$2201FC` is the title switch ✓
 
@@ -92,7 +125,7 @@ Flipping it in MAME (after the power-on ROM check, which otherwise fails on 26B)
 ## All 67 object kinds ✓
 
 The object viewer (mode 5/6) shows each kind's first action. KIND is `$C03DEC`; P1 Button 2 steps it down, and
-Button 1 (unwired in MAME) would step it up. Each kind's 3-letter name is in the list at `$22E24B`, and its actions are
+bit 4 (Button 1, forced as above) steps it up. Each kind's 3-letter name is in the list at `$22E24B`, and its actions are
 read from the table at `$2254A4` (12 bytes per kind). Test:
 [`tools/tests/le2_arcade_object_kinds.lua`](../tools/tests/le2_arcade_object_kinds.lua).
 
@@ -124,4 +157,5 @@ doesn't reach; it wasn't identified further.
 
 - **Unused graphics:** the sprite ROMs are now decoded in [graphics.md](graphics.md#arcade) (a turning cowboy, the
   debug font's FIX VRAM / VRAM A / VRAM B / OBJ labels), with the palettes found and the cowboy drawn in colour.
-  The background tiles were logged over five runs but random play doesn't reach every stage.
+  The background tiles were logged over five runs, then over two walks with the section skip (78% of the
+  non-blank codes); the walks didn't reach every section.
