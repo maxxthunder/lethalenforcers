@@ -60,9 +60,8 @@ With the debug flag set (✓ that the joystick panel is then read; the rest ○,
   "LETHAL ENFORCERS 2 / DEVELOPMENT STUFF" [sic] list with short names and "ACTORS & ACTORESS" [sic]. Both are
   used by the ending, gameplay substate 10 (`$C00003`, table at `$20C7D8`, routine `$20E76C`). Its first state
   points a scroller (`$20E664`) at the rough list (`$224B00`, line pointers `$225059`…). Its credits state calls
-  `$20E6C4` for the polished list (`$224680`), and a trigger pull skips it. So both are shown, one after the other.
-  Not seen on screen: forcing substate 10 from the first stage fades the stage to sepia and then freezes, whether
-  the ending's own state (`$C05788`) is left at 0 or set to the credits state.
+  `$20E6C4` for the polished list (`$224680`), and a trigger pull skips it. ✓ Reached for real (below), the ending
+  showed only the polished list; the rough list didn't appear, so when it's used is still open. ○
 - **Game options include VIOLENT MODE**, and DIP switch 3 is STAGE SELECT. Both are normal operator settings.
 - **Street mode:** the Japanese Sega CD version has a Street mode. The arcade JAA set has no "STREET"
   text.
@@ -82,11 +81,36 @@ loaded. Substate 2 (`$20C93C`) counts down the word at `$C00006`, then adds 1 to
 back to the STAGE SELECT screen (DIP switch on). Sections reached, in order: 00–05, 0F–10, 07–08, 11–16, 05–07,
 10–11 and 08–0E.
 
-A second, longer walk hung after section 0E. It lost a quick-draw, and "YOU LOSE" stayed drawn over the stats screen
-in substate 5 for the rest of the run. So the ending (substate 10) still hasn't been seen.
+`$C00006` is that countdown, not the lives. Test: [`tools/tests/le2_arcade_walk.lua`](../tools/tests/le2_arcade_walk.lua).
 
-`$C00006` is that countdown, not the lives. Earlier tests held it as "lives", which may be why forcing the ending
-froze (see "Other notes"; not retried). Test: [`tools/tests/le2_arcade_walk.lua`](../tools/tests/le2_arcade_walk.lua).
+## ★ New: the ending reached ✓
+
+After a stage, substate 9 (`$20CC86`) calls `$20C73C` to decide whether the game is over:
+
+- with STAGE SELECT on (`$C0129E` set), every one of the 23 section-clear counters at `$C01108` (one per section,
+  added to by substate 2) has to be nonzero;
+- with it off, the section number has to have wrapped back to 0 after section `$16`.
+
+If so, substate 10 runs the ending; if not, the game picks the next stage (`$20C9B4`). With the switch off, the walk
+went through the sections in order: 00–04, 05–06, 07, 08–0E, 0F, 10, 11–16. The ending started as the counter
+wrapped, at frame 19,597. It shows the rank screen ("U.S. MARSHAL"), the "LETHAL ENFORCERS II / GUN FIGHTERS /
+DEVELOPMENT STAFF" roll with CAST and SPECIAL THANKS, and KONAMI © 1994, then goes back to the stage-select screen
+and THE BANK ROBBERY.
+
+![The ending: rank, credits and KONAMI screens](images/le2arc_ending.png)
+
+Two things stood in the way, and the run gets past both with RAM writes, logged as it does them:
+
+- **Section 0E is a quick-draw** against three gunmen ("WHEN WE DRAW START SHOOTIN"). Skipping it counts as a
+  loss: state 4 starts at substate 1, "YOU LOSE" shows, and the section is replayed. Shooting before the draw is a
+  foul ("YOU CAN'T SHOOT TIL WE DRAW", text at `$22C722`). Scripted fire, timed from the draw signal or not, never
+  won. So on a loss the run sets substate 2, the path a win takes. ✓ (assisted)
+- **The tally's countdown.** Substate 5 (`$20CAAA`) reloads `$C00006` only for a player still in the game
+  (`$C0002B`, through `$20C284`). With no one in, the countdown went below zero and would have taken about 18
+  minutes to run out: the "hang" of the earlier walk. The run sets it to 1.
+
+So no code or key reaches the ending; it's an ordinary end of the game. Test:
+[`tools/tests/le2_arcade_ending.lua`](../tools/tests/le2_arcade_ending.lua).
 
 ## Debug panel controls ✓
 

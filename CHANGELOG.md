@@ -4,6 +4,12 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.19.0 (2026-12-02)
+- **Notes:** LE2 arcade: the ending reached and shown, with what decides the end of the game, why the earlier
+  walk hung (the tally's countdown with no player in) and the section-0E quick-draw. The ending showed only one of
+  its two credit lists.
+- **Tools:** `tools/tests/le2_arcade_ending.lua`.
+
 ## 1.18.0 (2026-12-01)
 - **Codes page:** Super Nintendo: infinite bullets, invincible and keep weapon for Europe and Japan, now tested.
 - **Notes:** LE1 Genesis: the man in the suit's four unused frames shown in game. Sega CD vs cartridge scripts

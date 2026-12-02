@@ -83,6 +83,9 @@ proof nobody has found it.
   input, the pause (Button 1, a bit MAME doesn't map) and the section skip ✓, the rest ○. Tool controls partly mapped.
 - ★ **Section skip:** with debug mode on, `$D5A001` bit 5 low plus Service 1 ends the section. Walking with it
   reached most of the game's sections. ✓
+- ★ **The ending reached** with the skip, STAGE SELECT off: rank screen, the DEVELOPMENT STAFF and CAST roll,
+  KONAMI © 1994, then back to stage 1. The quick-draw in section 0E counts a skip as a loss, so that one loss was
+  turned into a win in RAM. ✓
 - The neighbouring `$2201FC` is the title switch: *Gun Fighters* (1) or the Japanese *The Western* (0). ✓
 - All **67 object kinds** shown in the object viewer, among them a black skeleton (SKL); 52 turned up in play,
   and most of the rest (the skeleton included) are placed by the stage data of later stages. ✓/○
