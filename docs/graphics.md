@@ -44,6 +44,30 @@ that were cut. Test: [`tools/tests/genesis_unused_suit.lua`](../tools/tests/gene
 
 ![A used pose (control run), then the four unused frames in game, enlarged](images/genesis_unused_suit_ingame.png)
 
+**★ Groups A, B, D, E and F shown in game too ✓.** Each group belongs to one object type, whose record is
+`$FCEE` + (type − 1) × 32 with its spawn script at +4: A is type `$2E`, B `$9B`, D `$25`, E `$58`, F `$2D`. The
+section wave tables (16-byte records, type word at +2) place them at 1-0 (D, wave 1), 1-1 (E, wave 0), 1-2 (F, wave 1;
+A, last wave) and 4-3 (B, last wave, where the boss goes). Random play only reaches E's spot, and E's spawn script
+doesn't use those frames, so the test patches scripts for all five and, for the other four, uses an assist: the
+four 1-1 records that spawn type `$58` (wave 0, records 2, 8, 14 and 22) get the group's own type, which keeps its
+own colours. Its spawn script then has its frame entries pointed at the unused blocks, `$30` frames each, as
+for group G:
+
+| Group | Type | Script entries patched | Unpacked in game (frame) |
+|-------|------|------------------------|--------------------------|
+| A | `$2E` | `$7B08E`, `$7B0A2`, `$7B0AC` | `$10A690` (1194), `$10A878` (1247) |
+| B | `$9B` | `$7B9CA`–`$7B9E8` (4) | `$113CAE` (1194), `$113E4C` (1245), `$113FF2` (1293), `$1142EC` (1348) |
+| D | `$25` | `$7CA98`, `$7CAB6` | `$138E08` (1194) |
+| E | `$58` | `$7F0D8`, `$7F0E2`, `$7F0EC` | `$148232` (1198), `$148518` (1250), `$1487C0` (1307) |
+| F | `$2D` | `$7CEE8`, `$7CF06` | `$1589D4` (1194), `$159514` (1249) |
+
+The control runs (type swap only) spawned the same types in the same slots and unpacked none of these blocks. The
+figure comes out of the doorway in each case: A in mid-step, B in another pose (small; the unpack log is the clearer proof), D crouching, E spreading his arms
+and F's bike at another angle. With group G, every block in the table above has now been on screen except C's (the explosion's
+fireball). Test: [`tools/tests/genesis_unused_frames.lua`](../tools/tests/genesis_unused_frames.lua).
+
+![Each group: the control run's frame (left of each pair) beside the unused one at the same moment, enlarged](images/genesis_unused_frames_ingame.png)
+
 ## ★ Lethal Enforcers II: 3 unused sprite frames
 
 - `$1549DE`: a cowboy drawing his gun (115 tiles, mapping `$1EFD6`), between the used `$15475E` and `$154EEE`.
@@ -155,8 +179,7 @@ Test: [`tools/tests/le2_arcade_unused_cowboy.lua`](../tools/tests/le2_arcade_unu
 
 ## Not done
 
-- **The other unused Genesis frames in game.** Group G is now shown (above). The other groups' characters weren't
-  unpacked in 60 seconds of random play on any section.
+- **Group C (the explosion's fireball) in game.** Groups A, B, D, E, F and G are now shown (above).
 
 - The LE2 Europe ROM; any uncompressed graphics outside these blocks.
 - Which background tiles go unused on the arcade boards: LE2's walks reached 78% of the codes but not every

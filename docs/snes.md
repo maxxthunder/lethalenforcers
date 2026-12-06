@@ -196,11 +196,11 @@ disassembler's traced code to 30,332 instructions (3.6% of the ROM); 69% of that
 
 What still never ran, largest first:
 
-- **Two stage events nothing fired.** The event table at `$82C53D` (the one NIGHT VISION uses) sends event `$0A` to
-  `$82B115` and event `$12` to `$82C7F0`, about 1.3 KB together. Both drive the scene script runner `$82A1C8`.
-  Event `$0A` is fired by the handler for object type `$21` (`$848A79`) and by the uncalled debug keys (pad 2,
-  Select+Y); `$82C7F0` advances the stage sequence `$1CC0` that the debug keys' Select+Up/Down also set. Firing
-  each by hand in missions 1–3 ran it, with no change on screen I could pin down, so what they're for is still open.
+- *(Since reached in play, below.)* Two stage events no coverage run fired: the event table at `$82C53D` (the one
+  NIGHT VISION uses) sends event `$0A` to `$82B115` and event `$12` to `$82C7F0`, about 1.3 KB together. Both drive
+  the scene script runner `$82A1C8`. Event `$0A` is fired by the handler for object type `$21` (`$848A79`) and by
+  the uncalled debug keys (pad 2, Select+Y); `$82C7F0` advances the stage sequence `$1CC0` that the debug keys'
+  Select+Up/Down also set. They're ordinary scenery changes the runs never got far enough to see, not cut content.
 - **Object handlers for kinds that never spawned**, through the bank `$85` pointer tables: `$84A41A` (1.3 KB, the
   largest), `$848E35`, `$84B6C8` and `$84C3EB`. Random shots rarely kill enough to trigger later spawns.
 - The known unreachable code above (`$829E52`, `$82A09F`).
@@ -231,7 +231,7 @@ Kinds B and C are thrown or dropped objects that were cut, and their image point
 The other never-run handlers aren't whole objects: `$84B6C8` is state 2 of type `$10` in the enemy list,
 `$848E35` is enemy type `$35`'s handler, and `$84C3EB` is a state past type `$27`.
 
-### Events `$0A` and `$12`: where they are ✓ / ○
+### Events `$0A` and `$12`: where they are and what they show ✓
 
 Enemies come from per-section wave lists in bank `$85`. The loader `$8499F7` follows `$859A7C[$A0]` to each
 section's wave list and expands each 9-byte ROM record into a 32-byte record at `$7EF000` (`$849B8A`; the type goes
@@ -244,12 +244,31 @@ out, the game sets `$1D5A` (`$849587`) and loads the next, up to the last wave i
   `$21`'s action-F entry. Types `$1D`–`$20` end missions 1–4, so `$21` is probably mission 5's boss.
   - **✓ Fired in Mesen:** mission 5, section 2 from the Stage Select screen (code 3), with `$1D5A` set to move the
     waves on. `$848A79` ran as wave 3 began, and the event-`$0A` handler `$82B115` ran 10 frames later.
-  - **What it shows is still open:** the player was already down to a continue in that run, and the scenery broke up
-    right after the event. That may come from forcing the waves rather than from the event.
+  - **★ What it shows ✓: the mission 5 boss's entrance.** Reached without forcing the waves (below), with the
+    player still in, at frame 9150, in wave 3. After `$82B115` runs, a large patch of the factory scenery turns flat
+    pale grey-white and an attack helicopter comes down into it, the boss. In the control run, with the event's `STA $C2`
+    (`$848A7C`) removed, the scenery stays and no helicopter comes. The "broken scenery" of the forced run was this
+    opening.
 - **Event `$12`** is set in one place, `$848D58` (`LDA #$8012; STA $C2`), in type `$0D`'s action-F handler, on its
   first frame when the section (`$A2`) is 1. The only `$0D` placed in a section 1 is `$85B551`: mission 3, section 1,
-  last wave (record 19 of 24). ○ In a 9,000-frame run with fire aimed at live enemies, that wave started but the
+  last wave (record 19 of 24). In a 9,000-frame run with fire aimed at live enemies, that wave started but the
   `$0D` never appeared, because about 20 of the wave's enemies have to go first.
+  - **★ Fired in play ✓: the baggage cart's window opens.** With the assist below, type `$0D` appeared at frame
+    5780 of mission 3, section 1 (lives still 5) and set event `$12` the same frame. `$82C7F0` runs the scene script
+    at `$81D551` through `$82A1C8`, up to three steps a frame: 14 tile blocks (`$82C0B7`, tilemap words
+    `$0594`–`$061C`) within about 20 frames, then `$1CC0` = 1. They open the side window of the red baggage cart, and the `$0D` gunman stands in
+    it. In the control run (the event's `STA $C2` at `$848D5B` removed) the cart stays shut and no steps run.
+
+**How the waves were moved on.** ○ From the loader (`$8494F6` on): a record in the expanded wave list (`$7EF000`,
+32 bytes) waits until `$CC` reaches its +`$1E`, and `$849894` appears to hold it while an earlier record with the
+same +`$1D` byte is still active (+0 negative). An active enemy record (type < `$28`) keeps the wave open; when none
+is left, `$84956D` sets `$1B10` and, unless it's the section's last wave (`$8582A4` table), `$1D5A` for the next.
+✓ Simulated shots don't kill (in 10,000 frames of either mission the first wave never ended), so the runs use a
+logged assist: every 240 frames, active enemy records are marked done (+0 = 0). That moved the waves on in both
+missions. Type `$21` is spared in mission 5, since marking its own record done kept the event from firing.
+Invincible and infinite bullets were on.
+
+![Event $12 (top: control, then event, at two moments) and event $0A (bottom, likewise)](images/snes_events_shown.png)
 
 Placed types that never appeared in the spawn logs include `$35`, whose never-run handler `$848E35` is listed above
 (`$85B24E`, mission 3, section 0, wave 2). Test: [`tools/tests/snes_events.lua`](../tools/tests/snes_events.lua).
@@ -257,5 +276,4 @@ Placed types that never appeared in the spawn logs include `$35`, whose never-ru
 ## Not done
 
 - **Disassembly coverage** is still low (3.6% of the ROM traced, most of the ROM being graphics), so other code
-  may be unread. The button-table search covers the whole ROM, though. What event `$0A` shows, and event `$12` fired in
-  play, are still open (above).
+  may be unread. The button-table search covers the whole ROM, though.

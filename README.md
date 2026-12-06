@@ -3,7 +3,7 @@
 Secrets found by disassembling every version of *Lethal Enforcers* and *Lethal Enforcers II: Gun Fighters*, each one
 checked in an emulator.
 
-**[Secret codes →](https://maxxthunder.github.io/lethalenforcers/)** &nbsp;[![v1.19.0](https://img.shields.io/badge/version-1.19.0-c0392b)](CHANGELOG.md)
+**[Secret codes →](https://maxxthunder.github.io/lethalenforcers/)** &nbsp;[![v1.20.0](https://img.shields.io/badge/version-1.20.0-c0392b)](CHANGELOG.md)
 
 <p align="center">
   <img src="docs/images/logo_le1_arcade.png" alt="Lethal Enforcers" height="120">

@@ -4,6 +4,14 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.20.0 (2026-12-05)
+- **Notes:** LE1 Genesis: the unused frames of five more characters (groups A, B, D, E and F) shown in game; with
+  the man in the suit, every character's unused frames have now been on screen (only the explosion's fireball
+  hasn't). Super Nintendo: events `$0A` and `$12` reached in play and shown: mission 5's helicopter entrance and
+  mission 3's baggage-cart window.
+- **Tools:** `tools/tests/genesis_unused_frames.lua`; `snes_events.lua` gains invincibility, the wave assist and
+  control runs.
+
 ## 1.19.0 (2026-12-02)
 - **Notes:** LE2 arcade: the ending reached and shown, with what decides the end of the game, why the earlier
   walk hung (the tally's countdown with no player in) and the section-0E quick-draw. The ending showed only one of

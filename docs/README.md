@@ -55,6 +55,8 @@ proof nobody has found it.
   Check D562-1F04) were already known.
 - Code coverage of every mission: the biggest never-run object is just the civilian "CAUTION!" banner; two effect
   kinds (a dropped and a thrown object) are cut leftovers with no graphics. ✓
+- ★ The two stage events no run had fired, reached in play: `$12` opens the baggage cart's window in mission 3 for a
+  gunman, `$0A` opens the sky for mission 5's attack helicopter. Both normal play, not cut content. ✓
 
 ### Sega CD ([report](segacd.md))
 - The "Alt" disc is the same disc with its audio shifted by 1,411 samples; the data track is identical. ✓
@@ -154,8 +156,8 @@ proof nobody has found it.
 
 ## Graphics ([report](graphics.md))
 - ★ LE1 Genesis: 19 unused sprite frames, now in their real colours, including a whole 4-frame animation of a man
-  in a suit (shown in game by pointing his script at them ✓), motorcycle in-betweens, a full-body gunman and an orange
-  fireball. Already cut in the 1993 beta. ○
+  in a suit, motorcycle in-betweens, a full-body gunman and an orange fireball. Already cut in the 1993 beta. ○ Every
+  character's unused frames (all but the fireball) now shown in game by pointing its script at them ✓
 - ★ LE2 Genesis: 3 unused frames, a cowboy drawing and a falling pose at two sizes. ○
 - ★ Arcade: in LE1, a crouching gunman frame, eight frames of a ski-masked robber leaning out to fire, and a
   77-tile character in sunglasses and a long coat with no frame data at all; in LE2, a cowboy turning with his rifle
