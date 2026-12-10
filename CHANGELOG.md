@@ -4,6 +4,12 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.21.1 (2026-12-10)
+- **Notes:** LE1 Genesis unused frames: the count is 17, not 19 (the table always listed 17 blocks; the heading and
+  summary had it wrong since 1.7.0).
+- **Tools:** `tools/stories/README.md`, how to add a story; `check_site.py` also checks the stories' links to
+  headings in the notes (the unused-frames story pointed at the old heading).
+
 ## 1.21.0 (2026-12-10)
 - **Codes page:** a light theme (follows the system, or the corner button); a picture viewer with previous/next,
   arrow keys and a compare slider for screens that line up (lethalenux vs lethalenua stats page, the US level

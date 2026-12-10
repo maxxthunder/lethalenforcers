@@ -15,7 +15,7 @@ types through their scripts and mappings. ○
 ○ read from the data: no script or code points at these. The layouts of LE1 groups C, E and G and of the LE2 frames
 were matched by tile count.
 
-## ★ Lethal Enforcers: 19 unused sprite frames
+## ★ Lethal Enforcers: 17 unused sprite frames
 
 The 1993-08-13 beta's graphics are byte-identical to the final from `$14A86` on, and both use the same blocks.
 So these frames were already cut in the beta.
@@ -32,7 +32,8 @@ So these frames were already cut in the beta.
 
 ![Unused frames (yellow boxes) beside the used frames around them](images/le1md_unused_frames.png)
 
-`$12BB44` is unreferenced too, but it's blank.
+`$12BB44` is unreferenced too, but it's blank, so it isn't counted. (Earlier versions of these notes said 19
+frames; the table has always listed 17.)
 
 **Group G shown in game ✓.** The man in a suit (stage 4, section 0, sitting behind a car) plays `$16B0CA`–`$16B66E`
 forward, holds, then plays them back (`$80CEC`). Pointing the play-back half at the four unused blocks, each held

@@ -155,7 +155,7 @@ proof nobody has found it.
 - Sega CD / Mega-CD and PlayStation: see the Japanese-disc entries in their sections above.
 
 ## Graphics ([report](graphics.md))
-- ★ LE1 Genesis: 19 unused sprite frames, now in their real colours, including a whole 4-frame animation of a man
+- ★ LE1 Genesis: 17 unused sprite frames, now in their real colours, including a whole 4-frame animation of a man
   in a suit, motorcycle in-betweens, a full-body gunman and an orange fireball. Already cut in the 1993 beta. ○ Every
   character's unused frames (all but the fireball) now shown in game by pointing its script at them ✓
 - ★ LE2 Genesis: 3 unused frames, a cowboy drawing and a falling pose at two sizes. ○

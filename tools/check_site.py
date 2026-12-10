@@ -2,7 +2,7 @@
 - every picture they show is in docs/images as WebP and PNG, and every WebP there has its PNG (python tools/webp.py);
 - every compare pair and story link on the codes page points at a real file;
 - every sound room clip is in docs/audio;
-- every card's and the sound room's "How it works" link names a notes file and a heading that exists (GitHub's anchor rules);
+- every card's, the sound room's and the stories' link names a notes file and a heading that exists (GitHub's anchor rules);
 - every story's links to other pages resolve, and its footer has the CHANGELOG's version.
 
     python tools/check_site.py
@@ -45,13 +45,14 @@ for a in re.findall(r'src="\.\./docs/audio/([^"]+)"', page):
         bad.append(f"codes.html: docs/audio/{a} is missing")
 
 cache = {}
-for doc in re.findall(r'doc: "([^"]+)"', page) + re.findall(r'blob/main/docs/([^"]+\.md#[^"]+)"', page):
+stories = "".join(f.read_text(encoding="utf-8") for f in (TOOLS / "stories").glob("*.html"))
+for doc in re.findall(r'doc: "([^"]+)"', page) + re.findall(r'blob/main/docs/([^"]+\.md#[^"]+)"', page + stories):
     name, _, anchor = doc.partition("#")
     md = DOCS / name
     if not md.exists():
-        bad.append(f"codes.html: doc {doc}: no docs/{name}")
+        bad.append(f"link to {doc}: no docs/{name}")
     elif anchor and anchor not in cache.setdefault(name, slugs(md)):
-        bad.append(f"codes.html: doc {doc}: no such heading in docs/{name}")
+        bad.append(f"link to {doc}: no such heading in docs/{name}")
 for f in re.findall(r'"([a-z0-9-]+\.html)"', page) + re.findall(r'href="(stories/[^"$]*)"', page):
     target = TOOLS / (f if f.startswith("stories/") else "stories/" + f)
     if not (target / "index.html" if f.endswith("/") else target).exists():
