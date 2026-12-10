@@ -1,8 +1,8 @@
 # Unused sounds: research notes
 
 Every sound ID the game code asks for (immediates, lookup tables, enemy action scripts, stage scripts, voice queues
-and variables played later), compared with each game's sound table. All ○: read from the code. Nothing here was
-played back to confirm.
+and variables played later), compared with each game's sound table. Mostly ○: read from the code. The few that were played back in an
+emulator are marked ✓, and are in the [codes page's](../tools/codes.html) sound room.
 
 ## Lethal Enforcers (Genesis)
 
@@ -36,7 +36,10 @@ Effects go through `JSL $808422`. Music goes through `$80ABED` (table `$83943E`,
   digital silence. ✓
 - **★ Effect `$3C` is unused:** a short (about 0.5 s) three-channel synth jingle, at top priority, on an instrument
   (`$09`) nothing else uses. It isn't in the sound check's 47-effect list, and no `JSL $808422` call loads it.
-  Recorded by queuing it in BizHawk. ✓ (plays) / ○ (unused: table-driven calls weren't traced)
+  Recorded by queuing it in BizHawk (written to the effect queue at `$4200`, tail `$60`). ✓ (plays) / ○ (unused:
+  table-driven calls weren't traced). It's in the [codes page's](../tools/codes.html) sound room. Test:
+  [`tools/tests/snes_unused_jingle.lua`](../tools/tests/snes_unused_jingle.lua). Effect `$34` queued the same way
+  stayed silent, so it wasn't recorded.
 - Effect `$17` isn't in the sound check either and has no direct call; it may come from a table. Not traced.
 
 **The sound program, unpacked.** The 65816 uploads it with Konami's handshake (`$80AEAE`–`$80AF6A`) from a list at file
@@ -82,6 +85,13 @@ sound program (`191a02.f4`) dispatches at `$05F2`:
 
 - **★ Two songs nothing plays:** commands `$CA` (`$3995`) and `$CB` (`$39A8`) are distinct tracks that no immediate
   or table in the main program sends. ○ Medium-high confidence.
+  - **✓ Both play.** Recorded in MAME (`lethalen`) by putting `CA 00` or `CB 00` into the main CPU's sound ring
+    (write pointer `$2100`) at frame 200, then, once the sender (`STD $48C6` at `$8975`) had passed it on, stopping the sender
+    (`BEQ` at file `$3896A` → `BRA`) so nothing else was sent. `$CA` is a quiet piece of about 7 seconds, `$CB` about
+    2 seconds. Those are the songs' own lengths: between frames 350 and 980 the game sends nothing anyway, and its
+    own attract song `$C3`, in an untouched run, also stops by itself after about 8 seconds (frames 980–1460), as it
+    does when queued this way. Both are in the [codes page's](../tools/codes.html) sound room. Test:
+    [`tools/tests/arcade_unused_songs.lua`](../tools/tests/arcade_unused_songs.lua).
 - **★ A sample nothing can play:** instrument block `$2A16` points at about 6 KB of ADPCM in `191a03`
   (`$163401`–`$164B98`), but no command record uses that block. ○ High confidence; not listened to.
 - **A removed voice line:** the main program still sends command `$87` (table `$E5A4`), but the Z80's slot for it is
@@ -98,6 +108,13 @@ voices (`$83F2`, 161) and one other (`$867A`).
 - **Voice `$0371`** is the only defined command whose ID appears nowhere in the main program. Its neighbours
   `$0370`, `$0372`, `$0373` and `$0378` form a random-pick table (`$220668`, four entries chosen by `$C00008 & 3`),
   so `$0371` looks like a dropped alternative line. ○ Medium confidence.
+  - **✓ It plays, and it's its own recording.** In MAME (`le2`), a (command, `08`) entry put into the sound queue
+    (write pointer `$C0002E`, 4-byte entries from `$C00036`) at frame 600, with the pointer held there afterwards,
+    plays about 1.7 seconds of voice; a control run with nothing queued is silent. Its waveform matches none of the
+    four it sits among, even allowing for an offset and a playback rate from 0.7× to 1.44× (best correlation
+    0.10–0.12 with each, against 1.0 for the clip with itself), so it isn't a copy of one of them. All five are in
+    the [codes page's](../tools/codes.html) sound room. Test:
+    [`tools/tests/le2_arcade_voice_0371.lua`](../tools/tests/le2_arcade_voice_0371.lua).
 - Many commands are sent through registers or tables, so a full used/unused split wasn't possible.
 
 ## Lethal Enforcers I & II (PlayStation)
@@ -110,6 +127,7 @@ doesn't exist.
 
 - Listening to the candidates. Raw dumps of LE1 Genesis `$5E`–`$61` treated as 8-bit PCM don't centre on 128, so
   the samples may be compressed. Swapping the title music request (`$A6F7`, `$7F`) for each of them in BizHawk
-  silenced the title but played nothing, so they probably need the in-game sample channels set up; the sound test
-  is the next thing to try. The LE1 arcade songs `$CA`/`$CB` weren't recorded either.
+  silenced the title but played nothing, so they probably need the in-game sample channels set up. Swapping the
+  Options menu's cursor sound (`$7D`) for `$5E` gave only a menu-length blip. The sound test is the next thing to
+  try.
 - The Sega CD PCM files weren't examined.

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The source code on the PlayStation disc · Lethal Enforcers Secret Codes</title>
+<meta name="description" content="Both retail PlayStation discs carry a 48 MB file called DUMMY.DA. It's two snapshots of the port's development directory: the C++ source, stage scripts, tools and notes, from January 1997.">
+<meta name="theme-color" content="#101317">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="index.html">All stories</a></nav>
+<main>
+  <p class="kicker">Story · PlayStation</p>
+  <h1>The source code on the PlayStation disc</h1>
+  <p class="lede">Lethal Enforcers I &amp; II on the PlayStation has a 48 MB file called <code>DUMMY.DA</code> in its
+    CD audio folder. A file with that name is usually padding. This one is an archive, and inside it is the game.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/lethalenforcers/blob/main/docs/playstation.md#the-source-archive-in-dummyda-">PlayStation research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>48 MB</b><small>the same file on the US and Japanese discs</small></div>
+    <div class="fact"><b>2</b><small>snapshots, 18 and 19 January 1997</small></div>
+    <div class="fact"><b>1,042</b><small>files in the later one</small></div>
+    <div class="fact"><b>0</b><small>bytes of it on the prototype: there it's all zeros</small></div>
+  </div>
+
+  <h2>What's in it</h2>
+  <p>The file is an ARJ archive holding two more, <code>01-18-97.ARJ</code> and <code>01-19-97.ARJ</code>: copies of
+    the port's development directory a day apart, about 39 MB each. That the file is an archive had been noticed
+    before; these notes are about what's inside.</p>
+  <ul>
+    <li><b>The C++ source for the whole game:</b> the main loop (<code>LE.CPP</code>, dated 16 January 1997 in its
+      header), 13 modules, 40 headers, the compiled objects, the makefile and the finished build.</li>
+    <li><b>Stage scripts for both games,</b> with the script compiler and its language reference.</li>
+    <li><b>Raw art and sound:</b> backgrounds, sprite sources, sound banks and sequences.</li>
+    <li><b>The team's own tools and notes:</b> sprite, hit-map and background editors, a frank guide to using
+      Konami's light gun on the PlayStation, a to-do list with "Arcade &amp; street mode" still unticked, and a
+      progress list from May 1996 that mentions a possible Saturn version.</li>
+  </ul>
+  <p>Small things turn up too. The LE2 bank robbers' sprite files are named after staff, matching names in the
+    credits. The screenshot routine is headed "BROKEN HELIX", another PlayStation game from the same studio, so the
+    two probably shared it.</p>
+
+  <h2>What changed before release</h2>
+  <p>Comparing the source with the US release shows what happened in the weeks after January.</p>
+  <figure>
+    <img src="../../docs/images/ps1_src_rps_hands.webp" width="476" height="380" alt="A sprite sheet of four hands: scissors, rock and paper, and a larger raised middle finger." loading="lazy">
+    <figcaption>RPS.TIM from the source tree. The minigame's code only ever picks the first three.</figcaption>
+  </figure>
+  <ul>
+    <li><b>A rock-paper-scissors minigame</b> that nothing calls. Its sprite sheet has a fourth hand, a raised middle
+      finger, which the cycling code never shows. Release has neither the code nor the picture.</li>
+    <li><b>The default high-score names hide a message.</b> The source has the developers' initials. Release replaced
+      them with BIE NLE BON JOU RAT OUT TEL AFA MIL LE.: "Bien le bonjour à toute la famille", French for "a big hello
+      to the whole family".</li>
+    <li><b>The intro movie</b> <code>LETHAL.STR</code> plays after the Konami logo in the source. Release never names
+      it, so it's unused on both discs.</li>
+    <li>"Bloody Mode" became "Blood Mode", and "Controll configuration" lost its extra L.</li>
+  </ul>
+
+  <h2>The developer overlay</h2>
+  <p>In the source, R2 turns on a debug readout and holding L2 shows video memory. The released game kept the
+    readout but lost the switch: nothing writes the flag. A GameShark code forces it on, and a longer patch gives
+    R2 its job back.</p>
+  <figure>
+    <img src="../../docs/images/ps1_debug_overlay.webp" width="708" height="240" alt="Two PlayStation frames with white debug text in the top left: frames per second and polygon, sprite and draw-mode counts." loading="lazy">
+    <figcaption>Left: the US release with the flag forced. Right: the 31 January prototype, which adds its own fade counters.</figcaption>
+  </figure>
+  <p>The build in the archive still has both keys. It boots: see <a href="ps1-january-build.html">the January build</a>.</p>
+</main>
+<footer><span>Lethal Enforcers Secret Codes</span><a href="https://github.com/maxxthunder/lethalenforcers/blob/main/CHANGELOG.md">v1.21.0</a></footer>
+<script src="story.js"></script>
+</body>
+</html>

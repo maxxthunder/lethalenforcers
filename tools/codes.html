@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lethal Enforcers Secret Codes</title>
 <meta name="description" content="Every hidden code, debug screen and leftover in Lethal Enforcers and Lethal Enforcers II, read from the games' own code and tested in emulators.">
+<meta name="theme-color" content="#101317">
+<script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
@@ -15,6 +17,19 @@
   --display: "Anton", Impact, sans-serif; --body: "Barlow", system-ui, sans-serif;
   --mono: "Space Mono", ui-monospace, Consolas, monospace; color-scheme: dark;
 }
+/* light: the system's choice unless the corner button picked one (kept in the browser) */
+:root[data-theme=light] {
+  --bg: #f4f1ea; --panel: #fffdf8; --ink: #1b1e23; --muted: #5b626c; --line: #d8d2c6;
+  --accent: #b02a20; --accent-soft: #f7dfdb; --gold: #7d5600; --gold-soft: #f5e7c2; --plate: #ece6da; color-scheme: light;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme=dark]) {
+  --bg: #f4f1ea; --panel: #fffdf8; --ink: #1b1e23; --muted: #5b626c; --line: #d8d2c6;
+  --accent: #b02a20; --accent-soft: #f7dfdb; --gold: #7d5600; --gold-soft: #f5e7c2; --plate: #ece6da; color-scheme: light;
+} }
+.theme { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.theme:hover { border-color: var(--muted); }
+.theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 var(--body); }
 main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 18px; }
@@ -26,7 +41,7 @@ h1 span { color: var(--accent); }
 .gcards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .gcard { background: var(--panel); border: 2px solid var(--line); border-radius: 10px; padding: 14px 12px; cursor: pointer;
   color: var(--ink); font: 400 clamp(18px, 4vw, 26px)/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; text-align: left; }
-.brand { display: flex; align-items: center; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 14px; padding-right: 44px; }
 .brand img { height: 88px; width: auto; flex: none; }
 @media (max-width: 520px) { .brand img { height: 56px; } }
 .gcard img { display: block; height: 96px; width: 100%; object-fit: contain; margin-bottom: 6px; }
@@ -44,46 +59,121 @@ h1 span { color: var(--accent); }
 .list { display: grid; gap: 12px; }
 .code { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
 .code h2 { margin: 0; font: 700 19px/1.3 var(--body); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.badge { font: 700 12px/1 var(--mono); padding: 4px 7px; border-radius: 4px; background: var(--gold); color: #1a1407; letter-spacing: .03em; }
+.badge { font: 700 12px/1 var(--mono); padding: 4px 7px; border-radius: 4px; background: #f2c14e; color: #1a1407; letter-spacing: .03em; }
 .tag { font: 600 13px/1 var(--body); padding: 4px 8px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
 .how { background: var(--plate); border-radius: 6px; padding: 10px 12px; font: 700 15px/1.6 var(--mono); color: var(--gold); overflow-wrap: anywhere; }
 .code p { margin: 0; }
 .where { color: var(--muted); font-size: 15px; }
-.where a { color: var(--accent); }
+.where a { color: var(--accent); margin-right: 16px; }
+.stories { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; font-size: 15px; color: var(--muted); }
+.stories b { font: 400 18px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--ink); }
+.stories a { color: var(--accent); }
 .shots { display: flex; flex-wrap: wrap; gap: 8px; }
 .shots img { max-width: 100%; width: 300px; height: auto; border-radius: 6px; border: 1px solid var(--line); cursor: zoom-in; image-rendering: pixelated; }
-dialog { padding: 0; border: 0; background: transparent; max-width: 96vw; }
-dialog img { max-width: 96vw; max-height: 90vh; image-rendering: pixelated; display: block; }
-dialog::backdrop { background: rgba(0,0,0,.85); }
+.shots img:hover { outline: 2px solid var(--muted); outline-offset: 2px; }
+.shots img:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* the picture viewer: steps through the pictures on show; some lay a second picture over the first */
+#shot { padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--plate); color: var(--ink); max-width: 96vw; max-height: 94vh; }
+body:has(#shot[open]) { overflow: hidden; }
+#shot::backdrop { background: rgb(0 0 0 / .85); }
+#shot figure { margin: 0; display: grid; gap: 8px; padding: 12px; }
+.stage { position: relative; justify-self: center; cursor: zoom-out; }
+.stage.cmp { cursor: ew-resize; touch-action: none; }
+#shot img { display: block; max-width: calc(96vw - 26px); max-height: calc(94vh - 120px); width: auto; height: auto; image-rendering: pixelated; }
+#shot-cmp { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; }
+.split { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
+.side { position: absolute; bottom: 6px; font: 700 12px var(--body); padding: 2px 7px; border-radius: 4px; background: rgb(0 0 0 / .7); color: #fff; pointer-events: none; }
+.side.l { left: 6px; } .side.r { right: 6px; }
+#shot figcaption { font: 700 16px var(--body); text-align: center; padding: 0 32px; }
+#shot figcaption small { color: var(--muted); font-weight: 600; }
+.shot-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 0 12px 12px; font-size: 15px; }
+.shot-bar button { font: 600 15px var(--body); padding: 5px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.shot-bar button:disabled { opacity: .4; cursor: default; }
+.shot-bar button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.shot-bar :focus-visible, .shot-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#shot-n { color: var(--muted); min-width: 4.5em; text-align: center; }
+.shot-close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink); font: 700 16px var(--body); cursor: pointer; }
 .note { color: var(--muted); font-size: 14px; }
 .note a { color: var(--accent); }
+/* the sound room: unused sounds, recorded in emulators */
+#sounds { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+#sounds summary { cursor: pointer; font: 400 22px var(--display); text-transform: uppercase; letter-spacing: .02em; }
+#sounds a { color: var(--accent); }
+#sounds summary small { font: 600 15px var(--body); color: var(--muted); text-transform: none; letter-spacing: 0; margin-left: 8px; }
+#sounds h3 { font: 700 17px var(--body); margin: 16px 0 4px; }
+#sounds p { margin: 0 0 6px; color: var(--muted); font-size: 15px; }
+.srow { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.srow span { flex: 1 1 14em; }
+.srow audio { height: 36px; max-width: 100%; }
 footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
 footer a { color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 @media (max-width: 520px) { .seg label { padding: 5px 11px; font-size: 15px; } .shots img { width: 100%; } }
 </style>
 </head>
 <body>
+<button type="button" class="theme" id="theme"></button>
 <main>
   <header>
-    <div class="brand"><img id="brand-logo" src="../docs/images/logo_le1_arcade.png" alt=""><h1>Lethal Enforcers <span>Secret Codes</span></h1></div>
+    <div class="brand"><img id="brand-logo" src="../docs/images/logo_le1_arcade.webp" alt=""><h1>Lethal Enforcers <span>Secret Codes</span></h1></div>
     <p class="sub">Every hidden code, debug screen and leftover in both games, read from the games' own code and
       tested in emulators. <a href="https://github.com/maxxthunder/lethalenforcers/tree/main/docs">Research notes</a> have the addresses and proof.</p>
   </header>
   <div class="key"><span><span class="badge">NEW</span> on no published list we found</span>
     <span><span class="tag">Tested</span> entered in an emulator</span><span><span class="tag">From the code</span> read, not entered</span></div>
+  <nav class="stories" aria-label="Stories"><b>Stories</b>
+    <a href="stories/ps1-source-archive.html">The source code on the PlayStation disc</a>
+    <a href="stories/ps1-january-build.html">Booting the January build</a>
+    <a href="stories/le2-arcade-ending.html">What ends Gun Fighters</a>
+    <a href="stories/genesis-unused-frames.html">The frames the animations skip</a>
+    <a href="stories/index.html">All stories →</a></nav>
   <div class="gcards" role="group" aria-label="Game">
-    <button class="gcard" data-game="le1" aria-pressed="true"><img src="../docs/images/logo_le1_arcade.png" alt="">Lethal Enforcers<small>Arcade, Super Nintendo, Genesis, Sega CD, PlayStation</small></button>
-    <button class="gcard le2" data-game="le2" aria-pressed="false"><img src="../docs/images/logo_le2_arcade.png" alt="">Lethal Enforcers II<small>Gun Fighters: arcade, Genesis, Sega CD</small></button>
+    <button class="gcard" data-game="le1" aria-pressed="true"><img src="../docs/images/logo_le1_arcade.webp" alt="">Lethal Enforcers<small>Arcade, Super Nintendo, Genesis, Sega CD, PlayStation</small></button>
+    <button class="gcard le2" data-game="le2" aria-pressed="false"><img src="../docs/images/logo_le2_arcade.webp" alt="">Lethal Enforcers II<small>Gun Fighters: arcade, Genesis, Sega CD</small></button>
   </div>
   <div class="seg" id="versions" role="radiogroup" aria-label="Version"></div>
   <div class="list" id="list" aria-live="polite"></div>
+  <details id="sounds"><summary>Sound room<small>unused sounds, recorded in emulators</small></summary>
+    <h3>Lethal Enforcers, arcade: two songs nothing plays</h3>
+    <p>The sound program has music commands $CA and $CB, but no code or table we found in the main program sends them. Queued by hand in MAME.
+      <a href="https://github.com/maxxthunder/lethalenforcers/blob/main/docs/sound.md#lethal-enforcers-arcade">How it works →</a></p>
+    <div class="srow"><span>Song $CA (about 7 s)</span><audio controls preload="none" src="../docs/audio/arcade_song_ca.mp3"></audio></div>
+    <div class="srow"><span>Song $CB (about 2 s)</span><audio controls preload="none" src="../docs/audio/arcade_song_cb.mp3"></audio></div>
+    <h3>Lethal Enforcers II, arcade: a dropped voice line</h3>
+    <p>Voice $0371 sits in the middle of a four-way random pick ($0370, $0372, $0373, $0378) but its own number appears nowhere in the
+      main program. Its waveform matches none of the four. Queued by hand in MAME.
+      <a href="https://github.com/maxxthunder/lethalenforcers/blob/main/docs/sound.md#lethal-enforcers-ii-arcade">How it works →</a></p>
+    <div class="srow"><span><b>Voice $0371</b>, never played</span><audio controls preload="none" src="../docs/audio/le2arc_voice_0371.mp3"></audio></div>
+    <div class="srow"><span>Voice $0370, the game picks it</span><audio controls preload="none" src="../docs/audio/le2arc_voice_0370.mp3"></audio></div>
+    <div class="srow"><span>Voice $0372, the game picks it</span><audio controls preload="none" src="../docs/audio/le2arc_voice_0372.mp3"></audio></div>
+    <div class="srow"><span>Voice $0373, the game picks it</span><audio controls preload="none" src="../docs/audio/le2arc_voice_0373.mp3"></audio></div>
+    <div class="srow"><span>Voice $0378, the game picks it</span><audio controls preload="none" src="../docs/audio/le2arc_voice_0378.mp3"></audio></div>
+    <h3>Lethal Enforcers, Super Nintendo: an unused jingle</h3>
+    <p>Effect $3C: a short synth jingle on an instrument nothing else uses. The sound check doesn't list it and no game call loads it.
+      Queued by hand in BizHawk.
+      <a href="https://github.com/maxxthunder/lethalenforcers/blob/main/docs/sound.md#lethal-enforcers-super-nintendo">How it works →</a></p>
+    <div class="srow"><span>Effect $3C (under a second)</span><audio controls preload="none" src="../docs/audio/snes_fx_3c.mp3"></audio></div>
+    <p style="margin-top:10px">Levels are raised to full volume; the games play them quieter.</p>
+  </details>
   <p class="note">Screenshots from BizHawk, Mesen 2 and MAME (MAME draws the arcade games upside down; shots are flipped
     to read). Emulator scripts for every entry are in <a href="https://github.com/maxxthunder/lethalenforcers/tree/main/tools/tests">tools/tests</a>.</p>
-  <footer><a href="https://github.com/maxxthunder/lethalenforcers"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.14.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>maxxthunder/lethalenforcers</a><a href="https://github.com/maxxthunder/lethalenforcers/blob/main/CHANGELOG.md">v1.20.0</a></footer>
+  <footer><a href="https://github.com/maxxthunder/lethalenforcers"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.14.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>maxxthunder/lethalenforcers</a><a href="https://github.com/maxxthunder/lethalenforcers/blob/main/CHANGELOG.md">v1.21.0</a></footer>
 </main>
-<dialog id="zoom"><img alt=""></dialog>
+<dialog id="shot" aria-label="Screenshot"><figure><div class="stage" id="stage"><img id="shot-img" alt=""><img id="shot-cmp" alt="" hidden>
+    <div class="split" id="split" hidden></div><span class="side l" id="side-l" hidden></span><span class="side r" id="side-r" hidden></span></div>
+    <figcaption id="shot-cap"></figcaption></figure>
+  <div class="shot-bar"><button type="button" id="shot-prev" aria-label="Previous picture">‹ Prev</button><span id="shot-n" aria-live="polite"></span>
+    <button type="button" id="shot-next" aria-label="Next picture">Next ›</button>
+    <button type="button" id="shot-vs" aria-pressed="false" hidden></button></div>
+  <button type="button" class="shot-close" aria-label="Close">✕</button></dialog>
 <script>
-const IMG = "../docs/images/";
+const IMG = "../docs/images/", webp = f => IMG + f.replace(/\.png$/, ".webp"), name = src => src.split("/").pop().replace(/\.webp$/, ".png");
+// pictures the viewer can lay another one over (same size, same layout): picture → [other, this one's label, the other's label]
+const VS = {
+  "arcade_ux_stats_panel.png": ["arcade_ua_stats_panel.png", "lethalenux", "lethalenua"],
+  "le2cd_level_select.png": ["le2cd_jp_street_mode.png", "US disc", "Japanese disc"],
+  "snes_mode17_obj.png": ["snes_mode17_bg1.png", "OBJ", "BG1"]
+};
 const GAMES = {
   le1: {
     "Super Nintendo": [
@@ -209,6 +299,10 @@ const GAMES = {
     ]
   }
 };
+// cards with a story behind them: title → story page
+const STORY = { "Debug overlay": "ps1-source-archive.html", "Rock-paper-scissors (source only)": "ps1-source-archive.html",
+  "High-score message": "ps1-source-archive.html", "The 19 January 1997 build": "ps1-january-build.html",
+  "Debug mode switch": "le2-arcade-ending.html" };
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let game = "le1", version = null;
 try { const v = JSON.parse(localStorage.getItem("le-codes") || "{}"); if (GAMES[v.game]) { game = v.game; version = v.version; } } catch (e) {}
@@ -224,17 +318,71 @@ function render() {
       <h2>${esc(c.t)}${c.n ? ' <span class="badge">NEW</span>' : ""} <span class="tag">${esc(c.s)}</span></h2>
       <div class="how">${esc(c.how)}</div>
       <p>${esc(c.p)}</p>
-      ${c.img ? `<div class="shots">${c.img.map(i => `<img src="${IMG + i}" alt="${esc(c.t)} screenshot" loading="lazy">`).join("")}</div>` : ""}
-      <p class="where"><a href="https://github.com/maxxthunder/lethalenforcers/blob/main/docs/${c.doc}">How it works →</a></p>
+      ${c.img ? `<div class="shots">${c.img.map(i => `<img src="${webp(i)}" alt="${esc(c.t)} screenshot" loading="lazy" tabindex="0" role="button" data-t="${esc(c.t)}">`).join("")}</div>` : ""}
+      <p class="where"><a href="https://github.com/maxxthunder/lethalenforcers/blob/main/docs/${c.doc}">How it works →</a>${STORY[c.t] ? `<a href="stories/${STORY[c.t]}">The story →</a>` : ""}</p>
     </article>`).join("");
   try { localStorage.setItem("le-codes", JSON.stringify({ game, version })); } catch (e) {}
 }
 document.querySelector(".gcards").addEventListener("click", e => { const b = e.target.closest(".gcard"); if (b) { game = b.dataset.game; version = null; render(); } });
 document.getElementById("versions").addEventListener("change", e => { version = e.target.value; render(); });
-const zoom = document.getElementById("zoom");
-document.getElementById("list").addEventListener("click", e => { if (e.target.matches(".shots img")) { zoom.querySelector("img").src = e.target.src; zoom.showModal(); } });
-zoom.addEventListener("click", () => zoom.close());
+const $ = id => document.getElementById(id);
+let shots = [], at = 0;
+function setSplit(x) { $("shot-cmp").style.clipPath = `inset(0 0 0 ${x}%)`; $("split").style.left = x + "%"; }
+function compare(on) {
+  const vs = VS[name(shots[at].src)];
+  on = on && !!vs;
+  $("shot-vs").setAttribute("aria-pressed", on);
+  ["shot-cmp", "split", "side-l", "side-r"].forEach(id => { $(id).hidden = !on; });
+  $("stage").classList.toggle("cmp", on);
+  if (!on) return;
+  $("shot-cmp").src = webp(vs[0]); $("side-l").textContent = vs[1]; $("side-r").textContent = vs[2];
+  setSplit(50);
+}
+function showShot(i) {
+  at = i;
+  const img = shots[i], vs = VS[name(img.src)];
+  $("shot-img").src = img.src;
+  $("shot-cap").innerHTML = `${esc(img.dataset.t)} <small>· ${esc(version)}</small>`;
+  $("shot-n").textContent = `${i + 1} of ${shots.length}`;
+  $("shot-prev").disabled = i === 0; $("shot-next").disabled = i === shots.length - 1;
+  $("shot-vs").hidden = !vs;
+  if (vs) $("shot-vs").textContent = `Compare with ${vs[2]}`;
+  compare(false);
+}
+function openShot(img) { shots = [...$("list").querySelectorAll(".shots img")]; showShot(shots.indexOf(img)); $("shot").showModal(); }
+$("list").addEventListener("click", e => { if (e.target.matches(".shots img")) openShot(e.target); });
+$("list").addEventListener("keydown", e => { if (e.target.matches(".shots img") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openShot(e.target); } });
+$("shot-prev").addEventListener("click", () => showShot(at - 1));
+$("shot-next").addEventListener("click", () => showShot(at + 1));
+$("shot-vs").addEventListener("click", () => compare($("shot-vs").getAttribute("aria-pressed") !== "true"));
+$("shot").addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft" && at > 0) showShot(at - 1);
+  if (e.key === "ArrowRight" && at < shots.length - 1) showShot(at + 1);
+});
+// a click on the backdrop or a plain picture closes; on a comparison, a drag moves the split
+$("shot").addEventListener("click", e => { if (e.target === $("shot") || e.target.closest(".stage:not(.cmp)")) $("shot").close(); });
+$("shot").querySelector(".shot-close").addEventListener("click", () => $("shot").close());
+$("stage").addEventListener("pointerdown", e => {
+  if (!$("stage").classList.contains("cmp")) return;
+  const move = ev => { const r = $("stage").getBoundingClientRect(); setSplit(Math.max(0, Math.min(100, (ev.clientX - r.left) / r.width * 100))); };
+  move(e); $("stage").setPointerCapture(e.pointerId);
+  $("stage").onpointermove = move;
+  $("stage").onpointerup = () => { $("stage").onpointermove = null; };
+});
+// pictures open at a whole multiple of their size, as large as fits
+$("shot-img").addEventListener("load", e => {
+  const img = e.target, k = Math.max(1, Math.floor(Math.min((innerWidth * .96 - 26) / img.naturalWidth, (innerHeight * .94 - 120) / img.naturalHeight)));
+  img.style.width = img.naturalWidth * k + "px";
+});
 render();
+// the corner button picks light or dark and keeps it in the browser
+{ const SUN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    MOON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
+  const b = document.getElementById("theme"), root = document.documentElement, mq = matchMedia("(prefers-color-scheme: light)");
+  const dark = () => (root.dataset.theme || (mq.matches ? "light" : "dark")) === "dark";
+  const sync = () => { const d = dark(); b.innerHTML = d ? SUN : MOON; b.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); b.title = b.getAttribute("aria-label"); };
+  b.addEventListener("click", () => { root.dataset.theme = dark() ? "light" : "dark"; try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {} sync(); });
+  mq.addEventListener("change", sync); sync(); }
 </script>
 </body>
 </html>

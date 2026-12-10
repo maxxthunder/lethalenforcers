@@ -1,4 +1,4 @@
-# Runs the checks that don't need the ROMs, then publishes the codes page.
+# Runs the checks that don't need the ROMs, then publishes the codes page and the stories.
 name: checks
 
 on:
@@ -9,16 +9,19 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
-      - name: The codes page's script parses
+          node-version: "24"
+      - name: The codes page's and stories' scripts parse
         run: |
           node -e "const s=require('fs').readFileSync('tools/codes.html','utf8'); new Function([...s.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n'))" || { echo "tools/codes.html script doesn't parse"; exit 1; }
+          node --check tools/stories/story.js
+      - name: Pictures (WebP and PNG), compare pairs, card links to the notes, and the stories check out
+        run: python tools/check_site.py
       - name: Page footer and README badge match the CHANGELOG version
         run: |
           v=$(grep -m1 -oP '^## \K[0-9.]+' CHANGELOG.md)
@@ -34,10 +37,6 @@ jobs:
               for t in re.findall(r"\]\(([^)#\s]+)", s) + re.findall(r'src="([^"]+)"', s):
                   if not t.startswith("http") and not os.path.exists(os.path.normpath(os.path.join(base, t))):
                       bad.append((f, t))
-          s = open("tools/codes.html", encoding="utf-8").read()
-          for t in set(re.findall(r'"([a-z0-9_]+\.png)"', s)):
-              if not os.path.exists("docs/images/" + t):
-                  bad.append(("tools/codes.html", t))
           print("\n".join(f"{f}: {t}" for f, t in bad))
           sys.exit(1 if bad else 0)
           EOF
@@ -53,14 +52,20 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Collect the page
         run: |
           mkdir site
-          sed 's#\.\./docs/images/#img/#g' tools/codes.html > site/index.html
-          cp -r docs/images site/img
-      - uses: actions/upload-pages-artifact@v3
+          sed 's#\.\./docs/images/#img/#g; s#\.\./docs/audio/#audio/#g' tools/codes.html > site/index.html
+          mkdir site/img site/stories
+          cp docs/images/*.webp site/img/
+          cp -r docs/audio site/audio
+          cp tools/stories/story.css tools/stories/story.js site/stories/
+          for f in tools/stories/*.html; do
+            sed 's#\.\./\.\./docs/images/#../img/#g; s#\.\./codes\.html#../#g' "$f" > "site/stories/$(basename "$f")"
+          done
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

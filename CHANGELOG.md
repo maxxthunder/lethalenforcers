@@ -4,6 +4,19 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.21.0 (2026-12-10)
+- **Codes page:** a light theme (follows the system, or the corner button); a picture viewer with previous/next,
+  arrow keys and a compare slider for screens that line up (lethalenux vs lethalenua stats page, the US level
+  select vs the Japanese Street mode, the OBJ vs BG1 test); a sound room with the LE1 arcade's two unused songs,
+  the LE2 arcade's dropped voice `$0371` beside the four it was picked with, and the Super Nintendo's unused jingle;
+  four stories (the PlayStation source archive, the January build, what ends Gun Fighters, the Genesis frames the
+  animations skip), linked from the page and from their cards; pictures load as WebP.
+- **Notes:** LE1 arcade songs `$CA` and `$CB` and LE2 arcade voice `$0371` recorded in MAME; `$0371` is a recording
+  of its own. A Genesis sample swap on the Options screen noted as another dead end.
+- **Tools:** `tools/tests/arcade_unused_songs.lua`, `le2_arcade_voice_0371.lua`, `snes_unused_jingle.lua`;
+  `tools/webp.py`, `tools/check_site.py` (pictures, sounds, story links, and every card's link to a heading in the
+  notes); CI on Node 24 with current actions, and it publishes the stories and sounds.
+
 ## 1.20.0 (2026-12-05)
 - **Notes:** LE1 Genesis: the unused frames of five more characters (groups A, B, D, E and F) shown in game; with
   the man in the suit, every character's unused frames have now been on screen (only the explosion's fireball

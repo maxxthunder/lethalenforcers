@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The frames the animations skip · Lethal Enforcers Secret Codes</title>
+<meta name="description" content="The Genesis Lethal Enforcers cartridge has sprite frames its animations skip. Pointing the animation scripts at them puts all but one of them on screen in play.">
+<meta name="theme-color" content="#101317">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="index.html">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Genesis</p>
+  <h1>The frames the animations skip</h1>
+  <p class="lede">Each enemy on the Genesis cartridge has an animation script: a list of compressed frames and how
+    long to show each. Some scripts step right over frames stored between the ones they use.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/lethalenforcers/blob/main/docs/graphics.md#-lethal-enforcers-19-unused-sprite-frames">unused graphics research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>7</b><small>groups of unused frames</small></div>
+    <div class="fact"><b>6</b><small>of the groups now shown in play</small></div>
+    <div class="fact"><b>Aug 1993</b><small>already cut in the beta</small></div>
+  </div>
+
+  <h2>Finding them</h2>
+  <p>Every offset in the ROM was tried as the start of a compressed block, and each block nothing points at was laid out with the game's own sprite mappings and colours. Seven
+    groups came out: in-between steps of a figure, arms-raised poses, an orange fireball, a crouching runner, a
+    gunman spreading his arms, motorcycle angles, and a whole four-frame animation of a man in a suit. The beta from
+    13 August 1993 has the same graphics and the same gaps.</p>
+  <figure>
+    <img src="../../docs/images/le1md_unused_frames.webp" width="1400" height="1120" alt="Rows of Genesis sprite frames, with the unused ones in yellow boxes between used frames." loading="lazy">
+    <figcaption>The unused frames (yellow boxes) beside the used frames around them.</figcaption>
+  </figure>
+
+  <h2>Putting them on screen</h2>
+  <p>Unpacked pictures prove the frames exist, not that the game can still draw them. So the test points each
+    animation script's entries at the unused blocks, then plays the stage where that enemy appears. The game's own
+    decompressor logs each block as it unpacks it, and a control run without the patch unpacks none of them.</p>
+  <ul>
+    <li><b>The man in a suit</b> sits behind a car in stage 4. His animation plays forward and then back; pointing
+      the back half at the unused blocks shows four poses the game never does.</li>
+    <li><b>Five more groups</b> belong to other enemies. One of them, a gunman, already comes out in stage 1; the
+      other four live in stages random play rarely reaches, so the test gives his four stage-1 slots their enemy
+      type instead. Each comes out of the doorway in its unused pose.</li>
+  </ul>
+  <figure>
+    <img src="../../docs/images/genesis_unused_frames_ingame.webp" width="2200" height="1500" alt="Pairs of enlarged Genesis frames: a normal pose on the left of each pair, the unused frame at the same moment on the right." loading="lazy">
+    <figcaption>Each group: the control run's frame, then the unused one at the same moment, enlarged.</figcaption>
+  </figure>
+  <p>The only one left is the fireball, which belongs to the explosion rather than to an enemy. Lethal Enforcers II
+    on the Genesis has three unused frames of its own: a cowboy drawing his gun, and one falling pose at two sizes.</p>
+  <p>The tests are <code>tools/tests/genesis_unused_suit.lua</code> and <code>tools/tests/genesis_unused_frames.lua</code>.</p>
+</main>
+<footer><span>Lethal Enforcers Secret Codes</span><a href="https://github.com/maxxthunder/lethalenforcers/blob/main/CHANGELOG.md">v1.21.0</a></footer>
+<script src="story.js"></script>
+</body>
+</html>

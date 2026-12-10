@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What ends Gun Fighters · Lethal Enforcers Secret Codes</title>
+<meta name="description" content="How the Lethal Enforcers II arcade game decides it's over, the developer key that ends a section, and the two things that stood between a scripted run and the credits.">
+<meta name="theme-color" content="#101317">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="index.html">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Lethal Enforcers II arcade</p>
+  <h1>What ends Gun Fighters</h1>
+  <p class="lede">There's no code that shows the arcade ending. To see it, a script had to play the game through, with
+    the developers' own section skip doing most of the work.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/lethalenforcers/blob/main/docs/le2_arcade.md#-new-the-ending-reached-">LE2 arcade research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>23</b><small>sections in the game</small></div>
+    <div class="fact"><b>19,597</b><small>frames into the run, the ending starts</small></div>
+    <div class="fact"><b>3</b><small>gunmen in the quick-draw</small></div>
+    <div class="fact"><b>18 min</b><small>the tally would have hung</small></div>
+  </div>
+
+  <h2>A key that ends a section</h2>
+  <p>The ROM has a debug flag. With it set, pressing Service 1 while one input bit is low ends the current section
+    on the spot. MAME doesn't wire that input, so the test
+    script clears the bit while it presses the button. (Held low all the time, it makes the stage title card wait
+    for a trigger pull.) Each press ended the
+    section and the next one loaded.</p>
+
+  <h2>How the game knows it's over</h2>
+  <p>After every stage, the game checks whether you're done:</p>
+  <ul>
+    <li>With the STAGE SELECT switch on, every one of the 23 sections has to have been cleared at least once.</li>
+    <li>With it off, the section number has to have wrapped back to 0 after the last one.</li>
+  </ul>
+  <p>With the switch off, the run went through the sections in order and the ending began as the counter wrapped.
+    It shows your rank ("U.S. MARSHAL"), the development staff, cast and special thanks, then KONAMI © 1994, and
+    goes back to the start.</p>
+  <figure>
+    <img src="../../docs/images/le2arc_ending.webp" width="1440" height="224" alt="Five arcade frames: a rank screen reading U.S. MARSHAL, three credit screens, and the Konami copyright." loading="lazy">
+    <figcaption>The ending: the rank, the credits and KONAMI.</figcaption>
+  </figure>
+
+  <h2>Two things in the way</h2>
+  <p><b>The quick-draw.</b> Section 0E is a duel against three gunmen: "WHEN WE DRAW START SHOOTIN". Skipping it
+    counts as a loss, and shooting early is a foul ("YOU CAN'T SHOOT TIL WE DRAW"). Scripted fire never won it, so on
+    a loss the run switches the game onto the path a win takes, and says so in its log.</p>
+  <p><b>The tally.</b> Between stages the game counts down a timer that it reloads only for a player still in the
+    game. With no one in, it went below zero and would have taken about 18 minutes to run out. That was the "hang"
+    of an earlier attempt. The run sets it to 1.</p>
+  <p>So the ending is an ordinary end of the game, reached the long way. The test is
+    <code>tools/tests/le2_arcade_ending.lua</code>.</p>
+</main>
+<footer><span>Lethal Enforcers Secret Codes</span><a href="https://github.com/maxxthunder/lethalenforcers/blob/main/CHANGELOG.md">v1.21.0</a></footer>
+<script src="story.js"></script>
+</body>
+</html>

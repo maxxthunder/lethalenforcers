@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booting the January build · Lethal Enforcers Secret Codes</title>
+<meta name="description" content="The source archive on the PlayStation disc includes the build made on 19 January 1997. Rebuilt onto a disc, it boots, its developer keys work, and four of its five early LE2 stages play.">
+<meta name="theme-color" content="#101317">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="index.html">All stories</a></nav>
+<main>
+  <p class="kicker">Story · PlayStation</p>
+  <h1>Booting the January build</h1>
+  <p class="lede">Next to the source in <a href="ps1-source-archive.html">the PlayStation disc's hidden archive</a>
+    is the program built from it on 19 January 1997. It expects to load loose files named like the source tree, so
+    we built it a disc.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/lethalenforcers/blob/main/docs/playstation.md#-the-19-january-build-booted-">PlayStation research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>86</b><small>files the build asks for</small></div>
+    <div class="fact"><b>83</b><small>of them on the rebuilt disc</small></div>
+    <div class="fact"><b>4 of 5</b><small>early LE2 stages that play</small></div>
+    <div class="fact"><b>40 s</b><small>to load a stage</small></div>
+  </div>
+
+  <h2>Making a disc</h2>
+  <p>The build is in SN Systems' CPE format. <code>tools/cpe2exe.py</code> turns it into a normal PlayStation program,
+    and <code>tools/mkpsx.py</code> lays it on a disc with the source tree's backgrounds, sprites, scripts and sound,
+    the prototype's music and the US disc's movies. Of the 86 files the build asks for, only two LE2 stage scripts
+    and a debug dump file aren't there.</p>
+  <p>It boots to a sheriff's-badge intro and the two-cabinet title, and the LE1 bank plays. On a pad, R1 fires and
+    Cross reloads.</p>
+
+  <h2>The developer keys work</h2>
+  <p>R2 turns on a readout over play: free memory, the frame counter, each character's state and life points, and
+    the frame rate and polygon counts. Holding L2 replaces the screen with video memory.</p>
+  <figure>
+    <img src="../../docs/images/ps1_jan19_build_debug.webp" width="1066" height="240" alt="Three frames: the bank stage with debug text over it, a view of video memory showing the title screen's graphics, and the prototype's bank stage with its debug text." loading="lazy">
+    <figcaption>R2's readout in play, L2's video memory view, and the 31 January prototype for comparison.</figcaption>
+  </figure>
+
+  <h2>An early Lethal Enforcers II</h2>
+  <p>LE2 here has a five-stage select and borrows LE1's red title screen; its own title was still on the to-do list.
+    At first the Bank and the Saloon stopped at LOADING and went white. The game hadn't hung. The CD library it uses
+    reads only one 2,048-byte sector of each folder, and the LE2 sprite folders were too big for one, so four
+    characters' sprite files were never found. The file opener doesn't check, so the game read on from wherever its
+    last search had stopped.</p>
+  <ul>
+    <li>Leaving an optional field off each file's entry made the Bank and Saloon folders fit. Both play.</li>
+    <li>The Hide-Out's 60 files can't fit in one sector, so a small patch makes the library read two. It plays too.</li>
+    <li>The Train Robbery loads, but its script is a stub: the HUD over black.</li>
+    <li>The Stage Hold-Up has no script at all.</li>
+  </ul>
+  <figure>
+    <img src="../../docs/images/ps1_jan19_le2_stages.webp" width="984" height="240" alt="Three LE2 stages in the early build: a town street, a saloon, and an outdoor corral." loading="lazy">
+    <figcaption>The Bank Robbery, the Saloon Showdown and the Hide-Out in the 19 January build.</figcaption>
+  </figure>
+  <p>The emulator scripts are <code>tools/tests/ps1_jan19_build.lua</code> and <code>tools/tests/ps1_jan19_le2.lua</code>.</p>
+</main>
+<footer><span>Lethal Enforcers Secret Codes</span><a href="https://github.com/maxxthunder/lethalenforcers/blob/main/CHANGELOG.md">v1.21.0</a></footer>
+<script src="story.js"></script>
+</body>
+</html>

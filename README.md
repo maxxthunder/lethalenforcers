@@ -3,7 +3,7 @@
 Secrets found by disassembling every version of *Lethal Enforcers* and *Lethal Enforcers II: Gun Fighters*, each one
 checked in an emulator.
 
-**[Secret codes →](https://maxxthunder.github.io/lethalenforcers/)** &nbsp;[![v1.20.0](https://img.shields.io/badge/version-1.20.0-c0392b)](CHANGELOG.md)
+**[Secret codes →](https://maxxthunder.github.io/lethalenforcers/)** &nbsp;[![v1.21.0](https://img.shields.io/badge/version-1.21.0-c0392b)](CHANGELOG.md)
 
 <p align="center">
   <img src="docs/images/logo_le1_arcade.png" alt="Lethal Enforcers" height="120">
@@ -36,13 +36,16 @@ checked in an emulator.
 - **Unused graphics** on Genesis, Super Nintendo and arcade, including a whole armoured-car animation on the Super
   Nintendo and a coated gangster in the LE1 arcade ROMs with no frames at all.
 
-The codes page also works offline: open [`tools/codes.html`](tools/codes.html) in a browser (it needs `docs/images/` beside
-it for pictures). The short version is in [docs/README.md](docs/README.md), with one report per version beside it (addresses, code
+The codes page also works offline: open [`tools/codes.html`](tools/codes.html) in a browser (it needs `docs/images/` and
+`docs/audio/` beside it). It has a light and dark theme, a picture viewer that can lay one version's screen over
+another's, a sound room of unused sounds, and [stories](tools/stories/) that write up the bigger finds. The short version is in [docs/README.md](docs/README.md), with one report per version beside it (addresses, code
 listings, screenshots).
 
 ## Tools
 
-- [`tools/codes.html`](tools/codes.html): the codes page.
+- [`tools/codes.html`](tools/codes.html): the codes page; [`tools/stories/`](tools/stories/): its stories.
+- [`tools/webp.py`](tools/webp.py): WebP copies of `docs/images/*.png` for the page (run after adding a picture).
+- [`tools/check_site.py`](tools/check_site.py): checks the page's and stories' pictures, sounds and links to the notes (run in CI).
 - [`tools/letext.py`](tools/letext.py): text decoder for the Lethal Enforcers Genesis cartridge and Sega CD.
 - [`tools/snestext.py`](tools/snestext.py): text decoder for the Super Nintendo version.
 - [`tools/klz.py`](tools/klz.py): Konami LZ graphics decoders for both Genesis cartridges.
