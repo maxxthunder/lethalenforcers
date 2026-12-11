@@ -4,6 +4,11 @@ Changes to the [codes page](tools/codes.html), the [research notes](docs/) and t
 shown at the bottom of the codes page. **Codes page** is what visitors see; **Notes** are the research notes;
 **Tools** are the scripts in `tools/`; **README** is the front page.
 
+## 1.22.0 (2026-12-11)
+- **Codes page:** two new stories. "The same game on a disc" compares the Sega CD and cartridge stage scripts of
+  both games; "The developers' tools in Gun Fighters" covers the LE2 arcade debug screens, debug switch, pause,
+  section skip and title switch. The LE2 arcade debug cards link to it. Stories get a "How we checked" box.
+
 ## 1.21.1 (2026-12-10)
 - **Notes:** LE1 Genesis unused frames: the count is 17, not 19 (the table always listed 17 blocks; the heading and
   summary had it wrong since 1.7.0).

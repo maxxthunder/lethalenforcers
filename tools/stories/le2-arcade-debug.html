@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The developers' tools in Gun Fighters · Lethal Enforcers Secret Codes</title>
+<meta name="description" content="The Lethal Enforcers II arcade ROM still holds the developers' own tools: a debug switch, a pause, a section skip, and three screens the game never opens.">
+<meta name="theme-color" content="#101317">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="index.html">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Lethal Enforcers II arcade</p>
+  <h1>The developers' tools in Gun Fighters</h1>
+  <p class="lede">The arcade game shipped with its developers' tools still inside. One byte in the ROM switches
+    them on, and three whole screens sit there that the game never opens.</p>
+  <p class="meta">3 min read · From the <a href="https://github.com/maxxthunder/lethalenforcers/blob/main/docs/le2_arcade.md#-new-three-debug-screens-nothing-can-reach-">LE2 arcade research notes</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>1</b><small>byte in the ROM turns debug mode on</small></div>
+    <div class="fact"><b>3</b><small>debug screens nothing in the game opens</small></div>
+    <div class="fact"><b>67</b><small>object kinds in the object viewer</small></div>
+    <div class="fact"><b>2</b><small>titles, picked by another byte</small></div>
+  </div>
+
+  <h2>Three screens nobody opens</h2>
+  <p>The game's main loop picks what to run from a mode number: 0 is the attract loop, 1 is the game, 2 is test
+    mode. The table has room for more, and modes 3 to 6 are finished developer tools. Searching the code for
+    everything that sets the mode finds only 1 and 2, so the shipped game never gets there. Setting the mode by
+    hand in MAME brings each one up:</p>
+  <ul>
+    <li><b>Character viewer</b> (mode 3): the font and tile sheet, with a hex ruler and fields to page through it.</li>
+    <li><b>Object editor</b> (mode 4): runs over a live stage with a table of each actor's kind, action, pattern,
+      flip, position, zoom and colour.</li>
+    <li><b>Object viewer</b> (modes 5 and 6): steps through all 67 kinds of object, each with its actions and zoom.</li>
+  </ul>
+  <figure>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">
+      <img src="../../docs/images/le2arc_mode3_charviewer.webp" width="288" height="224" alt="Character viewer: a red screen with a block of font glyphs, a 0123456789ABCDEF ruler and FLH, FLL and COL fields." loading="lazy">
+      <img src="../../docs/images/le2arc_mode4_spawn.webp" width="288" height="224" alt="Object editor over the bank street, with a KND ACT PTN FLP X Y ZM HUE table along the bottom." loading="lazy">
+      <img src="../../docs/images/le2arc_mode6_objviewer.webp" width="288" height="224" alt="Object viewer: a grey screen with KIND, ACT and zoom fields at the top and a table of TM and OS values at the bottom." loading="lazy">
+    </div>
+    <figcaption>The character viewer, the object editor over a stage, and the object viewer.</figcaption>
+  </figure>
+
+  <h2>The debug switch</h2>
+  <p>Right after a table of hex digits in the ROM sit a few build switches, all off in the retail chips. One of
+    them is debug mode. Set it, and the game reads a joystick panel every frame, which the tools are driven from.
+    In the object editor, pushing Right brought a new actor into the stage; the first was an "INNOCENT VICTIM". In
+    the object viewer, buttons step through the kinds and actions. In the character viewer, they flip between the
+    two font pages.</p>
+  <p>The same switch adds a few things to the normal game:</p>
+  <ul>
+    <li><b>A pause.</b> One button freezes the game completely; the next press lets it go. It's meant for attract and play, and was tried in attract.
+      MAME doesn't wire that button, so the test presses it directly in the hardware's input.</li>
+    <li><b>A section skip.</b> Service 1, with one input line held low, ends the current section on the spot.
+      That's what made it possible to <a href="le2-arcade-ending.html">play the game through to the ending</a>.</li>
+    <li><b>Small helps for testing:</b> a skippable start-up RAM test, no hang when the ROM check fails, and a
+      countdown that can be frozen. These were read from the code and not tried.</li>
+  </ul>
+  <figure>
+    <img src="../../docs/images/le2arc_button1.webp" width="1182" height="224" alt="Four frames: the saloon in attract mode twice, identical; then the object viewer at KIND 00 and at KIND 03." loading="lazy">
+    <figcaption>Paused: the same frame five seconds apart. Then the object viewer before and after three presses.</figcaption>
+  </figure>
+
+  <h2>Gun Fighters or The Western</h2>
+  <p>The byte just before the debug switch picks the title (the US set doesn't have it). At 1, as in the Asian set, the logo says <i>Gun
+    Fighters</i>; at 0, as in the Japanese set, it says <i>The Western</i>, and the game plays a different title voice.
+    A third byte hides the Konami copyright lines and the legal warning.</p>
+  <figure>
+    <img src="../../docs/images/le2arc_title_flag.webp" width="576" height="448" alt="Two title sequences side by side: LETHAL ENFORCERS II with the red Gun Fighters logo on the left, and with THE WESTERN on the right, both above KONAMI © 1994." loading="lazy">
+    <figcaption>The title with the byte at 1 (left) and at 0 (right).</figcaption>
+  </figure>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>The three screens were found by searching the disassembly for every write to the mode byte at
+      <code>$C00000</code>, direct or through a register; only modes 1 and 2 are ever set. In MAME the test writes
+      3, 4 or 5 there, with the debug byte (<code>$2201FD</code>, <code>$2201F4</code> on the US set) set to 1. The
+      pause and the panel's unwired button were pressed with a read tap on <code>$D5C000</code>, the section skip
+      with one on <code>$D5A001</code>. Not every control on the tools is mapped, and the panel's other debug
+      prints weren't tried. Tests: <code>tools/tests/le2_arcade_debug_modes.lua</code>,
+      <code>le2_arcade_button1.lua</code> and <code>le2_arcade_walk.lua</code>.</p>
+  </details>
+</main>
+<footer><span>Lethal Enforcers Secret Codes</span><a href="https://github.com/maxxthunder/lethalenforcers/blob/main/CHANGELOG.md">v1.22.0</a></footer>
+<script src="story.js"></script>
+</body>
+</html>

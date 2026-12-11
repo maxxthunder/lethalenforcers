@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The same game on a disc · Lethal Enforcers Secret Codes</title>
+<meta name="description" content="Both Lethal Enforcers games on Sega CD run the cartridge's stage scripts. Compared command by command, they differ in music, loading and waiting, plus a few real changes: an extra wave on the disc and a post-boss scene the cartridge dropped.">
+<meta name="theme-color" content="#101317">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../codes.html">← Secret codes</a> · <a href="index.html">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Sega CD and Genesis</p>
+  <h1>The same game on a disc</h1>
+  <p class="lede">Both Lethal Enforcers games came out on cartridge and on Sega CD. Each stage runs from a script,
+    and the disc keeps the cartridge's scripts. Put side by side, command by command, they show what the CD changed:
+    mostly how music is played and files are loaded, plus a few changes to the stages themselves.</p>
+  <p class="meta">3 min read · From the research notes on <a href="https://github.com/maxxthunder/lethalenforcers/blob/main/docs/genesis.md#sega-cd-vs-genesis-command-by-command-">Lethal Enforcers</a>
+    and <a href="https://github.com/maxxthunder/lethalenforcers/blob/main/docs/le2_genesis.md#sega-cd-vs-genesis-scripts-">Lethal Enforcers II</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>65</b><small>enemy waves in Lethal Enforcers, all the same on both</small></div>
+    <div class="fact"><b>0</b><small>enemies, items or events added or removed in Lethal Enforcers</small></div>
+    <div class="fact"><b>1</b><small>extra wave on the Lethal Enforcers II disc</small></div>
+    <div class="fact"><b>1</b><small>post-boss scene the Lethal Enforcers II cartridge dropped</small></div>
+  </div>
+
+  <h2>How a stage is scripted</h2>
+  <p>Every section of a stage is a list of numbered commands: wait, play a sound, change the music, bring in a
+    wave of enemies. The enemies themselves aren't in the script: one command loads a wave from a table, so the
+    tables matter as much as the scripts. On the disc, each section's tables sit in a data file it loads from the
+    CD.</p>
+  <p>So the comparison paired every section's script with its disc version, and every wave table record by
+    record. All of this was read from the data, not played.</p>
+
+  <figure>
+    <img src="../../docs/images/segacd_stage_select.webp" width="768" height="224" alt="Lethal Enforcers on Sega CD: the ARCADE MODE menu beside a revolver, a shot at the start of stage 1, and THE BANK ROBBERY title card." loading="lazy">
+    <figcaption>Lethal Enforcers on Sega CD: the menu, stage 1 and the stage title.</figcaption>
+  </figure>
+
+  <h2>Lethal Enforcers: the same stages, played from a CD</h2>
+  <p>All 65 waves pair up, with the same number of enemies in each. Nothing is added or taken away. What changes
+    is how the game works with the disc:</p>
+  <ul>
+    <li><b>Music.</b> One command plays a CD track. The cartridge has its own music command in that place.</li>
+    <li><b>Loading.</b> A command that looked like CD audio is really "load data file n" from the disc.</li>
+    <li><b>Disc-only commands.</b> Four do nothing on the cartridge: stop the CD, fade the CD, probably wait for a
+      jingle to end, and one used only by the attract loop.</li>
+    <li><b>Waits.</b> The pause at the end of a section is twice as long on the disc, 16 times over, probably to
+      cover the CD seek.</li>
+    <li><b>Sound numbers.</b> Two values that looked like wait lengths are sound IDs, renumbered on the disc.</li>
+  </ul>
+  <p>The rest is small: a few enemies enter from a different spot, three delays are shorter, and some enemy type
+    numbers changed one for one, probably only the numbering.</p>
+
+  <h2>Lethal Enforcers II: a few real changes</h2>
+  <p>The disc has the same five stages with the same number of sections (5, 4, 8, 3, 6). The cartridge keeps the
+    disc's command numbering and simply blanks the commands it has no use for: four of them, which the disc's
+    scripts use 37, 17, 10 and 12 times (loading files, stopping the CD and moving data around its memory).</p>
+  <p>This time the stages themselves differ too:</p>
+  <ul>
+    <li><b>A scene the cartridge dropped.</b> On the disc, after stage 5-5's boss, the script shows a picture,
+      waits, plays a sound, shows a second picture and plays a jingle. On the cartridge, all three picture sets it
+      would need point at the same placeholder. Yet the cartridge's code still treats the second set specially,
+      giving it an animation delay. So the scene was probably planned and then cut.</li>
+    <li><b>An extra wave on the disc.</b> In 2-0 the disc brings in one more wave, five enemies. The cartridge's
+      table for that section has only two, and most of the section's delays are shorter on the disc.</li>
+    <li><b>Enemies on one only.</b> A few enemies in 1-4, 3-0 and 5-3 appear only on the cartridge; two in 5-1
+      only on the disc. Some others change type.</li>
+    <li><b>Waits.</b> After a fade, the disc waits 2.7 to 3.2 times longer, again probably for the CD seek.</li>
+  </ul>
+  <p>The disc's data files also hold a wave that nothing loads.</p>
+
+  <details>
+    <summary>How we checked</summary>
+    <p>The scripts were parsed from both versions: the cartridge's stage script tables and the disc's
+      <code>SUBCODE.BIN</code>, which holds the same scripts. Each section was diffed command by command, and each
+      wave table record by record, with the disc's tables read from each section's data file. What each disc-only
+      command does was read from the disc's command jump table. None of it was played in an emulator, and the type
+      numbers weren't matched to characters, so whether a type change turns, say, a bystander into an outlaw is
+      still open.</p>
+  </details>
+</main>
+<footer><span>Lethal Enforcers Secret Codes</span><a href="https://github.com/maxxthunder/lethalenforcers/blob/main/CHANGELOG.md">v1.22.0</a></footer>
+<script src="story.js"></script>
+</body>
+</html>
